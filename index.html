@@ -512,27 +512,48 @@ function openLogin() {
 function closeLogin() {
  document.getElementById("loginOverlay").style.display = "none";
 }
+
 async function login() {
- if (!db) return;
- const email = document.getElementById("email").value;
- const password = document.getElementById("password").value;
- const status = document.getElementById("loginStatus");
- const result = await db.auth.signInWithPassword({email,password});
- if (result.error) {
-   status.textContent = "Anmeldung fehlgeschlagen: " + result.error.message;
-   return;
- }
- const admin = await db.rpc("is_admin");
- if (admin.error || admin.data !== true) {
-   await db.auth.signOut();
-   status.textContent = "Dieses Konto hat keine Admin-Berechtigung.";
-   return;
- }
- isAdmin = true;
- document.getElementById("adminPanel").style.display = "block";
- status.textContent = "Erfolgreich angemeldet!";
- closeLogin();
+  if (!db) return;
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const status = document.getElementById("loginStatus");
+
+  status.textContent = "Anmeldung läuft...";
+
+  const result = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (result.error) {
+    status.textContent =
+      "Anmeldung fehlgeschlagen: " + result.error.message;
+    return;
+  }
+
+  const admin = await db.rpc("is_admin");
+
+  if (admin.error || admin.data !== true) {
+    await db.auth.signOut();
+    status.textContent =
+      "Dieses Konto hat keine Admin-Berechtigung.";
+    return;
+  }
+
+  isAdmin = true;
+
+  document.getElementById("adminPanel").style.display = "block";
+
+  await loadData();
+  renderAdminTerms();
+
+  status.textContent = "Erfolgreich angemeldet!";
+
+  closeLogin();
 }
+
 async function logout() {
  if (db) await db.auth.signOut();
  isAdmin = false;
