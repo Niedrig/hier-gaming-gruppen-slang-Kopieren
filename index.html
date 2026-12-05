@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hier Gaming & Gruppen Slang</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  --bg:#101116;
+  --panel:#191b24;
+  --panel2:#222532;
+  --accent:#8b5cf6;
+  --blue:#5865f2;
+  --text:#f2f2f7;
+  --muted:#a1a1b3;
+  --border:#303241;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial, sans-serif;
+}
+header {
+  height:72px;background:#151720;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;position:sticky;top:0;z-index:5;
+}
+.logo {font-size:19px;font-weight:bold}
+.logo span {color:var(--accent)}
+button {cursor:pointer;border:0;border-radius:9px;padding:11px 16px;
+  background:var(--accent);color:white;font-weight:bold}
+button:hover {filter:brightness(1.15)}
+.secondary {background:var(--panel2);border:1px solid var(--border)}
+.layout {display:flex;max-width:1450px;margin:auto;min-height:calc(100vh - 72px)}
+aside {
+  width:245px;padding:25px 17px;border-right:1px solid var(--border);
+  flex-shrink:0;
+}
+main {flex:1;padding:35px 5%;min-width:0}
+.section-label {
+  color:var(--muted);font-size:11px;font-weight:bold;
+  letter-spacing:1.5px;margin:22px 10px 10px;
+}
+.category {
+  display:block;width:100%;text-align:left;background:transparent;
+  color:var(--muted);margin:4px 0;padding:12px;
+}
+.category.active,.category:hover {background:var(--panel2);color:white}
+.hero {
+  background:linear-gradient(120deg,#302052,#202b50);
+  border:1px solid #49416e;border-radius:18px;padding:35px;
+  margin-bottom:30px;
+}
+.hero h1 {font-size:clamp(25px,4vw,38px);margin:0 0 12px}
+.hero p {color:#d1c9e8;line-height:1.6}
+.search {
+  width:100%;padding:17px 18px;background:var(--panel);
+  border:1px solid var(--border);border-radius:12px;
+  color:white;font-size:16px;outline:none;margin:12px 0 25px;
+}
+.search:focus {border-color:var(--accent)}
+.toolbar {display:flex;justify-content:space-between;align-items:center;
+  gap:12px;flex-wrap:wrap;margin-bottom:20px}
+select {
+  padding:10px;background:var(--panel);color:white;
+  border:1px solid var(--border);border-radius:8px;
+}
+.grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:15px}
+.term {
+  background:var(--panel);border:1px solid var(--border);
+  padding:20px;border-radius:13px;cursor:pointer;transition:.2s;
+}
+.term:hover {border-color:var(--accent);transform:translateY(-2px)}
+.term h3 {margin:0 0 10px;font-size:19px}
+.term p {color:var(--muted);line-height:1.5;font-size:14px}
+.tag {display:inline-block;background:#30234b;color:#c7aaff;
+  border-radius:6px;padding:5px 8px;font-size:11px;margin-top:8px}
+.empty {color:var(--muted);padding:30px 0}
+.overlay {
+  display:none;position:fixed;inset:0;background:#000b;
+  z-index:20;align-items:center;justify-content:center;padding:15px;
+}
+.modal {
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:16px;padding:25px;width:100%;max-width:520px;
+  max-height:85vh;overflow:auto;
+}
+.modal h2 {margin-top:0}
+.modal p {line-height:1.6;color:#d0d0dc}
+.close {float:right;background:var(--panel2)}
+.biber {
+  position:fixed;right:22px;bottom:22px;z-index:10;
+  display:flex;align-items:center;gap:10px;
+}
+.biber-button {
+  width:64px;height:64px;border-radius:50%;font-size:32px;
+  padding:0;background:linear-gradient(135deg,#8b5cf6,#5865f2);
+  box-shadow:0 5px 25px #0008;
+}
+.biber-message {
+  display:none;background:var(--panel);border:1px solid var(--accent);
+  border-radius:13px;padding:15px;max-width:260px;line-height:1.5;
+  box-shadow:0 5px 25px #0008;
+}
+.biber-message button {margin-top:10px}
+.admin-panel {display:none;background:var(--panel);padding:20px;
+  border-radius:14px;border:1px solid var(--border);margin-bottom:25px}
+.admin-panel input,.admin-panel textarea {
+  width:100%;padding:12px;margin:7px 0 13px;
+  background:var(--bg);color:white;border:1px solid var(--border);
+  border-radius:8px;font:inherit;
+}
+.admin-panel textarea {min-height:85px}
+footer {padding:30px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:750px) {
+  header {padding:0 17px}
+  .layout {display:block}
+  aside {width:100%;border-right:0;border-bottom:1px solid var(--border);
+    padding:12px;display:flex;overflow-x:auto;gap:5px}
+  .section-label {display:none}
+  .category {white-space:nowrap;width:auto;margin:0}
+  main {padding:22px 17px}
+  .hero {padding:24px}
+  .biber {right:14px;bottom:14px}
+  .biber-message {max-width:210px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Hier Gaming <span>&</span> Gruppen Slang</div>
+  <button class="secondary" onclick="openLogin()">Admin</button>
+</header>
+
+<div class="layout">
+  <aside>
+    <div>
+      <div class="section-label">WÖRTERBUCH</div>
+      <button class="category active" onclick="selectCategory('Alle')">Alle Begriffe</button>
+      <div id="categories"></div>
+      <div class="section-label">ÜBERSICHT</div>
+      <button class="category" onclick="showAll()">A–Z Alphabet</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <h1>Willkommen im Gruppen-Duden! 👋</h1>
+      <p>Die Sprache unseres Freundeskreises.
+      Hier findest du unsere Insider, Gaming-Begriffe,
+      Running Gags und vieles mehr.</p>
+    </div>
+
+    <h2>Was suchst du?</h2>
+    <input id="search" class="search"
+      placeholder="🔎 Begriff suchen ..."
+      oninput="renderTerms()">
+
+    <div class="toolbar">
+      <h2 id="heading">Alle Begriffe</h2>
+      <select id="sort" onchange="renderTerms()">
+        <option value="az">A–Z</option>
+        <option value="za">Z–A</option>
+      </select>
+    </div>
+
+    <div id="termGrid" class="grid">
+      <p class="empty">Wörterbuch wird geladen ...</p>
+    </div>
+
+    <div id="adminPanel" class="admin-panel">
+      <h2>🛠️ Wörterbuch verwalten</h2>
+      <p>Neuen Begriff hinzufügen</p>
+      <label>Begriff</label>
+      <input id="newTerm" placeholder="z. B. GG">
+      <label>Kategorie</label>
+      <select id="newCategory"></select>
+      <label>Erklärung</label>
+      <textarea id="newExplanation"></textarea>
+      <label>Hochdeutsch-Übersetzung</label>
+      <input id="newTranslation">
+      <label>Beispiel</label>
+      <textarea id="newExample"></textarea>
+      <button onclick="addTerm()">Begriff speichern</button>
+      <button class="secondary" onclick="logout()">Abmelden</button>
+      <p id="adminStatus"></p>
+    </div>
+  </main>
+</div>
+
+<footer>Hier Gaming & Gruppen Slang · Unser inoffizieller Freundeskreis-Duden</footer>
+
+<div class="biber">
+  <div id="biberMessage" class="biber-message">
+    <strong>🦫 Biber-Bot</strong>
+    <p id="biberText"></p>
+    <button onclick="nextTour()">Weiter</button>
+    <button class="secondary" onclick="closeBiber()">Ruhe!</button>
+  </div>
+  <button class="biber-button" onclick="toggleBiber()">🦫</button>
+</div>
+
+<div id="termOverlay" class="overlay" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal">
+    <button class="close" onclick="closeTerm()">✕</button>
+    <div id="termDetail"></div>
+  </div>
+</div>
+
+<div id="loginOverlay" class="overlay" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal">
+    <button class="close" onclick="closeLogin()">✕</button>
+    <h2>Admin-Anmeldung</h2>
+    <p>Nur der Administrator darf Inhalte verändern.</p>
+    <input id="email" type="email" placeholder="E-Mail-Adresse"
+      class="search">
+    <input id="password" type="password" placeholder="Passwort"
+      class="search">
+    <button onclick="login()">Anmelden</button>
+    <p id="loginStatus"></p>
+  </div>
+</div>
+
+<script>
+// ======================================
+// SUPABASE EINSTELLUNGEN
+// Hier später URL und Publishable Key
+// eintragen.
+// ======================================
+
+const SUPABASE_URL = "DEINE_SUPABASE_URL";
+const SUPABASE_KEY = "DEIN_SUPABASE_PUBLISHABLE_KEY";
+
+let db = null;
+let terms = [];
+let categories = [];
+let currentCategory = "Alle";
+let isAdmin = false;
+
+// Biber-Bot
+const tour = [
+ "Na endlich! 🦫 Willkommen im Gruppen-Duden. Ich bin der Biber-Bot und werde dir jetzt zeigen, wie dieser Laden funktioniert.",
+ "Das Suchfeld! Hier kannst du jeden Begriff eingeben. Ich hoffe, du weißt wenigstens, wie man tippt.",
+ "Links findest du unsere Kategorien. Gaming, Gruppenwörter, Insider und mehr. Klick einfach drauf!",
+ "Mit A–Z kannst du alle Begriffe alphabetisch durchstöbern. Sogar ohne meine Hilfe.",
+ "Klick auf einen Begriff, um seine Erklärung, Übersetzung und Beispiele anzusehen.",
+ "So, das war's erstmal. Wenn du wieder Hilfe brauchst, drück auf meinen Kopf. Aber wehe, du schaltest mich wieder aus! 🦫"
+];
+let tourStep = 0;
+
+function showBiber(message) {
+ document.getElementById("biberText").textContent = message;
+ document.getElementById("biberMessage").style.display = "block";
+}
+function toggleBiber() {
+ const box = document.getElementById("biberMessage");
+ if (box.style.display === "block") {
+   closeBiber();
+ } else {
+   const disabled = localStorage.getItem("biberDisabled") === "yes";
+   if (disabled) {
+     showBiber("Ach, JETZT braucht man mich wieder?! Na schön. Was willst du wissen?");
+     localStorage.removeItem("biberDisabled");
+   } else {
+     showBiber("Was gibt's? Ich kann dir die Website erklären oder dich herumführen.");
+   }
+ }
+}
+function nextTour() {
+ tourStep++;
+ if (tourStep >= tour.length) {
+   tourStep = 0;
+   closeBiber();
+   return;
+ }
+ showBiber(tour[tourStep]);
+}
+function closeBiber() {
+ document.getElementById("biberMessage").style.display = "none";
+ localStorage.setItem("biberDisabled","yes");
+}
+function startTour() {
+ tourStep = 0;
+ showBiber(tour[0]);
+}
+
+// Daten laden
+async function initialize() {
+ if (SUPABASE_URL.startsWith("DEINE_") ||
+     SUPABASE_KEY.startsWith("DEIN_")) {
+   document.getElementById("termGrid").innerHTML =
+    '<p class="empty">Die Supabase-Verbindung muss noch eingerichtet werden.</p>';
+   renderCategories();
+   return;
+ }
+ db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ await loadData();
+}
+
+async function loadData() {
+ const [catResult,termResult] = await Promise.all([
+   db.from("categories").select("*").order("sort_order"),
+   db.from("terms").select("*, categories(name)").order("term")
+ ]);
+ if (catResult.error || termResult.error) {
+   document.getElementById("termGrid").textContent =
+     "Fehler beim Laden der Daten. Bitte Supabase-Einstellungen prüfen.";
+   console.error(catResult.error,termResult.error);
+   return;
+ }
+ categories = catResult.data || [];
+ terms = termResult.data || [];
+ renderCategories();
+ renderTerms();
+ renderCategorySelect();
+}
+
+function renderCategories() {
+ const el = document.getElementById("categories");
+ el.innerHTML = "";
+ categories.forEach(cat => {
+   const button = document.createElement("button");
+   button.className = "category" +
+     (currentCategory === cat.name ? " active" : "");
+   button.textContent = "▸ " + cat.name;
+   button.onclick = () => selectCategory(cat.name);
+   el.appendChild(button);
+ });
+}
+function renderCategorySelect() {
+ const select = document.getElementById("newCategory");
+ select.innerHTML = "";
+ categories.forEach(cat => {
+   const option = document.createElement("option");
+   option.value = cat.id;
+   option.textContent = cat.name;
+   select.appendChild(option);
+ });
+}
+function selectCategory(name) {
+ currentCategory = name;
+ document.getElementById("heading").textContent = name;
+ renderCategories();
+ renderTerms();
+}
+function showAll() {
+ selectCategory("Alle");
+ document.getElementById("heading").textContent = "Alle Begriffe A–Z";
+}
+function renderTerms() {
+ const query = document.getElementById("search").value.toLowerCase();
+ const sort = document.getElementById("sort").value;
+ let filtered = terms.filter(t =>
+   (currentCategory === "Alle" ||
+    t.categories?.name === currentCategory) &&
+   (t.term.toLowerCase().includes(query) ||
+    (t.explanation || "").toLowerCase().includes(query) ||
+    (t.translation || "").toLowerCase().includes(query))
+ );
+ filtered.sort((a,b) => a.term.localeCompare(b.term,"de"));
+ if (sort === "za") filtered.reverse();
+ const grid = document.getElementById("termGrid");
+ grid.innerHTML = "";
+ if (!filtered.length) {
+   grid.innerHTML = '<p class="empty">Keine Begriffe gefunden. 🦫</p>';
+   return;
+ }
+ filtered.forEach(t => {
+   const card = document.createElement("div");
+   card.className = "term";
+   const title = document.createElement("h3");
+   title.textContent = t.term;
+   const description = document.createElement("p");
+   description.textContent = t.explanation;
+   const tag = document.createElement("span");
+   tag.className = "tag";
+   tag.textContent = t.categories?.name || "Sonstiges";
+   card.append(title,description,tag);
+   card.onclick = () => openTerm(t);
+   grid.appendChild(card);
+ });
+}
+
+function openTerm(t) {
+ const detail = document.getElementById("termDetail");
+ detail.innerHTML = "";
+ const title = document.createElement("h2");
+ title.textContent = t.term;
+ detail.appendChild(title);
+ const fields = [
+   ["Erklärung",t.explanation],
+   ["Hochdeutsch",t.translation],
+   ["Beispiel",t.example],
+ ];
+ fields.forEach(([label,value]) => {
+   if (!value) return;
+   const h = document.createElement("h3");
+   h.textContent = label;
+   const p = document.createElement("p");
+   p.textContent = value;
+   detail.append(h,p);
+ });
+ document.getElementById("termOverlay").style.display = "flex";
+}
+function closeTerm() {
+ document.getElementById("termOverlay").style.display = "none";
+}
+
+// Admin
+function openLogin() {
+ document.getElementById("loginOverlay").style.display = "flex";
+}
+function closeLogin() {
+ document.getElementById("loginOverlay").style.display = "none";
+}
+async function login() {
+ if (!db) return;
+ const email = document.getElementById("email").value;
+ const password = document.getElementById("password").value;
+ const status = document.getElementById("loginStatus");
+ const result = await db.auth.signInWithPassword({email,password});
+ if (result.error) {
+   status.textContent = "Anmeldung fehlgeschlagen: " + result.error.message;
+   return;
+ }
+ const admin = await db.rpc("is_admin");
+ if (admin.error || admin.data !== true) {
+   await db.auth.signOut();
+   status.textContent = "Dieses Konto hat keine Admin-Berechtigung.";
+   return;
+ }
+ isAdmin = true;
+ document.getElementById("adminPanel").style.display = "block";
+ status.textContent = "Erfolgreich angemeldet!";
+ closeLogin();
+}
+async function logout() {
+ if (db) await db.auth.signOut();
+ isAdmin = false;
+ document.getElementById("adminPanel").style.display = "none";
+}
+async function addTerm() {
+ if (!isAdmin) return;
+ const term = document.getElementById("newTerm").value.trim();
+ const category_id = document.getElementById("newCategory").value;
+ const explanation = document.getElementById("newExplanation").value.trim();
+ const translation = document.getElementById("newTranslation").value.trim();
+ const example = document.getElementById("newExample").value.trim();
+ const status = document.getElementById("adminStatus");
+ if (!term || !explanation) {
+   status.textContent = "Begriff und Erklärung sind erforderlich.";
+   return;
+ }
+ const result = await db.from("terms").insert({
+   term,category_id,explanation,translation,example
+ });
+ if (result.error) {
+   status.textContent = "Fehler: " + result.error.message;
+   return;
+ }
+ status.textContent = "Begriff gespeichert!";
+ ["newTerm","newExplanation","newTranslation","newExample"]
+   .forEach(id => document.getElementById(id).value = "");
+ await loadData();
+}
+
+initialize();
+</script>
+</body>
+</html>
