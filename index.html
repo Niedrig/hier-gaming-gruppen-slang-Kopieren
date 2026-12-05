@@ -9,355 +9,147 @@
 
 <style>
 :root {
-  --bg:#101116;
-  --panel:#191b24;
-  --panel2:#222532;
-  --accent:#8b5cf6;
-  --blue:#5865f2;
-  --text:#f2f2f7;
-  --muted:#a1a1b3;
-  --border:#303241;
+  --bg:#101116;--panel:#191b24;--panel2:#222532;
+  --accent:#8b5cf6;--blue:#5865f2;--text:#f2f2f7;
+  --muted:#a1a1b3;--border:#303241;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-}
-header {
-  height:72px;
-  background:#151720;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 5%;
-  position:sticky;
-  top:0;
-  z-index:5;
-}
-.logo {font-size:19px;font-weight:bold}
-.logo span {color:var(--accent)}
-button {
-  cursor:pointer;
-  border:0;
-  border-radius:9px;
-  padding:11px 16px;
-  background:var(--accent);
-  color:white;
-  font-weight:bold;
-}
-button:hover {filter:brightness(1.15)}
-.secondary {
-  background:var(--panel2);
-  border:1px solid var(--border);
-}
-.layout {
-  display:flex;
-  max-width:1450px;
-  margin:auto;
-  min-height:calc(100vh - 72px);
-}
-aside {
-  width:245px;
-  padding:25px 17px;
-  border-right:1px solid var(--border);
-  flex-shrink:0;
-}
-main {
-  flex:1;
-  padding:35px 5%;
-  min-width:0;
-}
-.section-label {
-  color:var(--muted);
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:1.5px;
-  margin:22px 10px 10px;
-}
-.category {
-  display:block;
-  width:100%;
-  text-align:left;
-  background:transparent;
-  color:var(--muted);
-  margin:4px 0;
-  padding:12px;
-}
-.category.active,.category:hover {
-  background:var(--panel2);
-  color:white;
-}
-.hero {
-  background:linear-gradient(120deg,#302052,#202b50);
-  border:1px solid #49416e;
-  border-radius:18px;
-  padding:35px;
-  margin-bottom:30px;
-}
-.hero h1 {
-  font-size:clamp(25px,4vw,38px);
-  margin:0 0 12px;
-}
-.hero p {
-  color:#d1c9e8;
-  line-height:1.6;
-}
-.search {
-  width:100%;
-  padding:17px 18px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:12px;
-  color:white;
-  font-size:16px;
-  outline:none;
-  margin:12px 0 25px;
-}
-.search:focus {border-color:var(--accent)}
-.toolbar {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:20px;
-}
-select {
-  padding:10px;
-  background:var(--panel);
-  color:white;
-  border:1px solid var(--border);
-  border-radius:8px;
-}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
-  gap:15px;
-}
-.term {
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:20px;
-  border-radius:13px;
-  cursor:pointer;
-  transition:.2s;
-}
-.term:hover {
-  border-color:var(--accent);
-  transform:translateY(-2px);
-}
-.term h3 {
-  margin:0 0 10px;
-  font-size:19px;
-}
-.term p {
-  color:var(--muted);
-  line-height:1.5;
-  font-size:14px;
-}
-.tag {
-  display:inline-block;
-  background:#30234b;
-  color:#c7aaff;
-  border-radius:6px;
-  padding:5px 8px;
-  font-size:11px;
-  margin-top:8px;
-}
-.empty {
-  color:var(--muted);
-  padding:30px 0;
-}
-.overlay {
-  display:none;
-  position:fixed;
-  inset:0;
-  background:#000b;
-  z-index:20;
-  align-items:center;
-  justify-content:center;
-  padding:15px;
-}
-.modal {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:25px;
-  width:100%;
-  max-width:520px;
-  max-height:85vh;
-  overflow:auto;
-}
-.modal h2 {margin-top:0}
-.modal p {
-  line-height:1.6;
-  color:#d0d0dc;
-}
-.close {
-  float:right;
-  background:var(--panel2);
-}
-.biber {
-  position:fixed;
-  right:22px;
-  bottom:22px;
-  z-index:10;
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-.biber-button {
-  width:64px;
-  height:64px;
-  border-radius:50%;
-  font-size:32px;
-  padding:0;
-  background:linear-gradient(135deg,#8b5cf6,#5865f2);
-  box-shadow:0 5px 25px #0008;
-}
-.biber-message {
-  display:none;
-  background:var(--panel);
-  border:1px solid var(--accent);
-  border-radius:13px;
-  padding:15px;
-  max-width:280px;
-  line-height:1.5;
-  box-shadow:0 5px 25px #0008;
-}
-.biber-message button {margin-top:10px}
-.biber-shot-scene {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:100;
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{height:72px;background:#151720;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5}
+.logo{font-size:19px;font-weight:bold}
+.logo span{color:var(--accent)}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 16px;background:var(--accent);color:white;font-weight:bold}
+button:hover{filter:brightness(1.15)}
+.secondary{background:var(--panel2);border:1px solid var(--border)}
+.layout{display:flex;max-width:1450px;margin:auto;min-height:calc(100vh - 72px)}
+aside{width:245px;padding:25px 17px;border-right:1px solid var(--border);flex-shrink:0}
+main{flex:1;padding:35px 5%;min-width:0}
+.section-label{color:var(--muted);font-size:11px;font-weight:bold;letter-spacing:1.5px;margin:22px 10px 10px}
+.category{display:block;width:100%;text-align:left;background:transparent;color:var(--muted);margin:4px 0;padding:12px}
+.category.active,.category:hover{background:var(--panel2);color:white}
+.hero{background:linear-gradient(120deg,#302052,#202b50);border:1px solid #49416e;border-radius:18px;padding:35px;margin-bottom:30px}
+.hero h1{font-size:clamp(25px,4vw,38px);margin:0 0 12px}
+.hero p{color:#d1c9e8;line-height:1.6}
+.search{width:100%;padding:17px 18px;background:var(--panel);border:1px solid var(--border);border-radius:12px;color:white;font-size:16px;outline:none;margin:12px 0 25px}
+.search:focus{border-color:var(--accent)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+select{padding:10px;background:var(--panel);color:white;border:1px solid var(--border);border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:15px}
+.term{background:var(--panel);border:1px solid var(--border);padding:20px;border-radius:13px;cursor:pointer;transition:.2s}
+.term:hover{border-color:var(--accent);transform:translateY(-2px)}
+.term h3{margin:0 0 10px;font-size:19px}
+.term p{color:var(--muted);line-height:1.5;font-size:14px}
+.tag{display:inline-block;background:#30234b;color:#c7aaff;border-radius:6px;padding:5px 8px;font-size:11px;margin-top:8px}
+.empty{color:var(--muted);padding:30px 0}
+.overlay{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:15px}
+.modal{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:25px;width:100%;max-width:520px;max-height:85vh;overflow:auto}
+.modal h2{margin-top:0}
+.modal p{line-height:1.6;color:#d0d0dc}
+.close{float:right;background:var(--panel2)}
+.admin-panel{display:none;background:var(--panel);padding:20px;border-radius:14px;border:1px solid var(--border);margin-bottom:25px}
+.admin-panel input,.admin-panel textarea{width:100%;padding:12px;margin:7px 0 13px;background:var(--bg);color:white;border:1px solid var(--border);border-radius:8px;font:inherit}
+.admin-panel textarea{min-height:85px}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-actions button{margin:0}
+.media-image{width:100%;max-width:600px;height:auto;display:block;margin:12px auto;border-radius:12px}
+.media-caption{text-align:center;color:var(--muted);font-size:13px}
+footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
+
+/* BIBER-BOT */
+.biber{
+  position:fixed;right:20px;bottom:15px;z-index:30;
+  display:flex;align-items:flex-end;gap:10px;
   pointer-events:none;
-  overflow:hidden;
 }
-.biber-shot-scene.active {display:block}
-.biber-shotgun {
-  position:absolute;
-  right:100px;
-  bottom:100px;
-  font-size:75px;
-  transform:rotate(-25deg);
-  animation:gunAppear .35s ease-out;
+.biber>*{pointer-events:auto}
+.biber-message{
+  display:none;background:var(--panel);
+  border:1px solid var(--accent);border-radius:15px;
+  padding:15px;width:270px;line-height:1.5;
+  box-shadow:0 5px 25px #000b;
+  margin-bottom:12px;position:relative;
 }
-.biber-bang {
-  position:absolute;
-  right:170px;
-  bottom:210px;
-  font-size:65px;
-  font-weight:1000;
-  color:#ffcf33;
-  text-shadow:4px 4px #d13c22;
-  opacity:0;
+.biber-message:after{
+  content:"";position:absolute;right:-9px;bottom:22px;
+  width:16px;height:16px;background:var(--panel);
+  border-right:1px solid var(--accent);
+  border-top:1px solid var(--accent);transform:rotate(45deg);
 }
-.biber-shot-scene.active .biber-bang {
-  animation:bangAppear .7s ease-out .25s forwards;
+.biber-message p{margin:9px 0;color:#e5e2ef;font-size:14px}
+.biber-controls{display:flex;flex-wrap:wrap;gap:6px}
+.biber-controls button{font-size:11px;padding:9px 10px;margin-top:5px}
+.biber-character-button{
+  border:0;background:none;padding:0;
+  width:150px;height:175px;cursor:pointer;
+  filter:drop-shadow(0 5px 12px #000b);
+  transition:transform .25s;
 }
-.biber-flying {
-  position:absolute;
-  right:25px;
-  bottom:25px;
-  font-size:75px;
+.biber-character-button:hover{transform:translateY(-5px) scale(1.03)}
+.biber-svg{width:100%;height:100%;overflow:visible}
+.biber-body{transform-origin:75px 145px;transition:transform .5s,filter .5s}
+.biber.is-dead .biber-body{transform:translate(5px,38px) rotate(83deg);filter:grayscale(.8)}
+.biber.is-dead .biber-character-button{cursor:pointer}
+.biber.is-dead .biber-character-button:hover{transform:none}
+.biber-mouth-tape{display:none}
+.biber.is-muted .biber-mouth-tape{display:block}
+.biber.is-muted .biber-mouth{display:none}
+.biber-eyes-x{display:none}
+.biber.is-dead .biber-eyes-normal{display:none}
+.biber.is-dead .biber-eyes-x{display:block}
+.biber.is-dead .biber-mouth{display:none}
+.biber.is-dead .biber-mouth-tape{display:none}
+.biber-speech-label{
+  position:absolute;right:7px;top:-8px;
+  background:#302052;border:1px solid var(--accent);
+  border-radius:20px;padding:4px 8px;font-size:10px;
 }
-.biber-shot-scene.active .biber-flying {
-  animation:biberFly 1.3s ease-in forwards .3s;
+.biber.is-muted .biber-speech-label:after{content:"STUMM"}
+.biber.is-dead .biber-speech-label:after{content:"AUSGESCHALTET"}
+.biber.is-alive .biber-speech-label:after{content:"BIBER-BOT"}
+.biber-shot-effect{
+  display:none;position:fixed;right:120px;bottom:110px;
+  z-index:40;font-size:65px;pointer-events:none;
 }
-@keyframes gunAppear {
-  from {transform:translateX(100px) rotate(-25deg);opacity:0}
-  to {transform:translateX(0) rotate(-25deg);opacity:1}
+.biber-shot-effect.active{display:block;animation:shotFlash .8s ease-out forwards}
+.biber-shot-effect .bang{position:absolute;left:-80px;top:-55px;color:#ffcf33;font-size:40px;font-weight:1000;text-shadow:3px 3px #d13c22}
+.biber.is-shooting .biber-body{animation:biberFall .8s ease-in forwards}
+@keyframes biberFall{
+  0%{transform:rotate(0) translateY(0)}
+  15%{transform:rotate(-12deg) translateY(-12px)}
+  100%{transform:rotate(83deg) translate(5px,38px)}
 }
-@keyframes bangAppear {
-  0% {opacity:0;transform:scale(.2) rotate(-20deg)}
-  30% {opacity:1;transform:scale(1.5) rotate(10deg)}
-  100% {opacity:0;transform:scale(1.8)}
+@keyframes shotFlash{
+  0%{opacity:0;transform:scale(.3)}
+  25%{opacity:1;transform:scale(1.3)}
+  70%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(1.5)}
 }
-@keyframes biberFly {
-  0% {transform:translate(0,0) rotate(0);opacity:1}
-  100% {transform:translate(-300px,-550px) rotate(720deg);opacity:0}
+.biber.is-dead .biber-smoke{display:block}
+.biber-smoke{display:none;position:absolute;right:15px;top:-5px;font-size:24px;animation:smokeFloat 2s infinite}
+@keyframes smokeFloat{0%{opacity:0;transform:translateY(8px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-20px)}}
+.biber.is-dead .biber-character-button{animation:none}
+.biber.is-dead .biber-message{border-color:#777}
+@media(max-width:750px){
+  header{padding:0 17px}
+  .layout{display:block}
+  aside{width:100%;border-right:0;border-bottom:1px solid var(--border);padding:12px;display:flex;overflow-x:auto;gap:5px}
+  .section-label{display:none}
+  .category{white-space:nowrap;width:auto;margin:0}
+  main{padding:22px 17px}
+  .hero{padding:24px}
+  .biber{right:7px;bottom:8px;gap:5px}
+  .biber-character-button{width:105px;height:130px}
+  .biber-message{width:210px;padding:11px}
+  .biber-message p{font-size:12px}
+  .biber-shot-effect{right:70px;bottom:90px}
 }
-.admin-panel {
-  display:none;
-  background:var(--panel);
-  padding:20px;
-  border-radius:14px;
-  border:1px solid var(--border);
-  margin-bottom:25px;
-}
-.admin-panel input,.admin-panel textarea {
-  width:100%;
-  padding:12px;
-  margin:7px 0 13px;
-  background:var(--bg);
-  color:white;
-  border:1px solid var(--border);
-  border-radius:8px;
-  font:inherit;
-}
-.admin-panel textarea {min-height:85px}
-.admin-actions {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-.admin-actions button {margin:0}
-.media-image {
-  width:100%;
-  max-width:600px;
-  height:auto;
-  display:block;
-  margin:12px auto;
-  border-radius:12px;
-}
-.media-caption {
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-}
-footer {
-  padding:30px;
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-}
-@media(max-width:750px) {
-  header {padding:0 17px}
-  .layout {display:block}
-  aside {
-    width:100%;
-    border-right:0;
-    border-bottom:1px solid var(--border);
-    padding:12px;
-    display:flex;
-    overflow-x:auto;
-    gap:5px;
-  }
-  .section-label {display:none}
-  .category {
-    white-space:nowrap;
-    width:auto;
-    margin:0;
-  }
-  main {padding:22px 17px}
-  .hero {padding:24px}
-  .biber {
-    right:14px;
-    bottom:14px;
-  }
-  .biber-message {max-width:210px}
-  .biber-shotgun {right:25px;bottom:100px}
-  .biber-bang {right:75px;bottom:200px}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 
 <body>
-
 <header>
   <div class="logo">Hier Gaming <span>&</span> Gruppen Slang</div>
   <button class="secondary" onclick="openLogin()">Admin</button>
@@ -367,11 +159,8 @@ footer {
   <aside>
     <div>
       <div class="section-label">WÖRTERBUCH</div>
-      <button class="category active" onclick="selectCategory('Alle')">
-        Alle Begriffe
-      </button>
+      <button class="category active" onclick="selectCategory('Alle')">Alle Begriffe</button>
       <div id="categories"></div>
-
       <div class="section-label">ÜBERSICHT</div>
       <button class="category" onclick="showAll()">A–Z Alphabet</button>
     </div>
@@ -380,25 +169,14 @@ footer {
   <main>
     <div class="hero">
       <h1>Willkommen im Gruppen-Duden! 👋</h1>
-      <p>
-        Die Sprache unseres Freundeskreises.
-        Hier findest du unsere Insider, Gaming-Begriffe,
-        Running Gags und vieles mehr.
-      </p>
+      <p>Die Sprache unseres Freundeskreises. Hier findest du unsere Insider, Gaming-Begriffe, Running Gags und vieles mehr.</p>
     </div>
 
     <h2>Was suchst du?</h2>
-
-    <input
-      id="search"
-      class="search"
-      placeholder="🔎 Begriff suchen ..."
-      oninput="biberUserDidAction('Suche'); renderTerms()"
-    >
+    <input id="search" class="search" placeholder="🔎 Begriff suchen ..." oninput="biberUserDidAction('Suche');renderTerms()">
 
     <div class="toolbar">
       <h2 id="heading">Alle Begriffe</h2>
-
       <select id="sort" onchange="renderTerms()">
         <option value="az">A–Z</option>
         <option value="za">Z–A</option>
@@ -411,1106 +189,899 @@ footer {
 
     <div id="adminPanel" class="admin-panel">
       <h2>🛠️ Wörterbuch verwalten</h2>
-
       <p>Neuen Begriff hinzufügen</p>
-
-      <label>Begriff</label>
-      <input id="newTerm" placeholder="z. B. GG">
-
-      <label>Kategorie</label>
-      <select id="newCategory"></select>
-
-      <label>Erklärung</label>
-      <textarea id="newExplanation"></textarea>
-
-      <label>Hochdeutsch-Übersetzung</label>
-      <input id="newTranslation">
-
-      <label>Beispiel</label>
-      <textarea id="newExample"></textarea>
-
+      <label>Begriff</label><input id="newTerm" placeholder="z. B. GG">
+      <label>Kategorie</label><select id="newCategory"></select>
+      <label>Erklärung</label><textarea id="newExplanation"></textarea>
+      <label>Hochdeutsch-Übersetzung</label><input id="newTranslation">
+      <label>Beispiel</label><textarea id="newExample"></textarea>
       <button onclick="addTerm()">Begriff speichern</button>
       <button class="secondary" onclick="logout()">Abmelden</button>
-
       <p id="adminStatus"></p>
-
       <hr style="border-color:var(--border);margin:25px 0">
-
       <h2>📚 Gespeicherte Begriffe verwalten</h2>
       <div id="adminTermList"></div>
     </div>
   </main>
 </div>
 
-<footer>
-  Hier Gaming & Gruppen Slang · Unser inoffizieller Freundeskreis-Duden
-</footer>
+<footer>Hier Gaming & Gruppen Slang · Unser inoffizieller Freundeskreis-Duden</footer>
 
-<div id="biberShotScene" class="biber-shot-scene">
-  <div class="biber-shotgun">🔫</div>
-  <div class="biber-bang">PENG!!!</div>
-  <div class="biber-flying">🦫</div>
+<!-- Cartoon-Schuss-Effekt -->
+<div id="biberShotEffect" class="biber-shot-effect">
+  🔫 <span class="bang">PENG!!!</span>
 </div>
 
-<div class="biber">
+<!-- Biber-Bot -->
+<div id="biber" class="biber is-alive">
   <div id="biberMessage" class="biber-message">
     <strong>🦫 Biber-Bot</strong>
+    <span class="biber-speech-label"></span>
     <p id="biberText"></p>
-    <button id="biberNextButton" onclick="nextTour()">Weiter</button>
-    <button class="secondary" onclick="closeBiber()">Ruhe!</button>
+    <div class="biber-controls">
+      <button id="biberNextButton" onclick="nextTour()">Weiter</button>
+      <button id="biberMuteButton" class="secondary" onclick="toggleBiberMute()">Stumm</button>
+      <button class="secondary" onclick="disableBiber()">Ausschalten</button>
+    </div>
   </div>
 
-  <button class="biber-button" onclick="toggleBiber()">🦫</button>
+  <button class="biber-character-button" onclick="toggleBiber()" aria-label="Biber-Bot einschalten oder öffnen">
+    <svg class="biber-svg" viewBox="0 0 150 175" xmlns="http://www.w3.org/2000/svg">
+      <g class="biber-body">
+        <!-- Schwanz -->
+        <ellipse cx="123" cy="145" rx="22" ry="29" fill="#70452d" stroke="#291b19" stroke-width="4" transform="rotate(25 123 145)"/>
+        <path d="M108 132l28 24M105 145l30 17M112 125l23 18" stroke="#3b261e" stroke-width="3" fill="none"/>
+        <!-- Körper / Hoodie -->
+        <path d="M37 105 Q20 119 27 158 Q40 174 103 166 Q123 153 111 116 Q99 94 75 94Z" fill="#6735b8" stroke="#251832" stroke-width="5"/>
+        <path d="M49 111Q75 128 99 111" fill="none" stroke="#b48aff" stroke-width="4"/>
+        <path d="M59 125l-8 26M91 125l8 26" stroke="#d7c3ff" stroke-width="3"/>
+        <circle cx="75" cy="143" r="13" fill="#40206e" stroke="#c6a5ff" stroke-width="2"/>
+        <path d="M68 143q7-10 14 0q-7 11-14 0" fill="#c6a5ff"/>
+        <!-- Arme -->
+        <path d="M38 118Q12 118 12 142Q12 151 23 149L48 137" fill="#8d5739" stroke="#291b19" stroke-width="5"/>
+        <path d="M105 119Q132 115 134 139Q134 151 119 150L101 138" fill="#8d5739" stroke="#291b19" stroke-width="5"/>
+        <!-- Kopf -->
+        <ellipse cx="75" cy="70" rx="48" ry="49" fill="#a96b43" stroke="#291b19" stroke-width="5"/>
+        <!-- Ohren -->
+        <circle cx="35" cy="43" r="13" fill="#a96b43" stroke="#291b19" stroke-width="4"/>
+        <circle cx="115" cy="43" r="13" fill="#a96b43" stroke="#291b19" stroke-width="4"/>
+        <circle cx="35" cy="43" r="6" fill="#d58c75"/>
+        <circle cx="115" cy="43" r="6" fill="#d58c75"/>
+        <!-- Wangen -->
+        <ellipse cx="48" cy="82" rx="17" ry="13" fill="#c7835b"/>
+        <ellipse cx="102" cy="82" rx="17" ry="13" fill="#c7835b"/>
+        <!-- Augen normal -->
+        <g class="biber-eyes-normal">
+          <ellipse cx="58" cy="62" rx="5" ry="8" fill="#17131a"/>
+          <ellipse cx="92" cy="62" rx="5" ry="8" fill="#17131a"/>
+          <circle cx="59" cy="59" r="2" fill="white"/>
+          <circle cx="93" cy="59" r="2" fill="white"/>
+        </g>
+        <!-- X-Augen im toten Zustand -->
+        <g class="biber-eyes-x" stroke="#17131a" stroke-width="5" stroke-linecap="round">
+          <path d="M52 56l13 13m0-13L52 69"/>
+          <path d="M86 56l13 13m0-13L86 69"/>
+        </g>
+        <!-- Nase -->
+        <ellipse cx="75" cy="82" rx="11" ry="8" fill="#21191b"/>
+        <path d="M75 89v7" stroke="#291b19" stroke-width="3"/>
+        <!-- Mund -->
+        <g class="biber-mouth">
+          <path d="M59 96Q75 113 91 96Q89 119 75 119Q61 116 59 96" fill="#451b20" stroke="#291b19" stroke-width="3"/>
+          <rect x="68" y="98" width="13" height="13" rx="2" fill="#fff3d8"/>
+        </g>
+        <!-- Klebeband -->
+        <g class="biber-mouth-tape">
+          <rect x="54" y="94" width="42" height="15" rx="3" fill="#e5c987" stroke="#6b5230" stroke-width="2"/>
+          <path d="M60 96l7 11m4-11l7 11m4-11l7 11" stroke="#b99b62" stroke-width="1.5"/>
+        </g>
+        <!-- Kopfhörer -->
+        <path d="M27 67Q22 5 75 12Q128 5 123 67" fill="none" stroke="#25213b" stroke-width="11"/>
+        <path d="M27 67Q22 5 75 12Q128 5 123 67" fill="none" stroke="#9c65ff" stroke-width="4"/>
+        <rect x="17" y="48" width="17" height="35" rx="8" fill="#29243e" stroke="#a16aff" stroke-width="4"/>
+        <rect x="116" y="48" width="17" height="35" rx="8" fill="#29243e" stroke="#a16aff" stroke-width="4"/>
+        <path d="M24 58h4m-4 9h4m93-9h4m-4 9h4" stroke="#d7baff" stroke-width="2"/>
+        <!-- Stirnband -->
+        <path d="M42 25Q75 5 108 25" fill="none" stroke="#242039" stroke-width="8"/>
+        <path d="M60 19l15-6 15 6" fill="none" stroke="#a77aff" stroke-width="3"/>
+      </g>
+    </svg>
+    <span class="biber-smoke">💨</span>
+  </button>
 </div>
 
-<div
-  id="termOverlay"
-  class="overlay"
-  onclick="if(event.target===this)this.style.display='none'"
->
+<div id="termOverlay" class="overlay" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal">
     <button class="close" onclick="closeTerm()">✕</button>
     <div id="termDetail"></div>
   </div>
 </div>
 
-<div
-  id="loginOverlay"
-  class="overlay"
-  onclick="if(event.target===this)this.style.display='none'"
->
+<div id="loginOverlay" class="overlay" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal">
     <button class="close" onclick="closeLogin()">✕</button>
-
     <h2>Admin-Anmeldung</h2>
     <p>Nur der Administrator darf Inhalte verändern.</p>
-
-    <input
-      id="email"
-      type="email"
-      placeholder="E-Mail-Adresse"
-      class="search"
-    >
-
-    <input
-      id="password"
-      type="password"
-      placeholder="Passwort"
-      class="search"
-    >
-
+    <input id="email" type="email" placeholder="E-Mail-Adresse" class="search">
+    <input id="password" type="password" placeholder="Passwort" class="search">
     <button onclick="login()">Anmelden</button>
     <p id="loginStatus"></p>
   </div>
 </div>
 
 <script>
+// ======================================
+// SUPABASE
+// ======================================
+const SUPABASE_URL="https://pngdylkncldsouutcxtm.supabase.co";
+const SUPABASE_KEY="sb_publishable_uZdrmrz-CBn6GolfrLDcHA_ZfqDqVZx";
+
+let db=null,terms=[],categories=[],currentCategory="Alle",isAdmin=false;
 
 // ======================================
-// SUPABASE EINSTELLUNGEN
+// BIBER-BOT: ZUSTÄNDE UND STIMME
 // ======================================
-
-const SUPABASE_URL =
-  "https://pngdylkncldsouutcxtm.supabase.co";
-
-const SUPABASE_KEY =
-  "sb_publishable_uZdrmrz-CBn6GolfrLDcHA_ZfqDqVZx";
-
-let db = null;
-let terms = [];
-let categories = [];
-let currentCategory = "Alle";
-let isAdmin = false;
-
-
-// ======================================
-// BIBER-BOT - PERSÖNLICHKEIT
-// ======================================
-
-const tour = [
-  "Na endlich! 🦫 Willkommen im Gruppen-Duden. Ich bin der Biber-Bot. Und ja, ich bin hier offensichtlich der Einzige, der arbeitet.",
+const tour=[
+  "Na endlich! Willkommen im Gruppen-Duden. Ich bin der Biber-Bot. Und ja, ich bin hier offensichtlich der Einzige, der arbeitet.",
   "Erste Aufgabe: Benutze das Suchfeld und suche irgendeinen Begriff. Los, das wirst du doch wohl hinbekommen!",
   "Links findest du unsere Kategorien. Klick auf eine Kategorie. Ich möchte sehen, ob du das auch schaffst!",
   "Jetzt probier die A–Z-Übersicht aus. Keine Sorge, die Buchstaben beißen nicht.",
   "Klick auf einen Begriff, um seine Erklärung, Übersetzung, Bilder und Sprachnachrichten anzusehen.",
-  "Geschafft! War doch gar nicht so schwer. Ohne mich wäre das hier wahrscheinlich nichts geworden. 🦫"
+  "Geschafft! War doch gar nicht so schwer. Ohne mich wäre das hier wahrscheinlich nichts geworden!"
 ];
 
-let tourStep = 0;
-let biberTourActive = false;
-let biberNudgeTimer = null;
-let biberNudgeLevel = 0;
+let tourStep=0;
+let biberTourActive=false;
+let biberNudgeTimer=null;
+let biberNudgeLevel=0;
+let biberState=localStorage.getItem("biberState")||"alive";
+let biberSpeaking=false;
 
-const biberExpectedActions = {
-  1: "Suche",
-  2: "Kategorie",
-  3: "AZ",
-  4: "Begriff"
-};
+const biberExpectedActions={1:"Suche",2:"Kategorie",3:"AZ",4:"Begriff"};
 
-function showBiber(message) {
-  document.getElementById("biberText").textContent = message;
-  document.getElementById("biberMessage").style.display = "block";
+function biberElement(){return document.getElementById("biber")}
+
+function updateBiberAppearance(){
+  const b=biberElement();
+  b.classList.remove("is-alive","is-muted","is-dead","is-shooting");
+  b.classList.add("is-"+biberState);
+
+  document.getElementById("biberMuteButton").textContent=
+    biberState==="muted"?"Ton einschalten":"Stumm";
+
+  document.getElementById("biberNextButton").disabled=
+    biberState==="dead";
 }
 
-function clearBiberTimer() {
-  if (biberNudgeTimer) {
+function stopBiberVoice(){
+  if("speechSynthesis" in window){
+    window.speechSynthesis.cancel();
+  }
+  biberSpeaking=false;
+}
+
+function speakBiber(message){
+  if(biberState!=="alive" || !("speechSynthesis" in window))return;
+
+  stopBiberVoice();
+
+  const utterance=new SpeechSynthesisUtterance(message);
+  utterance.lang="de-DE";
+  utterance.rate=1.08;
+  utterance.pitch=1.12;
+  utterance.volume=1;
+
+  const voices=window.speechSynthesis.getVoices();
+  const germanVoice=voices.find(v=>v.lang.toLowerCase().startsWith("de"));
+  if(germanVoice)utterance.voice=germanVoice;
+
+  utterance.onstart=()=>{biberSpeaking=true};
+  utterance.onend=()=>{biberSpeaking=false};
+  utterance.onerror=()=>{biberSpeaking=false};
+
+  window.speechSynthesis.speak(utterance);
+}
+
+function showBiber(message,readAloud=true){
+  document.getElementById("biberText").textContent=message;
+  document.getElementById("biberMessage").style.display="block";
+  if(readAloud)speakBiber(message);
+}
+
+function clearBiberTimer(){
+  if(biberNudgeTimer){
     clearTimeout(biberNudgeTimer);
-    biberNudgeTimer = null;
+    biberNudgeTimer=null;
   }
 }
 
-function scheduleBiberNudge() {
+function scheduleBiberNudge(){
   clearBiberTimer();
+  if(!biberTourActive||!biberExpectedActions[tourStep])return;
 
-  if (!biberTourActive || !biberExpectedActions[tourStep]) {
-    return;
-  }
+  biberNudgeTimer=setTimeout(()=>{
+    if(!biberTourActive)return;
 
-  biberNudgeTimer = setTimeout(() => {
-    if (!biberTourActive) return;
-
-    const messages = [
-      "Ähm ... hallo? Ich warte übrigens noch. 🦫",
+    const messages=[
+      "Ähm ... hallo? Ich warte übrigens noch.",
       "Muss ich das jetzt wirklich dreimal sagen?! Mach endlich weiter!",
       "ICH STEHE HIER NICHT ZUM SPASS RUM! KLICK ENDLICH DARAUF!"
     ];
 
-    showBiber(
-      messages[Math.min(biberNudgeLevel, messages.length - 1)]
-    );
-
-    if (biberNudgeLevel < 2) {
-      biberNudgeLevel++;
-    }
-
+    showBiber(messages[Math.min(biberNudgeLevel,2)]);
+    if(biberNudgeLevel<2)biberNudgeLevel++;
     scheduleBiberNudge();
-  }, 9000);
+  },9000);
 }
 
-function startBiberTimer() {
-  biberNudgeLevel = 0;
+function startBiberTimer(){
+  biberNudgeLevel=0;
   scheduleBiberNudge();
 }
 
-function biberUserDidAction(action) {
-  if (!biberTourActive) return;
-
-  if (biberExpectedActions[tourStep] !== action) {
-    return;
-  }
+function biberUserDidAction(action){
+  if(!biberTourActive)return;
+  if(biberExpectedActions[tourStep]!==action)return;
 
   clearBiberTimer();
-  biberTourActive = false;
-
-  showBiber(
-    "Na also! Geht doch. 🦫 Ich wusste, dass du es irgendwann hinbekommst. Drück auf Weiter!"
-  );
+  biberTourActive=false;
+  showBiber("Na also! Geht doch. Ich wusste, dass du es irgendwann hinbekommst. Drück auf Weiter!");
 }
 
-function toggleBiber() {
-  const box = document.getElementById("biberMessage");
-
-  if (box.style.display === "block") {
-    closeBiber();
+function toggleBiberMute(){
+  if(biberState==="dead"){
+    showBiber("Ich bin tot. Was genau erwartest du gerade von mir?",false);
     return;
   }
 
-  const disabled =
-    localStorage.getItem("biberDisabled") === "yes";
-
-  if (disabled) {
-    localStorage.removeItem("biberDisabled");
-
-    showBiber(
-      "Ach, JETZT braucht man mich wieder?! Na schön. Ich hoffe, du hast deine Lektion gelernt."
-    );
-
-    document.getElementById("biberNextButton").textContent = "Weiter";
-    return;
+  if(biberState==="muted"){
+    biberState="alive";
+    localStorage.setItem("biberState",biberState);
+    updateBiberAppearance();
+    showBiber("Aaaah! Endlich darf ich wieder reden. Ich hatte schon Angst, du hättest mich vergessen!");
+  }else{
+    stopBiberVoice();
+    biberState="muted";
+    localStorage.setItem("biberState",biberState);
+    updateBiberAppearance();
+    showBiber("MMPH! ... Na toll. Jetzt klebt mir auch noch jemand den Mund zu.",false);
   }
-
-  showBiber(
-    "Was gibt's? Ich kann dir die Website erklären oder dich herumführen. Aber bitte verschwende nicht meine Zeit."
-  );
-
-  document.getElementById("biberNextButton").textContent = "Führung starten";
-  biberTourActive = false;
-  clearBiberTimer();
 }
 
-function nextTour() {
+function disableBiber(){
+  if(biberState==="dead")return;
+
+  clearBiberTimer();
+  biberTourActive=false;
+  stopBiberVoice();
+
+  document.getElementById("biberMessage").style.display="none";
+
+  const b=biberElement();
+  const effect=document.getElementById("biberShotEffect");
+
+  b.classList.remove("is-alive","is-muted","is-dead");
+  b.classList.add("is-shooting");
+
+  effect.classList.remove("active");
+  void effect.offsetWidth;
+  effect.classList.add("active");
+
+  setTimeout(()=>{
+    biberState="dead";
+    localStorage.setItem("biberState","dead");
+    b.classList.remove("is-shooting");
+    updateBiberAppearance();
+  },850);
+}
+
+function toggleBiber(){
+  if(biberState==="dead"){
+    // Biber steht wieder auf
+    biberState="alive";
+    localStorage.setItem("biberState","alive");
+    updateBiberAppearance();
+    tourStep=0;
+    biberTourActive=false;
+    showBiber("Ach, JETZT braucht man mich wieder?! Na schön. Ich hoffe, du hast deine Lektion gelernt.");
+    document.getElementById("biberNextButton").textContent="Führung starten";
+    return;
+  }
+
+  const box=document.getElementById("biberMessage");
+
+  if(box.style.display==="block"){
+    box.style.display="none";
+    stopBiberVoice();
+    clearBiberTimer();
+    biberTourActive=false;
+    return;
+  }
+
+  if(biberState==="muted"){
+    showBiber("Ich würde ja etwas sagen, aber du hast mir den Mund zugeklebt. Drück auf „Ton einschalten“!",false);
+  }else{
+    showBiber("Was gibt's? Ich kann dir die Website erklären oder dich herumführen. Aber bitte verschwende nicht meine Zeit.");
+  }
+
+  document.getElementById("biberNextButton").textContent="Führung starten";
+}
+
+function nextTour(){
+  if(biberState==="dead")return;
+
   clearBiberTimer();
 
-  if (!biberTourActive && tourStep === 0) {
+  if(!biberTourActive && tourStep===0){
     startTour();
     return;
   }
 
-  if (tourStep >= tour.length - 1) {
-    biberTourActive = false;
+  if(tourStep>=tour.length-1){
+    biberTourActive=false;
     clearBiberTimer();
-    document.getElementById("biberMessage").style.display = "none";
-    tourStep = 0;
+    document.getElementById("biberMessage").style.display="none";
+    stopBiberVoice();
+    tourStep=0;
     return;
   }
 
   tourStep++;
-  biberTourActive = true;
-
+  biberTourActive=true;
   showBiber(tour[tourStep]);
 
-  document.getElementById("biberNextButton").textContent =
-    tourStep === tour.length - 1 ? "Fertig" : "Weiter";
+  document.getElementById("biberNextButton").textContent=
+    tourStep===tour.length-1?"Fertig":"Weiter";
 
   startBiberTimer();
 }
 
-function closeBiber() {
+function startTour(){
+  if(biberState==="dead")return;
   clearBiberTimer();
-  biberTourActive = false;
-
-  document.getElementById("biberMessage").style.display = "none";
-  document.getElementById("biberNextButton").textContent = "Weiter";
-
-  localStorage.setItem("biberDisabled", "yes");
-
-  const scene = document.getElementById("biberShotScene");
-
-  scene.classList.remove("active");
-  void scene.offsetWidth;
-  scene.classList.add("active");
-
-  setTimeout(() => {
-    scene.classList.remove("active");
-  }, 1800);
-}
-
-function startTour() {
-  if (localStorage.getItem("biberDisabled") === "yes") {
-    return;
-  }
-
-  clearBiberTimer();
-  tourStep = 0;
-  biberTourActive = true;
-
+  tourStep=0;
+  biberTourActive=true;
   showBiber(tour[0]);
-
-  document.getElementById("biberNextButton").textContent = "Weiter";
+  document.getElementById("biberNextButton").textContent="Weiter";
 }
-
 
 // ======================================
 // SUPABASE UND DATEN LADEN
 // ======================================
-
-async function initialize() {
-  db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-
+async function initialize(){
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
   await loadData();
 
-  if (
-    localStorage.getItem("biberDisabled") !== "yes" &&
-    localStorage.getItem("biberSeen") !== "yes"
-  ) {
-    localStorage.setItem("biberSeen", "yes");
+  updateBiberAppearance();
 
-    setTimeout(() => {
-      startTour();
-    }, 1500);
+  if(biberState==="dead"){
+    document.getElementById("biberMessage").style.display="none";
+  }
+
+  if(localStorage.getItem("biberSeen")!=="yes"&&biberState!=="dead"){
+    localStorage.setItem("biberSeen","yes");
+    setTimeout(()=>startTour(),1500);
   }
 }
 
-async function loadData() {
-  const [catResult, termResult] = await Promise.all([
-    db.from("categories")
-      .select("*")
-      .order("sort_order"),
-
-    db.from("terms")
-      .select("*, categories(name)")
-      .order("term")
+async function loadData(){
+  const [catResult,termResult]=await Promise.all([
+    db.from("categories").select("*").order("sort_order"),
+    db.from("terms").select("*, categories(name)").order("term")
   ]);
 
-  if (catResult.error || termResult.error) {
-    document.getElementById("termGrid").textContent =
-      "Fehler beim Laden der Daten. Bitte Supabase-Einstellungen prüfen.";
-
-    console.error(catResult.error, termResult.error);
+  if(catResult.error||termResult.error){
+    document.getElementById("termGrid").textContent="Fehler beim Laden der Daten. Bitte Supabase-Einstellungen prüfen.";
+    console.error(catResult.error,termResult.error);
     return;
   }
 
-  categories = catResult.data || [];
-  terms = termResult.data || [];
+  categories=catResult.data||[];
+  terms=termResult.data||[];
 
   renderCategories();
   renderTerms();
   renderCategorySelect();
-
-  if (isAdmin) {
-    renderAdminTerms();
-  }
+  if(isAdmin)renderAdminTerms();
 }
-
 
 // ======================================
 // KATEGORIEN
 // ======================================
+function renderCategories(){
+  const el=document.getElementById("categories");
+  el.innerHTML="";
 
-function renderCategories() {
-  const el = document.getElementById("categories");
-  el.innerHTML = "";
-
-  categories.forEach(cat => {
-    const button = document.createElement("button");
-
-    button.className =
-      "category" +
-      (currentCategory === cat.name ? " active" : "");
-
-    button.textContent = "▸ " + cat.name;
-    button.onclick = () => selectCategory(cat.name);
-
+  categories.forEach(cat=>{
+    const button=document.createElement("button");
+    button.className="category"+(currentCategory===cat.name?" active":"");
+    button.textContent="▸ "+cat.name;
+    button.onclick=()=>selectCategory(cat.name);
     el.appendChild(button);
   });
 }
 
-function renderCategorySelect() {
-  const select = document.getElementById("newCategory");
-  select.innerHTML = "";
-
-  categories.forEach(cat => {
-    const option = document.createElement("option");
-
-    option.value = cat.id;
-    option.textContent = cat.name;
-
+function renderCategorySelect(){
+  const select=document.getElementById("newCategory");
+  select.innerHTML="";
+  categories.forEach(cat=>{
+    const option=document.createElement("option");
+    option.value=cat.id;
+    option.textContent=cat.name;
     select.appendChild(option);
   });
 }
 
-function selectCategory(name) {
+function selectCategory(name){
   biberUserDidAction("Kategorie");
-
-  currentCategory = name;
-
-  document.getElementById("heading").textContent = name;
-
+  currentCategory=name;
+  document.getElementById("heading").textContent=name;
   renderCategories();
   renderTerms();
 }
 
-function showAll() {
+function showAll(){
   biberUserDidAction("AZ");
-
-  currentCategory = "Alle";
-
-  document.getElementById("heading").textContent =
-    "Alle Begriffe A–Z";
-
+  currentCategory="Alle";
+  document.getElementById("heading").textContent="Alle Begriffe A–Z";
   renderCategories();
   renderTerms();
 }
-
 
 // ======================================
 // BEGRIFFE ANZEIGEN UND SUCHEN
 // ======================================
+function renderTerms(){
+  const query=document.getElementById("search").value.toLowerCase();
+  const sort=document.getElementById("sort").value;
 
-function renderTerms() {
-  const query =
-    document.getElementById("search").value.toLowerCase();
-
-  const sort = document.getElementById("sort").value;
-
-  let filtered = terms.filter(t =>
-    (
-      currentCategory === "Alle" ||
-      t.categories?.name === currentCategory
-    ) &&
-    (
-      t.term.toLowerCase().includes(query) ||
-      (t.explanation || "").toLowerCase().includes(query) ||
-      (t.translation || "").toLowerCase().includes(query)
-    )
+  let filtered=terms.filter(t=>
+    (currentCategory==="Alle"||t.categories?.name===currentCategory)&&
+    (t.term.toLowerCase().includes(query)||
+    (t.explanation||"").toLowerCase().includes(query)||
+    (t.translation||"").toLowerCase().includes(query))
   );
 
-  filtered.sort((a, b) =>
-    a.term.localeCompare(b.term, "de")
-  );
+  filtered.sort((a,b)=>a.term.localeCompare(b.term,"de"));
+  if(sort==="za")filtered.reverse();
 
-  if (sort === "za") {
-    filtered.reverse();
-  }
+  const grid=document.getElementById("termGrid");
+  grid.innerHTML="";
 
-  const grid = document.getElementById("termGrid");
-  grid.innerHTML = "";
-
-  if (!filtered.length) {
-    grid.innerHTML =
-      '<p class="empty">Keine Begriffe gefunden. 🦫</p>';
+  if(!filtered.length){
+    grid.innerHTML='<p class="empty">Keine Begriffe gefunden.</p>';
     return;
   }
 
-  filtered.forEach(t => {
-    const card = document.createElement("div");
-    card.className = "term";
+  filtered.forEach(t=>{
+    const card=document.createElement("div");
+    card.className="term";
 
-    const title = document.createElement("h3");
-    title.textContent = t.term;
+    const title=document.createElement("h3");
+    title.textContent=t.term;
 
-    const description = document.createElement("p");
-    description.textContent = t.explanation;
+    const description=document.createElement("p");
+    description.textContent=t.explanation;
 
-    const tag = document.createElement("span");
-    tag.className = "tag";
-    tag.textContent = t.categories?.name || "Sonstiges";
+    const tag=document.createElement("span");
+    tag.className="tag";
+    tag.textContent=t.categories?.name||"Sonstiges";
 
-    card.append(title, description, tag);
-
-    card.onclick = () => openTerm(t);
-
+    card.append(title,description,tag);
+    card.onclick=()=>openTerm(t);
     grid.appendChild(card);
   });
 }
 
-
 // ======================================
 // BEGRIFF MIT BILDERN UND AUDIO ÖFFNEN
 // ======================================
-
-async function openTerm(t) {
+async function openTerm(t){
   biberUserDidAction("Begriff");
 
-  const detail = document.getElementById("termDetail");
-  detail.innerHTML = "";
+  const detail=document.getElementById("termDetail");
+  detail.innerHTML="";
 
-  const title = document.createElement("h2");
-  title.textContent = t.term;
+  const title=document.createElement("h2");
+  title.textContent=t.term;
   detail.appendChild(title);
 
-  const fields = [
-    ["Erklärung", t.explanation],
-    ["Hochdeutsch", t.translation],
-    ["Beispiel", t.example]
+  const fields=[
+    ["Erklärung",t.explanation],
+    ["Hochdeutsch",t.translation],
+    ["Beispiel",t.example]
   ];
 
-  fields.forEach(([label, value]) => {
-    if (!value) return;
-
-    const h = document.createElement("h3");
-    h.textContent = label;
-
-    const p = document.createElement("p");
-    p.textContent = value;
-
-    detail.append(h, p);
+  fields.forEach(([label,value])=>{
+    if(!value)return;
+    const h=document.createElement("h3");
+    h.textContent=label;
+    const p=document.createElement("p");
+    p.textContent=value;
+    detail.append(h,p);
   });
 
-  const loading = document.createElement("p");
-  loading.textContent = "Medien werden geladen ...";
+  const loading=document.createElement("p");
+  loading.textContent="Medien werden geladen ...";
   detail.appendChild(loading);
 
-  document.getElementById("termOverlay").style.display = "flex";
+  document.getElementById("termOverlay").style.display="flex";
 
-  const mediaResult = await db
-    .from("term_media")
-    .select("*")
-    .eq("term_id", t.id)
-    .order("created_at");
-
+  const mediaResult=await db.from("term_media").select("*").eq("term_id",t.id).order("created_at");
   loading.remove();
 
-  if (mediaResult.error) {
-    const error = document.createElement("p");
-    error.textContent = "Medien konnten nicht geladen werden.";
+  if(mediaResult.error){
+    const error=document.createElement("p");
+    error.textContent="Medien konnten nicht geladen werden.";
     detail.appendChild(error);
     return;
   }
 
-  const media = mediaResult.data || [];
+  const media=mediaResult.data||[];
+  const images=media.filter(item=>item.media_type==="image");
 
-  const images = media.filter(
-    item => item.media_type === "image"
-  );
-
-  if (images.length > 0) {
-    const heading = document.createElement("h3");
-    heading.textContent = "🖼️ Bilder und Memes";
-
+  if(images.length>0){
+    const heading=document.createElement("h3");
+    heading.textContent="🖼️ Bilder und Memes";
     detail.appendChild(heading);
 
-    images.forEach(item => {
-      const url = db.storage
-        .from("duden-images")
-        .getPublicUrl(item.file_path).data.publicUrl;
-
-      const image = document.createElement("img");
-
-      image.src = url;
-      image.alt = item.caption || t.term;
-      image.className = "media-image";
-      image.loading = "lazy";
-
+    images.forEach(item=>{
+      const url=db.storage.from("duden-images").getPublicUrl(item.file_path).data.publicUrl;
+      const image=document.createElement("img");
+      image.src=url;
+      image.alt=item.caption||t.term;
+      image.className="media-image";
+      image.loading="lazy";
       detail.appendChild(image);
 
-      if (item.caption) {
-        const caption = document.createElement("p");
-        caption.textContent = item.caption;
-        caption.className = "media-caption";
-
+      if(item.caption){
+        const caption=document.createElement("p");
+        caption.textContent=item.caption;
+        caption.className="media-caption";
         detail.appendChild(caption);
       }
     });
   }
 
-  const audioFiles = media.filter(
-    item => item.media_type === "audio"
-  );
-
-  const audioHeading = document.createElement("h3");
-  audioHeading.textContent = "🎤 Sprachnachrichten";
-
+  const audioFiles=media.filter(item=>item.media_type==="audio");
+  const audioHeading=document.createElement("h3");
+  audioHeading.textContent="🎤 Sprachnachrichten";
   detail.appendChild(audioHeading);
 
-  if (audioFiles.length === 0) {
-    const empty = document.createElement("p");
-    empty.textContent =
-      "Noch keine Sprachnachrichten vorhanden.";
-
+  if(audioFiles.length===0){
+    const empty=document.createElement("p");
+    empty.textContent="Noch keine Sprachnachrichten vorhanden.";
     detail.appendChild(empty);
-  } else {
-    audioFiles.forEach(item => {
-      const url = db.storage
-        .from("duden-audio")
-        .getPublicUrl(item.file_path).data.publicUrl;
+  }else{
+    audioFiles.forEach(item=>{
+      const url=db.storage.from("duden-audio").getPublicUrl(item.file_path).data.publicUrl;
 
-      if (item.caption) {
-        const caption = document.createElement("p");
-        caption.textContent = item.caption;
-
+      if(item.caption){
+        const caption=document.createElement("p");
+        caption.textContent=item.caption;
         detail.appendChild(caption);
       }
 
-      const audio = document.createElement("audio");
-
-      audio.controls = true;
-      audio.preload = "metadata";
-      audio.src = url;
-      audio.style.cssText =
-        "width:100%;margin-bottom:15px;";
-
+      const audio=document.createElement("audio");
+      audio.controls=true;
+      audio.preload="metadata";
+      audio.src=url;
+      audio.style.cssText="width:100%;margin-bottom:15px";
       detail.appendChild(audio);
     });
   }
 }
 
-function closeTerm() {
-  document.getElementById("termOverlay").style.display = "none";
+function closeTerm(){
+  document.getElementById("termOverlay").style.display="none";
 }
-
 
 // ======================================
 // ADMIN: BEGRIFFE VERWALTEN
 // ======================================
+function renderAdminTerms(){
+  const list=document.getElementById("adminTermList");
+  if(!list)return;
+  list.innerHTML="";
 
-function renderAdminTerms() {
-  const list = document.getElementById("adminTermList");
-
-  if (!list) return;
-
-  list.innerHTML = "";
-
-  if (!terms.length) {
-    list.textContent = "Noch keine Begriffe vorhanden.";
+  if(!terms.length){
+    list.textContent="Noch keine Begriffe vorhanden.";
     return;
   }
 
-  terms.forEach(t => {
-    const item = document.createElement("div");
+  terms.forEach(t=>{
+    const item=document.createElement("div");
+    item.style.cssText="background:var(--panel2);padding:14px;margin:10px 0;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap";
 
-    item.style.cssText =
-      "background:var(--panel2);padding:14px;margin:10px 0;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap";
+    const name=document.createElement("strong");
+    name.textContent=t.term;
 
-    const name = document.createElement("strong");
-    name.textContent = t.term;
+    const actions=document.createElement("div");
+    actions.className="admin-actions";
 
-    const actions = document.createElement("div");
-    actions.className = "admin-actions";
+    const edit=document.createElement("button");
+    edit.textContent="Bearbeiten";
+    edit.onclick=()=>editTerm(t);
 
-    const edit = document.createElement("button");
-    edit.textContent = "Bearbeiten";
-    edit.onclick = () => editTerm(t);
+    const del=document.createElement("button");
+    del.textContent="Löschen";
+    del.className="secondary";
+    del.onclick=()=>deleteTerm(t.id,t.term);
 
-    const del = document.createElement("button");
-    del.textContent = "Löschen";
-    del.className = "secondary";
-    del.onclick = () => deleteTerm(t.id, t.term);
+    const imageButton=document.createElement("button");
+    imageButton.textContent="🖼️ Bild hochladen";
+    imageButton.className="secondary";
 
-    const imageButton = document.createElement("button");
-    imageButton.textContent = "🖼️ Bild hochladen";
-    imageButton.className = "secondary";
+    const imageInput=document.createElement("input");
+    imageInput.type="file";
+    imageInput.accept="image/jpeg,image/png,image/gif,image/webp";
+    imageInput.style.display="none";
+    imageButton.onclick=()=>imageInput.click();
+    imageInput.onchange=()=>{if(imageInput.files.length>0)uploadImage(t,imageInput)};
 
-    const imageInput = document.createElement("input");
-    imageInput.type = "file";
-    imageInput.accept =
-      "image/jpeg,image/png,image/gif,image/webp";
-    imageInput.style.display = "none";
+    const audioButton=document.createElement("button");
+    audioButton.textContent="🎤 Sprachnachricht hochladen";
+    audioButton.className="secondary";
 
-    imageButton.onclick = () => imageInput.click();
+    const audioInput=document.createElement("input");
+    audioInput.type="file";
+    audioInput.accept=".ogg,.opus,.m4a,.mp3,.wav,.aac,audio/*";
+    audioInput.style.display="none";
+    audioButton.onclick=()=>audioInput.click();
+    audioInput.onchange=()=>{if(audioInput.files.length>0)uploadAudio(t,audioInput)};
 
-    imageInput.onchange = () => {
-      if (imageInput.files.length > 0) {
-        uploadImage(t, imageInput);
-      }
-    };
-
-    const audioButton = document.createElement("button");
-    audioButton.textContent =
-      "🎤 Sprachnachricht hochladen";
-    audioButton.className = "secondary";
-
-    const audioInput = document.createElement("input");
-    audioInput.type = "file";
-    audioInput.accept =
-      ".ogg,.opus,.m4a,.mp3,.wav,.aac,audio/*";
-    audioInput.style.display = "none";
-
-    audioButton.onclick = () => audioInput.click();
-
-    audioInput.onchange = () => {
-      if (audioInput.files.length > 0) {
-        uploadAudio(t, audioInput);
-      }
-    };
-
-    actions.append(
-      edit,
-      del,
-      imageButton,
-      imageInput,
-      audioButton,
-      audioInput
-    );
-
-    item.append(name, actions);
+    actions.append(edit,del,imageButton,imageInput,audioButton,audioInput);
+    item.append(name,actions);
     list.appendChild(item);
   });
 }
 
-
 // ======================================
-// BILDER UND MEMES HOCHLADEN
+// BILDER HOCHLADEN
 // ======================================
+async function uploadImage(t,input){
+  if(!isAdmin)return;
+  const file=input.files[0];
+  if(!file)return;
 
-async function uploadImage(t, input) {
-  if (!isAdmin) return;
-
-  const file = input.files[0];
-  if (!file) return;
-
-  const allowedTypes = [
-    "image/jpeg",
-    "image/png",
-    "image/gif",
-    "image/webp"
-  ];
-
-  if (!allowedTypes.includes(file.type)) {
+  const allowedTypes=["image/jpeg","image/png","image/gif","image/webp"];
+  if(!allowedTypes.includes(file.type)){
     alert("Bitte verwende JPG, PNG, GIF oder WebP.");
-    input.value = "";
+    input.value="";
     return;
   }
 
-  if (file.size > 10 * 1024 * 1024) {
+  if(file.size>10*1024*1024){
     alert("Das Bild darf maximal 10 MB groß sein.");
-    input.value = "";
+    input.value="";
     return;
   }
 
-  const status = document.getElementById("adminStatus");
-  status.textContent = "Bild wird hochgeladen ...";
+  const status=document.getElementById("adminStatus");
+  status.textContent="Bild wird hochgeladen ...";
 
-  const safeName = file.name.replace(
-    /[^a-zA-Z0-9._-]/g,
-    "_"
-  );
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const filePath=t.id+"/"+Date.now()+"_"+safeName;
 
-  const filePath =
-    t.id + "/" + Date.now() + "_" + safeName;
+  const upload=await db.storage.from("duden-images").upload(filePath,file,{contentType:file.type,upsert:false});
 
-  const upload = await db.storage
-    .from("duden-images")
-    .upload(filePath, file, {
-      contentType: file.type,
-      upsert: false
-    });
-
-  if (upload.error) {
-    status.textContent =
-      "Upload fehlgeschlagen: " + upload.error.message;
-
-    input.value = "";
+  if(upload.error){
+    status.textContent="Upload fehlgeschlagen: "+upload.error.message;
+    input.value="";
     return;
   }
 
-  const caption = prompt(
-    "Beschreibung des Bildes (optional):",
-    ""
-  );
-
-  const result = await db.from("term_media").insert({
-    term_id: t.id,
-    media_type: "image",
-    file_path: filePath,
-    caption: caption === null ? "" : caption.trim()
+  const caption=prompt("Beschreibung des Bildes (optional):","");
+  const result=await db.from("term_media").insert({
+    term_id:t.id,
+    media_type:"image",
+    file_path:filePath,
+    caption:caption===null?"":caption.trim()
   });
 
-  if (result.error) {
-    await db.storage
-      .from("duden-images")
-      .remove([filePath]);
-
-    status.textContent =
-      "Fehler beim Speichern: " + result.error.message;
-
-    input.value = "";
+  if(result.error){
+    await db.storage.from("duden-images").remove([filePath]);
+    status.textContent="Fehler beim Speichern: "+result.error.message;
+    input.value="";
     return;
   }
 
-  status.textContent =
-    "Bild für '" + t.term + "' erfolgreich hochgeladen!";
-
-  input.value = "";
-
+  status.textContent="Bild für '"+t.term+"' erfolgreich hochgeladen!";
+  input.value="";
   await loadData();
 }
 
-
 // ======================================
-// WHATSAPP-SPRACHNACHRICHT HOCHLADEN
+// SPRACHNACHRICHT HOCHLADEN
 // ======================================
+async function uploadAudio(t,input){
+  if(!isAdmin)return;
+  const file=input.files[0];
+  if(!file)return;
 
-async function uploadAudio(t, input) {
-  if (!isAdmin) return;
+  const allowedExtensions=["ogg","opus","m4a","mp3","wav","aac"];
+  const extension=file.name.split(".").pop().toLowerCase();
 
-  const file = input.files[0];
-  if (!file) return;
-
-  const allowedExtensions = [
-    "ogg",
-    "opus",
-    "m4a",
-    "mp3",
-    "wav",
-    "aac"
-  ];
-
-  const extension = file.name.split(".").pop().toLowerCase();
-
-  if (!allowedExtensions.includes(extension)) {
+  if(!allowedExtensions.includes(extension)){
     alert("Dieses Audioformat wird nicht unterstützt.");
-    input.value = "";
+    input.value="";
     return;
   }
 
-  const status = document.getElementById("adminStatus");
-  status.textContent =
-    "Sprachnachricht wird hochgeladen ...";
+  const status=document.getElementById("adminStatus");
+  status.textContent="Sprachnachricht wird hochgeladen ...";
 
-  const safeName = file.name.replace(
-    /[^a-zA-Z0-9._-]/g,
-    "_"
-  );
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const filePath=t.id+"/"+Date.now()+"_"+safeName;
 
-  const filePath =
-    t.id + "/" + Date.now() + "_" + safeName;
+  const mimeTypes={ogg:"audio/ogg",opus:"audio/ogg",m4a:"audio/mp4",mp3:"audio/mpeg",wav:"audio/wav",aac:"audio/aac"};
+  const contentType=file.type||mimeTypes[extension];
 
-  const mimeTypes = {
-    ogg: "audio/ogg",
-    opus: "audio/ogg",
-    m4a: "audio/mp4",
-    mp3: "audio/mpeg",
-    wav: "audio/wav",
-    aac: "audio/aac"
-  };
+  const upload=await db.storage.from("duden-audio").upload(filePath,file,{contentType,upsert:false});
 
-  const contentType = file.type || mimeTypes[extension];
-
-  const upload = await db.storage
-    .from("duden-audio")
-    .upload(filePath, file, {
-      contentType: contentType,
-      upsert: false
-    });
-
-  if (upload.error) {
-    status.textContent =
-      "Upload fehlgeschlagen: " + upload.error.message;
-
-    input.value = "";
+  if(upload.error){
+    status.textContent="Upload fehlgeschlagen: "+upload.error.message;
+    input.value="";
     return;
   }
 
-  const caption = prompt(
-    "Beschreibung der Sprachnachricht (optional):",
-    ""
-  );
-
-  const result = await db.from("term_media").insert({
-    term_id: t.id,
-    media_type: "audio",
-    file_path: filePath,
-    caption: caption === null ? "" : caption.trim()
+  const caption=prompt("Beschreibung der Sprachnachricht (optional):","");
+  const result=await db.from("term_media").insert({
+    term_id:t.id,
+    media_type:"audio",
+    file_path:filePath,
+    caption:caption===null?"":caption.trim()
   });
 
-  if (result.error) {
-    await db.storage
-      .from("duden-audio")
-      .remove([filePath]);
-
-    status.textContent =
-      "Fehler beim Speichern: " + result.error.message;
-
-    input.value = "";
+  if(result.error){
+    await db.storage.from("duden-audio").remove([filePath]);
+    status.textContent="Fehler beim Speichern: "+result.error.message;
+    input.value="";
     return;
   }
 
-  status.textContent =
-    "Sprachnachricht für '" + t.term +
-    "' erfolgreich hochgeladen!";
-
-  input.value = "";
-
+  status.textContent="Sprachnachricht für '"+t.term+"' erfolgreich hochgeladen!";
+  input.value="";
   await loadData();
 }
-
 
 // ======================================
 // BEGRIFFE BEARBEITEN
 // ======================================
+async function editTerm(t){
+  const term=prompt("Begriff:",t.term);
+  if(term===null)return;
 
-async function editTerm(t) {
-  const term = prompt("Begriff:", t.term);
-  if (term === null) return;
+  const explanation=prompt("Erklärung:",t.explanation||"");
+  if(explanation===null)return;
 
-  const explanation = prompt(
-    "Erklärung:",
-    t.explanation || ""
-  );
-  if (explanation === null) return;
+  const translation=prompt("Hochdeutsch-Übersetzung:",t.translation||"");
+  if(translation===null)return;
 
-  const translation = prompt(
-    "Hochdeutsch-Übersetzung:",
-    t.translation || ""
-  );
-  if (translation === null) return;
+  const example=prompt("Beispiel:",t.example||"");
+  if(example===null)return;
 
-  const example = prompt(
-    "Beispiel:",
-    t.example || ""
-  );
-  if (example === null) return;
+  const result=await db.from("terms").update({
+    term:term.trim(),
+    explanation:explanation.trim(),
+    translation:translation.trim(),
+    example:example.trim()
+  }).eq("id",t.id);
 
-  const result = await db.from("terms").update({
-    term: term.trim(),
-    explanation: explanation.trim(),
-    translation: translation.trim(),
-    example: example.trim()
-  }).eq("id", t.id);
-
-  if (result.error) {
-    alert(
-      "Fehler beim Bearbeiten: " + result.error.message
-    );
+  if(result.error){
+    alert("Fehler beim Bearbeiten: "+result.error.message);
     return;
   }
 
-  document.getElementById("adminStatus").textContent =
-    "Begriff erfolgreich bearbeitet!";
-
+  document.getElementById("adminStatus").textContent="Begriff erfolgreich bearbeitet!";
   await loadData();
 }
-
 
 // ======================================
 // BEGRIFFE LÖSCHEN
 // ======================================
+async function deleteTerm(id,name){
+  if(!confirm('Möchtest du "'+name+'" wirklich löschen?'))return;
 
-async function deleteTerm(id, name) {
-  if (!confirm(
-    'Möchtest du "' + name + '" wirklich löschen?'
-  )) {
+  const result=await db.from("terms").delete().eq("id",id);
+
+  if(result.error){
+    alert("Fehler beim Löschen: "+result.error.message);
     return;
   }
 
-  const result = await db
-    .from("terms")
-    .delete()
-    .eq("id", id);
-
-  if (result.error) {
-    alert("Fehler beim Löschen: " + result.error.message);
-    return;
-  }
-
-  document.getElementById("adminStatus").textContent =
-    "Begriff erfolgreich gelöscht!";
-
+  document.getElementById("adminStatus").textContent="Begriff erfolgreich gelöscht!";
   await loadData();
 }
-
 
 // ======================================
 // ADMIN ANMELDUNG
 // ======================================
-
-function openLogin() {
-  document.getElementById("loginOverlay").style.display =
-    "flex";
+function openLogin(){
+  document.getElementById("loginOverlay").style.display="flex";
+}
+function closeLogin(){
+  document.getElementById("loginOverlay").style.display="none";
 }
 
-function closeLogin() {
-  document.getElementById("loginOverlay").style.display =
-    "none";
-}
+async function login(){
+  if(!db)return;
 
-async function login() {
-  if (!db) return;
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  const status=document.getElementById("loginStatus");
+  status.textContent="Anmeldung läuft...";
 
-  const email =
-    document.getElementById("email").value.trim();
+  const result=await db.auth.signInWithPassword({email,password});
 
-  const password =
-    document.getElementById("password").value;
-
-  const status =
-    document.getElementById("loginStatus");
-
-  status.textContent = "Anmeldung läuft...";
-
-  const result = await db.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (result.error) {
-    status.textContent =
-      "Anmeldung fehlgeschlagen: " + result.error.message;
+  if(result.error){
+    status.textContent="Anmeldung fehlgeschlagen: "+result.error.message;
     return;
   }
 
-  const admin = await db.rpc("is_admin");
+  const admin=await db.rpc("is_admin");
 
-  if (admin.error || admin.data !== true) {
+  if(admin.error||admin.data!==true){
     await db.auth.signOut();
-
-    status.textContent =
-      "Dieses Konto hat keine Admin-Berechtigung.";
-
+    status.textContent="Dieses Konto hat keine Admin-Berechtigung.";
     return;
   }
 
-  isAdmin = true;
-
-  document.getElementById("adminPanel").style.display =
-    "block";
-
+  isAdmin=true;
+  document.getElementById("adminPanel").style.display="block";
   await loadData();
   renderAdminTerms();
-
-  status.textContent = "Erfolgreich angemeldet!";
-
+  status.textContent="Erfolgreich angemeldet!";
   closeLogin();
 }
-
 
 // ======================================
 // ADMIN ABMELDUNG
 // ======================================
-
-async function logout() {
-  if (db) {
-    await db.auth.signOut();
-  }
-
-  isAdmin = false;
-
-  document.getElementById("adminPanel").style.display =
-    "none";
+async function logout(){
+  if(db)await db.auth.signOut();
+  isAdmin=false;
+  document.getElementById("adminPanel").style.display="none";
 }
-
 
 // ======================================
 // NEUEN BEGRIFF HINZUFÜGEN
 // ======================================
+async function addTerm(){
+  if(!isAdmin)return;
 
-async function addTerm() {
-  if (!isAdmin) return;
+  const term=document.getElementById("newTerm").value.trim();
+  const category_id=document.getElementById("newCategory").value;
+  const explanation=document.getElementById("newExplanation").value.trim();
+  const translation=document.getElementById("newTranslation").value.trim();
+  const example=document.getElementById("newExample").value.trim();
+  const status=document.getElementById("adminStatus");
 
-  const term =
-    document.getElementById("newTerm").value.trim();
-
-  const category_id =
-    document.getElementById("newCategory").value;
-
-  const explanation =
-    document.getElementById("newExplanation").value.trim();
-
-  const translation =
-    document.getElementById("newTranslation").value.trim();
-
-  const example =
-    document.getElementById("newExample").value.trim();
-
-  const status =
-    document.getElementById("adminStatus");
-
-  if (!term || !explanation) {
-    status.textContent =
-      "Begriff und Erklärung sind erforderlich.";
+  if(!term||!explanation){
+    status.textContent="Begriff und Erklärung sind erforderlich.";
     return;
   }
 
-  const result = await db.from("terms").insert({
-    term,
-    category_id,
-    explanation,
-    translation,
-    example
-  });
+  const result=await db.from("terms").insert({term,category_id,explanation,translation,example});
 
-  if (result.error) {
-    status.textContent =
-      "Fehler: " + result.error.message;
+  if(result.error){
+    status.textContent="Fehler: "+result.error.message;
     return;
   }
 
-  status.textContent = "Begriff gespeichert!";
+  status.textContent="Begriff gespeichert!";
 
-  [
-    "newTerm",
-    "newExplanation",
-    "newTranslation",
-    "newExample"
-  ].forEach(id => {
-    document.getElementById(id).value = "";
+  ["newTerm","newExplanation","newTranslation","newExample"].forEach(id=>{
+    document.getElementById(id).value="";
   });
 
   await loadData();
 }
 
-
 // ======================================
 // WEBSITE STARTEN
 // ======================================
-
 initialize();
-
 </script>
 </body>
 </html>
