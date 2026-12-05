@@ -412,7 +412,95 @@ function openTerm(t) {
 function closeTerm() {
  document.getElementById("termOverlay").style.display = "none";
 }
+// Admin: gespeicherte Begriffe anzeigen
+function renderAdminTerms() {
+  const list = document.getElementById("adminTermList");
+  if (!list) return;
 
+  list.innerHTML = "";
+
+  if (!terms.length) {
+    list.textContent = "Noch keine Begriffe vorhanden.";
+    return;
+  }
+
+  terms.forEach(t => {
+    const item = document.createElement("div");
+    item.style.cssText =
+      "background:var(--panel2);padding:14px;margin:10px 0;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap";
+
+    const name = document.createElement("strong");
+    name.textContent = t.term;
+
+    const actions = document.createElement("div");
+
+    const edit = document.createElement("button");
+    edit.textContent = "Bearbeiten";
+    edit.onclick = () => editTerm(t);
+
+    const del = document.createElement("button");
+    del.textContent = "Löschen";
+    del.className = "secondary";
+    del.style.marginLeft = "8px";
+    del.onclick = () => deleteTerm(t.id, t.term);
+
+    actions.append(edit, del);
+    item.append(name, actions);
+    list.appendChild(item);
+  });
+}
+
+async function editTerm(t) {
+  const term = prompt("Begriff:", t.term);
+  if (term === null) return;
+
+  const explanation = prompt("Erklärung:", t.explanation || "");
+  if (explanation === null) return;
+
+  const translation = prompt(
+    "Hochdeutsch-Übersetzung:",
+    t.translation || ""
+  );
+  if (translation === null) return;
+
+  const example = prompt("Beispiel:", t.example || "");
+  if (example === null) return;
+
+  const result = await db.from("terms").update({
+    term: term.trim(),
+    explanation: explanation.trim(),
+    translation: translation.trim(),
+    example: example.trim()
+  }).eq("id", t.id);
+
+  if (result.error) {
+    alert("Fehler beim Bearbeiten: " + result.error.message);
+    return;
+  }
+
+  document.getElementById("adminStatus").textContent =
+    "Begriff erfolgreich bearbeitet!";
+
+  await loadData();
+}
+
+async function deleteTerm(id, name) {
+  if (!confirm('Möchtest du "' + name + '" wirklich löschen?')) {
+    return;
+  }
+
+  const result = await db.from("terms").delete().eq("id", id);
+
+  if (result.error) {
+    alert("Fehler beim Löschen: " + result.error.message);
+    return;
+  }
+
+  document.getElementById("adminStatus").textContent =
+    "Begriff erfolgreich gelöscht!";
+
+  await loadData();
+}
 // Admin
 function openLogin() {
  document.getElementById("loginOverlay").style.display = "flex";
