@@ -224,11 +224,63 @@ select {
   border:1px solid var(--accent);
   border-radius:13px;
   padding:15px;
-  max-width:260px;
+  max-width:280px;
   line-height:1.5;
   box-shadow:0 5px 25px #0008;
 }
 .biber-message button {margin-top:10px}
+.biber-shot-scene {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  pointer-events:none;
+  overflow:hidden;
+}
+.biber-shot-scene.active {display:block}
+.biber-shotgun {
+  position:absolute;
+  right:100px;
+  bottom:100px;
+  font-size:75px;
+  transform:rotate(-25deg);
+  animation:gunAppear .35s ease-out;
+}
+.biber-bang {
+  position:absolute;
+  right:170px;
+  bottom:210px;
+  font-size:65px;
+  font-weight:1000;
+  color:#ffcf33;
+  text-shadow:4px 4px #d13c22;
+  opacity:0;
+}
+.biber-shot-scene.active .biber-bang {
+  animation:bangAppear .7s ease-out .25s forwards;
+}
+.biber-flying {
+  position:absolute;
+  right:25px;
+  bottom:25px;
+  font-size:75px;
+}
+.biber-shot-scene.active .biber-flying {
+  animation:biberFly 1.3s ease-in forwards .3s;
+}
+@keyframes gunAppear {
+  from {transform:translateX(100px) rotate(-25deg);opacity:0}
+  to {transform:translateX(0) rotate(-25deg);opacity:1}
+}
+@keyframes bangAppear {
+  0% {opacity:0;transform:scale(.2) rotate(-20deg)}
+  30% {opacity:1;transform:scale(1.5) rotate(10deg)}
+  100% {opacity:0;transform:scale(1.8)}
+}
+@keyframes biberFly {
+  0% {transform:translate(0,0) rotate(0);opacity:1}
+  100% {transform:translate(-300px,-550px) rotate(720deg);opacity:0}
+}
 .admin-panel {
   display:none;
   background:var(--panel);
@@ -253,9 +305,7 @@ select {
   gap:8px;
   flex-wrap:wrap;
 }
-.admin-actions button {
-  margin:0;
-}
+.admin-actions button {margin:0}
 .media-image {
   width:100%;
   max-width:600px;
@@ -300,6 +350,8 @@ footer {
     bottom:14px;
   }
   .biber-message {max-width:210px}
+  .biber-shotgun {right:25px;bottom:100px}
+  .biber-bang {right:75px;bottom:200px}
 }
 </style>
 </head>
@@ -341,7 +393,7 @@ footer {
       id="search"
       class="search"
       placeholder="🔎 Begriff suchen ..."
-      oninput="renderTerms()"
+      oninput="biberUserDidAction('Suche'); renderTerms()"
     >
 
     <div class="toolbar">
@@ -394,11 +446,17 @@ footer {
   Hier Gaming & Gruppen Slang · Unser inoffizieller Freundeskreis-Duden
 </footer>
 
+<div id="biberShotScene" class="biber-shot-scene">
+  <div class="biber-shotgun">🔫</div>
+  <div class="biber-bang">PENG!!!</div>
+  <div class="biber-flying">🦫</div>
+</div>
+
 <div class="biber">
   <div id="biberMessage" class="biber-message">
     <strong>🦫 Biber-Bot</strong>
     <p id="biberText"></p>
-    <button onclick="nextTour()">Weiter</button>
+    <button id="biberNextButton" onclick="nextTour()">Weiter</button>
     <button class="secondary" onclick="closeBiber()">Ruhe!</button>
   </div>
 
@@ -466,23 +524,88 @@ let isAdmin = false;
 
 
 // ======================================
-// BIBER-BOT
+// BIBER-BOT - PERSÖNLICHKEIT
 // ======================================
 
 const tour = [
-  "Na endlich! 🦫 Willkommen im Gruppen-Duden. Ich bin der Biber-Bot und werde dir jetzt zeigen, wie dieser Laden funktioniert.",
-  "Das Suchfeld! Hier kannst du jeden Begriff eingeben. Ich hoffe, du weißt wenigstens, wie man tippt.",
-  "Links findest du unsere Kategorien. Gaming, Gruppenwörter, Insider und mehr. Klick einfach drauf!",
-  "Mit A–Z kannst du alle Begriffe alphabetisch durchstöbern. Sogar ohne meine Hilfe.",
-  "Klick auf einen Begriff, um seine Erklärung, Übersetzung und Beispiele anzusehen.",
-  "So, das war's erstmal. Wenn du wieder Hilfe brauchst, drück auf meinen Kopf. Aber wehe, du schaltest mich wieder aus! 🦫"
+  "Na endlich! 🦫 Willkommen im Gruppen-Duden. Ich bin der Biber-Bot. Und ja, ich bin hier offensichtlich der Einzige, der arbeitet.",
+  "Erste Aufgabe: Benutze das Suchfeld und suche irgendeinen Begriff. Los, das wirst du doch wohl hinbekommen!",
+  "Links findest du unsere Kategorien. Klick auf eine Kategorie. Ich möchte sehen, ob du das auch schaffst!",
+  "Jetzt probier die A–Z-Übersicht aus. Keine Sorge, die Buchstaben beißen nicht.",
+  "Klick auf einen Begriff, um seine Erklärung, Übersetzung, Bilder und Sprachnachrichten anzusehen.",
+  "Geschafft! War doch gar nicht so schwer. Ohne mich wäre das hier wahrscheinlich nichts geworden. 🦫"
 ];
 
 let tourStep = 0;
+let biberTourActive = false;
+let biberNudgeTimer = null;
+let biberNudgeLevel = 0;
+
+const biberExpectedActions = {
+  1: "Suche",
+  2: "Kategorie",
+  3: "AZ",
+  4: "Begriff"
+};
 
 function showBiber(message) {
   document.getElementById("biberText").textContent = message;
   document.getElementById("biberMessage").style.display = "block";
+}
+
+function clearBiberTimer() {
+  if (biberNudgeTimer) {
+    clearTimeout(biberNudgeTimer);
+    biberNudgeTimer = null;
+  }
+}
+
+function scheduleBiberNudge() {
+  clearBiberTimer();
+
+  if (!biberTourActive || !biberExpectedActions[tourStep]) {
+    return;
+  }
+
+  biberNudgeTimer = setTimeout(() => {
+    if (!biberTourActive) return;
+
+    const messages = [
+      "Ähm ... hallo? Ich warte übrigens noch. 🦫",
+      "Muss ich das jetzt wirklich dreimal sagen?! Mach endlich weiter!",
+      "ICH STEHE HIER NICHT ZUM SPASS RUM! KLICK ENDLICH DARAUF!"
+    ];
+
+    showBiber(
+      messages[Math.min(biberNudgeLevel, messages.length - 1)]
+    );
+
+    if (biberNudgeLevel < 2) {
+      biberNudgeLevel++;
+    }
+
+    scheduleBiberNudge();
+  }, 9000);
+}
+
+function startBiberTimer() {
+  biberNudgeLevel = 0;
+  scheduleBiberNudge();
+}
+
+function biberUserDidAction(action) {
+  if (!biberTourActive) return;
+
+  if (biberExpectedActions[tourStep] !== action) {
+    return;
+  }
+
+  clearBiberTimer();
+  biberTourActive = false;
+
+  showBiber(
+    "Na also! Geht doch. 🦫 Ich wusste, dass du es irgendwann hinbekommst. Drück auf Weiter!"
+  );
 }
 
 function toggleBiber() {
@@ -490,43 +613,91 @@ function toggleBiber() {
 
   if (box.style.display === "block") {
     closeBiber();
-  } else {
-    const disabled =
-      localStorage.getItem("biberDisabled") === "yes";
-
-    if (disabled) {
-      showBiber(
-        "Ach, JETZT braucht man mich wieder?! Na schön. Was willst du wissen?"
-      );
-      localStorage.removeItem("biberDisabled");
-    } else {
-      showBiber(
-        "Was gibt's? Ich kann dir die Website erklären oder dich herumführen."
-      );
-    }
-  }
-}
-
-function nextTour() {
-  tourStep++;
-
-  if (tourStep >= tour.length) {
-    tourStep = 0;
-    closeBiber();
     return;
   }
 
+  const disabled =
+    localStorage.getItem("biberDisabled") === "yes";
+
+  if (disabled) {
+    localStorage.removeItem("biberDisabled");
+
+    showBiber(
+      "Ach, JETZT braucht man mich wieder?! Na schön. Ich hoffe, du hast deine Lektion gelernt."
+    );
+
+    document.getElementById("biberNextButton").textContent = "Weiter";
+    return;
+  }
+
+  showBiber(
+    "Was gibt's? Ich kann dir die Website erklären oder dich herumführen. Aber bitte verschwende nicht meine Zeit."
+  );
+
+  document.getElementById("biberNextButton").textContent = "Führung starten";
+  biberTourActive = false;
+  clearBiberTimer();
+}
+
+function nextTour() {
+  clearBiberTimer();
+
+  if (!biberTourActive && tourStep === 0) {
+    startTour();
+    return;
+  }
+
+  if (tourStep >= tour.length - 1) {
+    biberTourActive = false;
+    clearBiberTimer();
+    document.getElementById("biberMessage").style.display = "none";
+    tourStep = 0;
+    return;
+  }
+
+  tourStep++;
+  biberTourActive = true;
+
   showBiber(tour[tourStep]);
+
+  document.getElementById("biberNextButton").textContent =
+    tourStep === tour.length - 1 ? "Fertig" : "Weiter";
+
+  startBiberTimer();
 }
 
 function closeBiber() {
+  clearBiberTimer();
+  biberTourActive = false;
+
   document.getElementById("biberMessage").style.display = "none";
+  document.getElementById("biberNextButton").textContent = "Weiter";
+
   localStorage.setItem("biberDisabled", "yes");
+
+  const scene = document.getElementById("biberShotScene");
+
+  scene.classList.remove("active");
+  void scene.offsetWidth;
+  scene.classList.add("active");
+
+  setTimeout(() => {
+    scene.classList.remove("active");
+  }, 1800);
 }
 
 function startTour() {
+  if (localStorage.getItem("biberDisabled") === "yes") {
+    return;
+  }
+
+  clearBiberTimer();
   tourStep = 0;
+  biberTourActive = true;
+
   showBiber(tour[0]);
+
+  document.getElementById("biberNextButton").textContent = "Weiter";
 }
 
 
@@ -541,6 +712,17 @@ async function initialize() {
   );
 
   await loadData();
+
+  if (
+    localStorage.getItem("biberDisabled") !== "yes" &&
+    localStorage.getItem("biberSeen") !== "yes"
+  ) {
+    localStorage.setItem("biberSeen", "yes");
+
+    setTimeout(() => {
+      startTour();
+    }, 1500);
+  }
 }
 
 async function loadData() {
@@ -612,6 +794,8 @@ function renderCategorySelect() {
 }
 
 function selectCategory(name) {
+  biberUserDidAction("Kategorie");
+
   currentCategory = name;
 
   document.getElementById("heading").textContent = name;
@@ -621,10 +805,15 @@ function selectCategory(name) {
 }
 
 function showAll() {
-  selectCategory("Alle");
+  biberUserDidAction("AZ");
+
+  currentCategory = "Alle";
 
   document.getElementById("heading").textContent =
     "Alle Begriffe A–Z";
+
+  renderCategories();
+  renderTerms();
 }
 
 
@@ -695,6 +884,8 @@ function renderTerms() {
 // ======================================
 
 async function openTerm(t) {
+  biberUserDidAction("Begriff");
+
   const detail = document.getElementById("termDetail");
   detail.innerHTML = "";
 
@@ -743,9 +934,6 @@ async function openTerm(t) {
 
   const media = mediaResult.data || [];
 
-
-  // BILDER ANZEIGEN
-
   const images = media.filter(
     item => item.media_type === "image"
   );
@@ -779,9 +967,6 @@ async function openTerm(t) {
       }
     });
   }
-
-
-  // SPRAchnachrichten ANZEIGEN
 
   const audioFiles = media.filter(
     item => item.media_type === "audio"
@@ -857,23 +1042,14 @@ function renderAdminTerms() {
     const actions = document.createElement("div");
     actions.className = "admin-actions";
 
-
-    // BEARBEITEN
-
     const edit = document.createElement("button");
     edit.textContent = "Bearbeiten";
     edit.onclick = () => editTerm(t);
-
-
-    // LÖSCHEN
 
     const del = document.createElement("button");
     del.textContent = "Löschen";
     del.className = "secondary";
     del.onclick = () => deleteTerm(t.id, t.term);
-
-
-    // BILD UPLOAD
 
     const imageButton = document.createElement("button");
     imageButton.textContent = "🖼️ Bild hochladen";
@@ -893,9 +1069,6 @@ function renderAdminTerms() {
       }
     };
 
-
-    // AUDIO UPLOAD
-
     const audioButton = document.createElement("button");
     audioButton.textContent =
       "🎤 Sprachnachricht hochladen";
@@ -914,7 +1087,6 @@ function renderAdminTerms() {
         uploadAudio(t, audioInput);
       }
     };
-
 
     actions.append(
       edit,
