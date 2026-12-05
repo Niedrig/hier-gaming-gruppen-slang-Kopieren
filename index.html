@@ -392,27 +392,79 @@ function renderTerms() {
  });
 }
 
-function openTerm(t) {
- const detail = document.getElementById("termDetail");
- detail.innerHTML = "";
- const title = document.createElement("h2");
- title.textContent = t.term;
- detail.appendChild(title);
- const fields = [
-   ["Erklärung",t.explanation],
-   ["Hochdeutsch",t.translation],
-   ["Beispiel",t.example],
- ];
- fields.forEach(([label,value]) => {
-   if (!value) return;
-   const h = document.createElement("h3");
-   h.textContent = label;
-   const p = document.createElement("p");
-   p.textContent = value;
-   detail.append(h,p);
- });
- document.getElementById("termOverlay").style.display = "flex";
+
+async function openTerm(t) {
+  const detail = document.getElementById("termDetail");
+  detail.innerHTML = "";
+
+  const title = document.createElement("h2");
+  title.textContent = t.term;
+  detail.appendChild(title);
+
+  const fields = [
+    ["Erklärung", t.explanation],
+    ["Hochdeutsch", t.translation],
+    ["Beispiel", t.example]
+  ];
+
+  fields.forEach(([label, value]) => {
+    if (!value) return;
+
+    const h = document.createElement("h3");
+    h.textContent = label;
+
+    const p = document.createElement("p");
+    p.textContent = value;
+
+    detail.append(h, p);
+  });
+
+  // Sprachnachrichten laden
+  const mediaResult = await db
+    .from("term_media")
+    .select("*")
+    .eq("term_id", t.id)
+    .eq("media_type", "audio")
+    .order("created_at");
+
+  const audioHeading = document.createElement("h3");
+  audioHeading.textContent = "🎤 Sprachnachrichten";
+  detail.appendChild(audioHeading);
+
+  if (mediaResult.error) {
+    const error = document.createElement("p");
+    error.textContent = "Audiodateien konnten nicht geladen werden.";
+    detail.appendChild(error);
+  } else if (!mediaResult.data.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "Noch keine Sprachnachrichten vorhanden.";
+    detail.appendChild(empty);
+  } else {
+    mediaResult.data.forEach(media => {
+      const publicUrl = db.storage
+        .from("duden-audio")
+        .getPublicUrl(media.file_path).data.publicUrl;
+
+      if (media.caption) {
+        const caption = document.createElement("p");
+        caption.textContent = media.caption;
+        detail.appendChild(caption);
+      }
+
+      const audio = document.createElement("audio");
+      audio.controls = true;
+      audio.preload = "metadata";
+      audio.src = publicUrl;
+      audio.style.width = "100%";
+      audio.style.marginBottom = "15px";
+
+      detail.appendChild(audio);
+    });
+  }
+
+  document.getElementById("termOverlay").style.display = "flex";
 }
+
 function closeTerm() {
  document.getElementById("termOverlay").style.display = "none";
 }
