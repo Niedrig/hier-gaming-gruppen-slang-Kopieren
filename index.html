@@ -417,6 +417,8 @@ function closeTerm() {
  document.getElementById("termOverlay").style.display = "none";
 }
 // Admin: gespeicherte Begriffe anzeigen
+
+// Admin: gespeicherte Begriffe anzeigen
 function renderAdminTerms() {
   const list = document.getElementById("adminTermList");
   if (!list) return;
@@ -430,6 +432,7 @@ function renderAdminTerms() {
 
   terms.forEach(t => {
     const item = document.createElement("div");
+
     item.style.cssText =
       "background:var(--panel2);padding:14px;margin:10px 0;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap";
 
@@ -448,11 +451,112 @@ function renderAdminTerms() {
     del.style.marginLeft = "8px";
     del.onclick = () => deleteTerm(t.id, t.term);
 
-    actions.append(edit, del);
+    const uploadButton = document.createElement("button");
+    uploadButton.textContent = "🎤 Sprachnachricht hochladen";
+    uploadButton.className = "secondary";
+    uploadButton.style.marginLeft = "8px";
+
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.accept = ".ogg,.opus,.m4a,.mp3,.wav,.aac,audio/*";
+    fileInput.style.display = "none";
+
+    uploadButton.onclick = () => fileInput.click();
+
+    fileInput.onchange = () => {
+      if (fileInput.files.length > 0) {
+        uploadAudio(t, fileInput);
+      }
+    };
+
+    actions.append(edit, del, uploadButton, fileInput);
     item.append(name, actions);
     list.appendChild(item);
   });
 }
+
+// WhatsApp-Sprachnachricht hochladen
+async function uploadAudio(t, input) {
+  if (!isAdmin) return;
+
+  const file = input.files[0];
+  if (!file) return;
+
+  const allowedExtensions = [
+    "ogg", "opus", "m4a", "mp3", "wav", "aac"
+  ];
+
+  const extension = file.name.split(".").pop().toLowerCase();
+
+  if (!allowedExtensions.includes(extension)) {
+    alert("Dieses Audioformat wird nicht unterstützt.");
+    input.value = "";
+    return;
+  }
+
+  const status = document.getElementById("adminStatus");
+
+  status.textContent = "Sprachnachricht wird hochgeladen ...";
+
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const filePath = t.id + "/" + Date.now() + "_" + safeName;
+
+  const mimeTypes = {
+    ogg: "audio/ogg",
+    opus: "audio/ogg",
+    m4a: "audio/mp4",
+    mp3: "audio/mpeg",
+    wav: "audio/wav",
+    aac: "audio/aac"
+  };
+
+  const contentType = file.type || mimeTypes[extension];
+
+  // Datei in Supabase Storage speichern
+  const upload = await db.storage
+    .from("duden-audio")
+    .upload(filePath, file, {
+      contentType: contentType,
+      upsert: false
+    });
+
+  if (upload.error) {
+    status.textContent =
+      "Upload fehlgeschlagen: " + upload.error.message;
+    return;
+  }
+
+  const caption = prompt(
+    "Beschreibung der Sprachnachricht (optional):",
+    ""
+  );
+
+  // Eintrag in der Medien-Tabelle erstellen
+  const result = await db.from("term_media").insert({
+    term_id: t.id,
+    media_type: "audio",
+    file_path: filePath,
+    caption: caption === null ? "" : caption.trim()
+  });
+
+  if (result.error) {
+    await db.storage
+      .from("duden-audio")
+      .remove([filePath]);
+
+    status.textContent =
+      "Fehler beim Speichern: " + result.error.message;
+    return;
+  }
+
+  status.textContent =
+    "Sprachnachricht für '" + t.term + "' erfolgreich hochgeladen!";
+
+  input.value = "";
+
+  await loadData();
+}
+
 
 async function editTerm(t) {
   const term = prompt("Begriff:", t.term);
