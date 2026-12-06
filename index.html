@@ -619,6 +619,55 @@ function disableBiber(){
   const shotEffect=document.getElementById("biberShotEffect");
   if(shotEffect)shotEffect.classList.add("active");
 
+function disableBiber(){
+    if(biberState === "dead") return;
+
+    // Biber-Stimme und laufende Ansagen stoppen
+    stopBiberVoice();
+
+    // Biber soll während der Animation nicht mehr reagieren
+    biberState = "alive";
+
+    const shotEffect = document.getElementById("biberShotEffect");
+
+    // Schrotflinte sichtbar machen
+    if(shotEffect){
+        shotEffect.classList.add("active");
+    }
+
+    // Erst das Nachladen
+    playBiberReloadSound();
+
+    // Danach der Schuss
+    setTimeout(() => {
+        playBiberShotSound();
+
+        // Biber fällt nach dem Schuss um
+        setTimeout(() => {
+            biberState = "dead";
+            localStorage.setItem("biberState", "dead");
+            updateBiberAppearance();
+
+            // Treffer- und Fallgeräusch
+            playBiberDeathSound();
+
+            // Freche letzte Worte
+            setTimeout(() => {
+                speakBiberRevengeLine();
+            }, 500);
+
+            // Schrotflinten-Effekt wieder ausblenden
+            setTimeout(() => {
+                if(shotEffect){
+                    shotEffect.classList.remove("active");
+                }
+            }, 1800);
+
+        }, 250);
+
+    }, 1200);
+}
+
   playBiberReloadSound();
 
   // Nach dem Nachladen folgt der Cartoon-Schuss.
