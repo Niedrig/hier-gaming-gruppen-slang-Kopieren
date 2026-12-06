@@ -597,35 +597,91 @@ function toggleBiberMute(){
   }
 }
 
-function disableBiber(){
-  if(biberState==="dead")return;
+function playBiberReloadSound(){
+  const ctx=getBiberAudioContext();
+  if(!ctx)return;
 
-  clearBiberTimer();
-  biberTourActive=false;
-  stopBiberVoice();
+  const now=ctx.currentTime;
 
-  document.getElementById("biberMessage").style.display="none";
+  function clickSound(time,frequency,duration){
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
 
-  const b=biberElement();
-  const effect=document.getElementById("biberShotEffect");
+    osc.type="square";
+    osc.frequency.setValueAtTime(frequency,time);
+    gain.gain.setValueAtTime(.0001,time);
+    gain.gain.exponentialRampToValueAtTime(.22,time+.008);
+    gain.gain.exponentialRampToValueAtTime(.0001,time+duration);
 
-  b.classList.remove("is-alive","is-muted","is-dead");
-  b.classList.add("is-shooting");
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(time);
+    osc.stop(time+duration);
+  }
 
-  effect.classList.remove("active");
-  void effect.offsetWidth;
-  effect.classList.add("active");
-  playBiberShotSound();
+  // Metallisches Klacken und deutliches Einrasten
+  clickSound(now,950,.07);
+  clickSound(now+.32,520,.11);
+  clickSound(now+.72,1100,.09);
+}
 
-  setTimeout(()=>{
-    playBiberDeathSound();
-    biberState="dead";
-    localStorage.setItem("biberState","dead");
-    b.classList.remove("is-shooting");
-    updateBiberAppearance();
-    setTimeout(speakBiberRevengeLine,450);
-  },850);
-  setTimeout(()=>effect.classList.remove("active"),1050);
+function playBiberShotSound(){
+  const ctx=getBiberAudioContext();
+  if(!ctx)return;
+
+  const now=ctx.currentTime;
+
+  // Lauter, kurzer Cartoon-Schuss mit tiefem Knall
+  const buffer=ctx.createBuffer(
+    1,
+    Math.floor(ctx.sampleRate*.45),
+    ctx.sampleRate
+  );
+
+  const data=buffer.getChannelData(0);
+
+  for(let i=0;i<data.length;i++){
+    const fade=1-i/data.length;
+    data[i]=(Math.random()*2-1)*fade;
+  }
+
+  const noise=ctx.createBufferSource();
+  noise.buffer=buffer;
+
+  const filter=ctx.createBiquadFilter();
+  filter.type="lowpass";
+  filter.frequency.setValueAtTime(2400,now);
+  filter.frequency.exponentialRampToValueAtTime(120,now+.4);
+
+  const gain=ctx.createGain();
+  gain.gain.setValueAtTime(.0001,now);
+  gain.gain.exponentialRampToValueAtTime(1,now+.008);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+.43);
+
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+
+  noise.start(now);
+  noise.stop(now+.45);
+
+  // Tiefer Bass-Knall
+  const bass=ctx.createOscillator();
+  const bassGain=ctx.createGain();
+
+  bass.type="sine";
+  bass.frequency.setValueAtTime(100,now);
+  bass.frequency.exponentialRampToValueAtTime(28,now+.35);
+
+  bassGain.gain.setValueAtTime(.0001,now);
+  bassGain.gain.exponentialRampToValueAtTime(.9,now+.012);
+  bassGain.gain.exponentialRampToValueAtTime(.0001,now+.4);
+
+  bass.connect(bassGain);
+  bassGain.connect(ctx.destination);
+
+  bass.start(now);
+  bass.stop(now+.42);
 }
 
 function toggleBiber(){
