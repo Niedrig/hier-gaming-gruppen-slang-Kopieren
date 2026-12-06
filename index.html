@@ -596,7 +596,50 @@ function toggleBiberMute(){
     showBiber("MMPH! ... Na toll. Jetzt klebt mir auch noch jemand den Mund zu.",false);
   }
 }
+function disableBiber(){
+  // Verhindert, dass der Ausschaltvorgang mehrfach gestartet wird.
+  if(biberState==="dead" || biberState==="shooting")return;
 
+  // Laufende Sprachausgabe und Führung beenden.
+  stopBiberVoice();
+  clearBiberTimer();
+  biberTourActive=false;
+
+  // Biber kündigt sein Ende an.
+  const message=document.getElementById("biberMessage");
+  const text=document.getElementById("biberText");
+
+  if(message)message.style.display="block";
+  if(text)text.textContent="WAS?! Du willst mich ausschalten?! Na warte ...";
+
+  // Schrotflinte einblenden und Nachladegeräusch abspielen.
+  biberState="shooting";
+  updateBiberAppearance();
+
+  const shotEffect=document.getElementById("biberShotEffect");
+  if(shotEffect)shotEffect.classList.add("active");
+
+  playBiberReloadSound();
+
+  // Nach dem Nachladen folgt der Cartoon-Schuss.
+  setTimeout(()=>{
+    playBiberShotSound();
+  },1100);
+
+  // Der Biber fällt um und ruft seinen Racheschwur.
+  setTimeout(()=>{
+    biberState="dead";
+    localStorage.setItem("biberState","dead");
+    updateBiberAppearance();
+
+    playBiberDeathSound();
+    speakBiberRevengeLine();
+
+    if(text)text.textContent="ICH KOMME WIEDER! DAS SCHWÖRE ICH DIR!";
+
+    if(shotEffect)shotEffect.classList.remove("active");
+  },1450);
+}
 function playBiberReloadSound(){
   const ctx=getBiberAudioContext();
   if(!ctx)return;
