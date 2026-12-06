@@ -86,18 +86,49 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 .biber-character-button:hover{transform:translateY(-5px) scale(1.03)}
 .biber-svg{width:100%;height:100%;overflow:visible}
 .biber-body{transform-origin:75px 145px;transition:transform .5s,filter .5s}
-/* Lebendige Biber-Animationen */
-.biber.is-alive .biber-body{animation:biberIdle 3.2s ease-in-out infinite}
-.biber-eyes-normal{transform-box:fill-box;transform-origin:center;animation:biberBlink 4.8s infinite}
-.biber-mouth{transform-box:fill-box;transform-origin:75px 106px}
-.biber.is-speaking .biber-mouth{animation:biberTalk .19s ease-in-out infinite alternate}
-.biber.is-speaking .biber-body{animation:biberTalkBody .45s ease-in-out infinite alternate}
-@keyframes biberIdle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-1deg)}}
-@keyframes biberBlink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.08)}}
-@keyframes biberTalk{from{transform:scaleY(.58)}to{transform:scaleY(1.16)}}
-@keyframes biberTalkBody{from{transform:translateY(-1px) rotate(-.5deg)}to{transform:translateY(1px) rotate(.7deg)}}
-.biber.is-muted .biber-mouth-tape{transform-box:fill-box;transform-origin:center;animation:tapeWiggle 2.8s ease-in-out infinite}
-@keyframes tapeWiggle{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-4deg)}96%{transform:rotate(4deg)}}
+/* Lebendige, aber dezente Biber-Animationen */
+.biber.is-alive .biber-body{
+  animation:biberIdle 4.5s ease-in-out infinite;
+}
+
+.biber-eyes-normal{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:biberBlink 6s infinite;
+}
+
+.biber-mouth{
+  transform-box:fill-box;
+  transform-origin:center;
+}
+
+.biber.is-speaking .biber-mouth{
+  animation:biberTalk .65s ease-in-out infinite alternate;
+}
+
+.biber.is-speaking .biber-body{
+  animation:biberTalkBody 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes biberIdle{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-2px) rotate(-.5deg)}
+}
+
+@keyframes biberBlink{
+  0%,44%,47%,76%,79%,100%{transform:scaleY(1)}
+  45%,46%,77%,78%{transform:scaleY(.08)}
+}
+
+@keyframes biberTalk{
+  from{transform:scaleY(.94)}
+  to{transform:scaleY(1.06)}
+}
+
+@keyframes biberTalkBody{
+  from{transform:translateY(0) rotate(-.2deg)}
+  to{transform:translateY(-1px) rotate(.3deg)}
+}
 .biber.is-dead .biber-body{transform:translate(5px,38px) rotate(83deg);filter:grayscale(.8)}
 .biber.is-dead .biber-character-button{cursor:pointer}
 .biber.is-dead .biber-character-button:hover{transform:none}
