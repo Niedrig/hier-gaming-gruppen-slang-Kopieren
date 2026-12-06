@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -87,6 +86,18 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 .biber-character-button:hover{transform:translateY(-5px) scale(1.03)}
 .biber-svg{width:100%;height:100%;overflow:visible}
 .biber-body{transform-origin:75px 145px;transition:transform .5s,filter .5s}
+/* Lebendige Biber-Animationen */
+.biber.is-alive .biber-body{animation:biberIdle 3.2s ease-in-out infinite}
+.biber-eyes-normal{transform-box:fill-box;transform-origin:center;animation:biberBlink 4.8s infinite}
+.biber-mouth{transform-box:fill-box;transform-origin:75px 106px}
+.biber.is-speaking .biber-mouth{animation:biberTalk .19s ease-in-out infinite alternate}
+.biber.is-speaking .biber-body{animation:biberTalkBody .45s ease-in-out infinite alternate}
+@keyframes biberIdle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-1deg)}}
+@keyframes biberBlink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.08)}}
+@keyframes biberTalk{from{transform:scaleY(.58)}to{transform:scaleY(1.16)}}
+@keyframes biberTalkBody{from{transform:translateY(-1px) rotate(-.5deg)}to{transform:translateY(1px) rotate(.7deg)}}
+.biber.is-muted .biber-mouth-tape{transform-box:fill-box;transform-origin:center;animation:tapeWiggle 2.8s ease-in-out infinite}
+@keyframes tapeWiggle{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-4deg)}96%{transform:rotate(4deg)}}
 .biber.is-dead .biber-body{transform:translate(5px,38px) rotate(83deg);filter:grayscale(.8)}
 .biber.is-dead .biber-character-button{cursor:pointer}
 .biber.is-dead .biber-character-button:hover{transform:none}
@@ -107,11 +118,13 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 .biber.is-dead .biber-speech-label:after{content:"AUSGESCHALTET"}
 .biber.is-alive .biber-speech-label:after{content:"BIBER-BOT"}
 .biber-shot-effect{
-  display:none;position:fixed;right:120px;bottom:110px;
-  z-index:40;font-size:65px;pointer-events:none;
+  display:none;position:fixed;right:105px;bottom:105px;
+  z-index:40;pointer-events:none;width:210px;height:110px;
 }
 .biber-shot-effect.active{display:block;animation:shotFlash .8s ease-out forwards}
-.biber-shot-effect .bang{position:absolute;left:-80px;top:-55px;color:#ffcf33;font-size:40px;font-weight:1000;text-shadow:3px 3px #d13c22}
+.biber-shotgun-svg{position:absolute;right:0;bottom:0;width:190px;height:90px;filter:drop-shadow(3px 5px 2px #0009);animation:shotgunKick .8s ease-out}
+.biber-shot-effect .bang{position:absolute;left:-30px;top:-42px;color:#ffcf33;font-size:40px;font-weight:1000;text-shadow:3px 3px #d13c22}
+@keyframes shotgunKick{0%{transform:translateX(65px) rotate(8deg);opacity:0}25%{transform:translateX(0) rotate(-5deg);opacity:1}38%{transform:translateX(-13px) rotate(4deg)}55%,100%{transform:translateX(0) rotate(0);opacity:1}}
 .biber.is-shooting .biber-body{animation:biberFall .8s ease-in forwards}
 @keyframes biberFall{
   0%{transform:rotate(0) translateY(0)}
@@ -128,6 +141,7 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 .biber-smoke{display:none;position:absolute;right:15px;top:-5px;font-size:24px;animation:smokeFloat 2s infinite}
 @keyframes smokeFloat{0%{opacity:0;transform:translateY(8px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-20px)}}
 .biber.is-dead .biber-character-button{animation:none}
+.biber.is-dead .biber-body{animation:none}
 .biber.is-dead .biber-message{border-color:#777}
 @media(max-width:750px){
   header{padding:0 17px}
@@ -208,10 +222,21 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 <footer>Hier Gaming & Gruppen Slang · Unser inoffizieller Freundeskreis-Duden</footer>
 
 <!-- Cartoon-Schuss-Effekt -->
-<div id="biberShotEffect" class="biber-shot-effect">
-  🔫 <span class="bang">PENG!!!</span>
+<div id="biberShotEffect" class="biber-shot-effect" aria-hidden="true">
+  <svg class="biber-shotgun-svg" viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#211b24" stroke-width="5" stroke-linejoin="round">
+      <path d="M38 43 L190 35 L203 47 L48 57 Z" fill="#626b78"/>
+      <path d="M42 43 L190 35 L190 47 L44 55 Z" fill="#aeb8c5"/>
+      <path d="M22 39 L48 40 L52 59 L24 61 Z" fill="#75452e"/>
+      <path d="M70 54 L99 53 L94 88 L70 88 L61 65 Z" fill="#75452e"/>
+      <path d="M94 55 Q111 61 108 75" fill="none" stroke="#d5b08b" stroke-width="4"/>
+      <path d="M190 35 L210 34 L210 48 L194 48 Z" fill="#3b424d"/>
+      <path d="M12 37 L25 37 L25 63 L12 63 Z" fill="#3b424d"/>
+    </g>
+    <path d="M8 50 L-2 42 L3 50 L-5 57 L9 55" fill="#ffcf33" stroke="#e45a25" stroke-width="3"/>
+  </svg>
+  <span class="bang">PENG!!!</span>
 </div>
-
 <!-- Biber-Bot -->
 <div id="biber" class="biber is-alive">
   <div id="biberMessage" class="biber-message">
@@ -336,6 +361,8 @@ let biberNudgeTimer=null;
 let biberNudgeLevel=0;
 let biberState=localStorage.getItem("biberState")||"alive";
 let biberSpeaking=false;
+let biberLastReactionAt=0;
+let biberAudioContext=null;
 
 const biberExpectedActions={1:"Suche",2:"Kategorie",3:"AZ",4:"Begriff"};
 
@@ -358,6 +385,56 @@ function stopBiberVoice(){
     window.speechSynthesis.cancel();
   }
   biberSpeaking=false;
+  const b=biberElement();
+  if(b)b.classList.remove("is-speaking");
+}
+
+function setBiberSpeaking(value){
+  biberSpeaking=value;
+  const b=biberElement();
+  if(b)b.classList.toggle("is-speaking",value);
+}
+
+// Kleine, selbst erzeugte Cartoon-Soundeffekte – dafür werden keine Audiodateien benötigt.
+function getBiberAudioContext(){
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return null;
+  if(!biberAudioContext)biberAudioContext=new AudioContextClass();
+  if(biberAudioContext.state==="suspended")biberAudioContext.resume();
+  return biberAudioContext;
+}
+
+function playBiberShotSound(){
+  const ctx=getBiberAudioContext();
+  if(!ctx)return;
+  const now=ctx.currentTime;
+  const buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.22),ctx.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);
+  const noise=ctx.createBufferSource();noise.buffer=buffer;
+  const filter=ctx.createBiquadFilter();filter.type="lowpass";filter.frequency.setValueAtTime(1300,now);filter.frequency.exponentialRampToValueAtTime(180,now+.2);
+  const gain=ctx.createGain();gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.75,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+.22);
+  noise.connect(filter);filter.connect(gain);gain.connect(ctx.destination);noise.start(now);noise.stop(now+.23);
+  const thump=ctx.createOscillator();const thumpGain=ctx.createGain();thump.type="sine";thump.frequency.setValueAtTime(105,now);thump.frequency.exponentialRampToValueAtTime(42,now+.18);
+  thumpGain.gain.setValueAtTime(.0001,now);thumpGain.gain.exponentialRampToValueAtTime(.55,now+.01);thumpGain.gain.exponentialRampToValueAtTime(.0001,now+.2);
+  thump.connect(thumpGain);thumpGain.connect(ctx.destination);thump.start(now);thump.stop(now+.21);
+}
+
+function playBiberDeathSound(){
+  const ctx=getBiberAudioContext();
+  if(!ctx)return;
+  const now=ctx.currentTime;
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type="triangle";osc.frequency.setValueAtTime(620,now);osc.frequency.exponentialRampToValueAtTime(95,now+.65);
+  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.28,now+.04);gain.gain.exponentialRampToValueAtTime(.0001,now+.68);
+  osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+.7);
+}
+
+function speakBiberRevengeLine(){
+  if(!("speechSynthesis" in window))return;
+  const line=new SpeechSynthesisUtterance("ICH KOMME WIEDER! DAS SCHWÖRE ICH DIR!");
+  line.lang="de-DE";line.rate=1.02;line.pitch=1.18;line.volume=1;
+  window.speechSynthesis.speak(line);
 }
 
 function speakBiber(message){
@@ -375,9 +452,9 @@ function speakBiber(message){
   const germanVoice=voices.find(v=>v.lang.toLowerCase().startsWith("de"));
   if(germanVoice)utterance.voice=germanVoice;
 
-  utterance.onstart=()=>{biberSpeaking=true};
-  utterance.onend=()=>{biberSpeaking=false};
-  utterance.onerror=()=>{biberSpeaking=false};
+  utterance.onstart=()=>setBiberSpeaking(true);
+  utterance.onend=()=>setBiberSpeaking(false);
+  utterance.onerror=()=>setBiberSpeaking(false);
 
   window.speechSynthesis.speak(utterance);
 }
@@ -398,8 +475,7 @@ function clearBiberTimer(){
 function scheduleBiberNudge(){
   clearBiberTimer();
   if(!biberTourActive||!biberExpectedActions[tourStep])return;
-
-  biberNudgeTimer=setTimeout(()=>{
+    biberNudgeTimer=setTimeout(()=>{
     if(!biberTourActive)return;
 
     const messages=[
@@ -420,12 +496,31 @@ function startBiberTimer(){
 }
 
 function biberUserDidAction(action){
-  if(!biberTourActive)return;
-  if(biberExpectedActions[tourStep]!==action)return;
+  if(biberState!=="alive")return;
 
-  clearBiberTimer();
-  biberTourActive=false;
-  showBiber("Na also! Geht doch. Ich wusste, dass du es irgendwann hinbekommst. Drück auf Weiter!");
+  if(biberTourActive){
+    if(biberExpectedActions[tourStep]!==action)return;
+    clearBiberTimer();
+    biberTourActive=false;
+    biberNudgeLevel=0;
+    showBiber("Na also! Geht doch. Ich wusste, dass du es irgendwann hinbekommst. Drück auf Weiter!");
+    return;
+  }
+
+  // Außerhalb der Führung reagiert der Biber gelegentlich, aber nicht auf jeden Tastendruck.
+  const now=Date.now();
+  if(now-biberLastReactionAt<14000||biberSpeaking)return;
+  if(action==="Suche"&&document.getElementById("search").value.trim().length<2)return;
+  const reactions={
+    Suche:["Du suchst also etwas. Hoffentlich findest du es ohne meine Hilfe. Na gut, wahrscheinlich nicht.","Suchfeld benutzen – eine ausgezeichnete Entscheidung. Endlich passiert hier etwas."],
+    Kategorie:["Eine Kategorie! Du hast den Überblick gefunden. Ich bin beeindruckt. Ein bisschen.","Sehr schön, Ordnung muss sein. Das sage sogar ich."],
+    AZ:["Die alphabetische Übersicht. Für alle, die gerne Buchstaben sortieren. Also dich.","A bis Z. Mehr Orientierung geht nun wirklich nicht."],
+    Begriff:["Ah, ein Begriff! Lies schön aufmerksam. Ich kontrolliere dich.","Da hast du etwas geöffnet. Ich hatte kurz Zweifel, aber es hat geklappt."]
+  };
+  const options=reactions[action];
+  if(!options)return;
+  biberLastReactionAt=now;
+  showBiber(options[Math.floor(Math.random()*options.length)]);
 }
 
 function toggleBiberMute(){
@@ -466,13 +561,17 @@ function disableBiber(){
   effect.classList.remove("active");
   void effect.offsetWidth;
   effect.classList.add("active");
+  playBiberShotSound();
 
   setTimeout(()=>{
+    playBiberDeathSound();
     biberState="dead";
     localStorage.setItem("biberState","dead");
     b.classList.remove("is-shooting");
     updateBiberAppearance();
+    setTimeout(speakBiberRevengeLine,450);
   },850);
+  setTimeout(()=>effect.classList.remove("active"),1050);
 }
 
 function toggleBiber(){
@@ -616,7 +715,7 @@ function selectCategory(name){
   biberUserDidAction("Kategorie");
   currentCategory=name;
   document.getElementById("heading").textContent=name;
-  renderCategories();
+    renderCategories();
   renderTerms();
 }
 
@@ -856,8 +955,7 @@ async function uploadImage(t,input){
     input.value="";
     return;
   }
-
-  const status=document.getElementById("adminStatus");
+    const status=document.getElementById("adminStatus");
   status.textContent="Bild wird hochgeladen ...";
 
   const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
