@@ -940,6 +940,7 @@ function renderTerms(){
 // ======================================
 // BEGRIFF MIT BILDERN UND AUDIO ÖFFNEN
 // ======================================
+
 async function openTerm(t){
   biberUserDidAction("Begriff");
 
@@ -968,7 +969,6 @@ async function openTerm(t){
   const loading=document.createElement("p");
   loading.textContent="Medien werden geladen ...";
   detail.appendChild(loading);
-
   document.getElementById("termOverlay").style.display="flex";
 
   const mediaResult=await db.from("term_media").select("*").eq("term_id",t.id).order("created_at");
@@ -982,22 +982,6 @@ async function openTerm(t){
   }
 
   const media=mediaResult.data||[];
-  const images=media.filter(item=>item.media_type==="image");
-
-  if(images.length>0){
-    const heading=document.createElement("h3");
-    heading.textContent="🖼️ Bilder und Memes";
-    detail.appendChild(heading);
-
-    images.forEach(item=>{
-      const url=db.storage.from("duden-images").getPublicUrl(item.file_path).data.publicUrl;
-      const image=document.createElement("img");
-      image.src=url;
-      image.alt=item.caption||t.term;
-      image.className="media-image";
-      image.loading="lazy";
-      detail.appendChild(image);
-        const media=mediaResult.data||[];
   const images=media.filter(item=>item.media_type==="image");
 
   if(images.length>0){
@@ -1051,6 +1035,7 @@ async function openTerm(t){
     });
   }
 }
+
 
 function closeTerm(){
   document.getElementById("termOverlay").style.display="none";
