@@ -163,48 +163,44 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 .biber.is-dead .biber-speech-label:after{content:"AUSGESCHALTET"}
 .biber.is-alive .biber-speech-label:after{content:"BIBER-BOT"}
 .biber-shot-effect{
-  display:none;
-  position:fixed;
-  right:90px;
-  bottom:100px;
-  z-index:40;
-  pointer-events:none;
-  width:300px;
-  height:160px;
+  display:none;position:fixed;right:5vw;bottom:8vh;z-index:40;
+  pointer-events:none;width:min(560px,85vw);height:250px;
+  filter:drop-shadow(0 12px 12px #000b);
 }
+.biber-shot-effect.active{display:block;animation:shotFlash 1.8s ease-out forwards}
+.biber-shotgun-svg{position:absolute;right:0;bottom:0;width:100%;height:100%;overflow:visible;animation:shotgunReady 1.45s ease-out both}
+.biber-shot-effect .bang{position:absolute;right:5%;top:0;color:#ffe7a0;font-size:clamp(28px,5vw,54px);font-weight:1000;text-shadow:0 0 12px #ff8a22,3px 3px #7c2817;opacity:0}
+.biber-shot-effect .muzzle-flash{position:absolute;right:-2%;top:31%;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#fff 0 8%,#fff5b0 10% 24%,#ffb12b 35%,#f45a18 55%,transparent 72%);opacity:0;transform:scale(.3)}
+.biber-shot-effect.active .muzzle-flash{animation:muzzleFlash .22s 1.08s ease-out both}
+.biber-shot-effect.active .bang{animation:bangText .7s 1.12s ease-out both}
+@keyframes shotgunReady{0%{transform:translateX(120%) rotate(9deg);opacity:0}22%{transform:translateX(0) rotate(0);opacity:1}72%{transform:translateX(0) rotate(0)}82%{transform:translate(-25px,9px) rotate(-5deg)}100%{transform:translateX(0) rotate(0);opacity:1}}
+@keyframes muzzleFlash{0%{opacity:0;transform:scale(.2)}25%{opacity:1;transform:scale(1.45)}100%{opacity:0;transform:scale(2.2)}}
+@keyframes bangText{0%{opacity:0;transform:scale(.4) rotate(-12deg)}20%{opacity:1;transform:scale(1.15) rotate(5deg)}100%{opacity:0;transform:scale(1.4) translateY(-24px)}}
+@keyframes shotFlash{0%,55%{opacity:1}100%{opacity:0}}
 
-.biber-shot-effect.active{
-  display:block;
-  animation:shotFlash 1.8s ease-out forwards;
-}
-
-.biber-shotgun-svg{
-  position:absolute;
-  right:0;
-  bottom:0;
-  width:280px;
-  height:140px;
-  filter:drop-shadow(4px 6px 4px #000b);
-  animation:shotgunKick 1s ease-out;
-}
-
-.biber-shot-effect .bang{
-  position:absolute;
-  left:-15px;
-  top:-35px;
-  color:#ffcf33;
-  font-size:48px;
-  font-weight:1000;
-  text-shadow:3px 3px #d13c22;
-}
-
-@keyframes shotgunKick{
-  0%{transform:translateX(90px) rotate(5deg);opacity:0}
-  15%{transform:translateX(0) rotate(0);opacity:1}
-  65%{transform:translateX(0) rotate(0);opacity:1}
-  78%{transform:translateX(-20px) rotate(-7deg)}
-  100%{transform:translateX(0) rotate(0)}
-}
+/* MINISPIELE */
+#minigamesPanel{display:none}
+.games-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.game-card,.game-view{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px}
+.game-icon{font-size:42px;margin-bottom:10px}
+.game-card h3,.game-view h3{margin:0 0 10px}
+.game-card p,.game-status{color:var(--muted);line-height:1.55}
+.game-card p{min-height:62px}
+.game-view{display:none}
+.game-stats{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.game-stat{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:11px 15px;min-width:95px;color:var(--muted);font-size:13px}
+.game-stat strong{display:block;color:white;font-size:22px;margin-top:4px}
+#beaverCanvas{width:100%;height:auto;display:block;background:#263c32;border:2px solid var(--border);border-radius:12px;cursor:crosshair;touch-action:manipulation}
+.quiz-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.quiz-answers button{text-align:left;min-height:48px}
+.reaction-box{background:#252936;border:2px solid var(--border);border-radius:14px;min-height:210px;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;font-size:22px;font-weight:bold;margin:20px 0;cursor:pointer;user-select:none}
+.reaction-box.waiting{background:#7b2929}.reaction-box.ready{background:#237a43}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:18px}
+.memory-card{min-height:105px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;color:white;padding:10px;font-weight:bold;overflow-wrap:anywhere;white-space:normal}
+  .memory-card.flipped,.memory-card.matched{background:#38285a;border-color:var(--accent)}
+.memory-card.matched{opacity:.55}
+@media(max-width:600px){.quiz-answers{grid-template-columns:1fr}.memory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.memory-card{min-height:85px;font-size:12px;padding:7px}.game-view,.game-card{padding:13px}}
 .biber.is-dead .biber-smoke{display:block}
 .biber-smoke{display:none;position:absolute;right:15px;top:-5px;font-size:24px;animation:smokeFloat 2s infinite}
 @keyframes smokeFloat{0%{opacity:0;transform:translateY(8px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-20px)}}
@@ -223,7 +219,7 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
   .biber-character-button{width:105px;height:130px}
   .biber-message{width:210px;padding:11px}
   .biber-message p{font-size:12px}
-  .biber-shot-effect{right:70px;bottom:90px}
+  .biber-shot-effect{right:3vw;bottom:7vh;width:92vw;height:190px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -245,19 +241,21 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
       <div id="categories"></div>
       <div class="section-label">ÜBERSICHT</div>
       <button class="category" onclick="showAll()">A–Z Alphabet</button>
+      <div class="section-label">SPIELE</div>
+      <button class="category" onclick="showMinigames()">🎮 Minispiele</button>
     </div>
   </aside>
 
   <main>
-    <div class="hero">
+    <div class="hero" id="dictionaryHero">
       <h1>Willkommen im Gruppen-Duden! 👋</h1>
       <p>Die Sprache unseres Freundeskreises. Hier findest du unsere Insider, Gaming-Begriffe, Running Gags und vieles mehr.</p>
     </div>
 
-    <h2>Was suchst du?</h2>
+    <h2 id="dictionarySearchTitle">Was suchst du?</h2>
     <input id="search" class="search" placeholder="🔎 Begriff suchen ..." oninput="biberUserDidAction('Suche');renderTerms()">
 
-    <div class="toolbar">
+    <div class="toolbar" id="dictionaryToolbar">
       <h2 id="heading">Alle Begriffe</h2>
       <select id="sort" onchange="renderTerms()">
         <option value="az">A–Z</option>
@@ -267,6 +265,40 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 
     <div id="termGrid" class="grid">
       <p class="empty">Wörterbuch wird geladen ...</p>
+    </div>
+
+    <!-- MINISPIELE -->
+    <div id="minigamesPanel">
+      <div class="games-header">
+        <div><h2>🎮 Minispiele</h2><p style="color:var(--muted)">Die Spiele unseres Freundeskreises.</p></div>
+        <button class="secondary" onclick="showDictionary()">← Wörterbuch</button>
+      </div>
+      <div id="gameMenu" class="games-grid">
+        <div class="game-card"><div class="game-icon">🦫</div><h3>Biber-Jagd</h3><p>Eine Moorhuhn-artige Waldjagd. Triff den Biber und seltene Bonusziele in 60 Sekunden.</p><button onclick="openGame('beaverGame')">Spielen</button></div>
+        <div class="game-card"><div class="game-icon">🧠</div><h3>Insider-Quiz</h3><p>Erkennst du eure Gruppen-Begriffe anhand ihrer Erklärungen?</p><button onclick="openGame('quizGame');startQuiz()">Spielen</button></div>
+        <div class="game-card"><div class="game-icon">⚡</div><h3>Reaktionstest</h3><p>Warte auf das grüne Signal und klicke so schnell wie möglich.</p><button onclick="openGame('reactionGame');resetReaction()">Spielen</button></div>
+        <div class="game-card"><div class="game-icon">🃏</div><h3>Insider-Memory</h3><p>Finde die passenden Begriffe und Erklärungen.</p><button onclick="openGame('memoryGame');startMemory()">Spielen</button></div>
+      </div>
+      <div id="beaverGame" class="game-view">
+        <div class="games-header"><h3>🦫 Biber-Jagd</h3><button class="secondary" onclick="backToGameMenu()">← Zurück</button></div>
+        <div class="game-stats"><div class="game-stat">Zeit<strong id="beaverTime">60</strong></div><div class="game-stat">Punkte<strong id="beaverScore">0</strong></div><div class="game-stat">Treffer<strong id="beaverHits">0</strong></div><div class="game-stat">Fehlschüsse<strong id="beaverMisses">0</strong></div></div>
+        <canvas id="beaverCanvas" width="900" height="480"></canvas>
+        <p id="beaverStatus" class="game-status">Triff die Biber! Goldene Bonusziele bringen 25 Punkte. Ein Fehlschuss kostet eine Sekunde.</p>
+        <button onclick="startBeaverGame()">Runde starten</button>
+      </div>
+      <div id="quizGame" class="game-view">
+        <div class="games-header"><h3>🧠 Insider-Quiz</h3><button class="secondary" onclick="backToGameMenu()">← Zurück</button></div>
+        <div class="game-stats"><div class="game-stat">Punkte<strong id="quizScore">0</strong></div><div class="game-stat">Frage<strong id="quizNumber">0</strong></div></div>
+        <h3 id="quizQuestion">Lade Frage ...</h3><p id="quizExplanation" class="game-status"></p><div id="quizAnswers" class="quiz-answers"></div><p id="quizFeedback" class="game-status"></p><button id="quizNext" onclick="nextQuizQuestion()" style="display:none">Nächste Frage</button>
+      </div>
+      <div id="reactionGame" class="game-view">
+        <div class="games-header"><h3>⚡ Reaktionstest</h3><button class="secondary" onclick="backToGameMenu()">← Zurück</button></div>
+        <p class="game-status">Klicke auf Start und warte, bis das Feld grün wird. Klicke nicht zu früh!</p><div id="reactionBox" class="reaction-box" onclick="reactionClick()">Drücke auf Start!</div><p id="reactionResult" class="game-status">Dein Rekord: noch keiner</p><button onclick="startReaction()">Start</button>
+      </div>
+      <div id="memoryGame" class="game-view">
+        <div class="games-header"><h3>🃏 Insider-Memory</h3><button class="secondary" onclick="backToGameMenu()">← Zurück</button></div>
+        <div class="game-stats"><div class="game-stat">Paare<strong id="memoryPairs">0</strong></div><div class="game-stat">Versuche<strong id="memoryMoves">0</strong></div></div><p id="memoryStatus" class="game-status">Finde die passenden Begriff-Erklärung-Paare.</p><div id="memoryGrid" class="memory-grid"></div><button onclick="startMemory()" style="margin-top:16px">Neu mischen</button>
+      </div>
     </div>
 
     <div id="adminPanel" class="admin-panel">
@@ -289,21 +321,34 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 
 <footer>Hier Gaming & Gruppen Slang · Unser inoffizieller Freundeskreis-Duden</footer>
 
-<!-- Cartoon-Schuss-Effekt -->
+<!-- Detaillierter, stilisierter Schrotflinten-Schusseffekt -->
 <div id="biberShotEffect" class="biber-shot-effect" aria-hidden="true">
-  <svg class="biber-shotgun-svg" viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-    <g stroke="#211b24" stroke-width="5" stroke-linejoin="round">
-      <path d="M38 43 L190 35 L203 47 L48 57 Z" fill="#626b78"/>
-      <path d="M42 43 L190 35 L190 47 L44 55 Z" fill="#aeb8c5"/>
-      <path d="M22 39 L48 40 L52 59 L24 61 Z" fill="#75452e"/>
-      <path d="M70 54 L99 53 L94 88 L70 88 L61 65 Z" fill="#75452e"/>
-      <path d="M94 55 Q111 61 108 75" fill="none" stroke="#d5b08b" stroke-width="4"/>
-      <path d="M190 35 L210 34 L210 48 L194 48 Z" fill="#3b424d"/>
-      <path d="M12 37 L25 37 L25 63 L12 63 Z" fill="#3b424d"/>
-    </g>
-    <path d="M8 50 L-2 42 L3 50 L-5 57 L9 55" fill="#ffcf33" stroke="#e45a25" stroke-width="3"/>
+  <svg class="biber-shotgun-svg" viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gunSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0e5e9"/><stop offset=".22" stop-color="#77818c"/><stop offset=".52" stop-color="#303943"/><stop offset=".78" stop-color="#9ba4ad"/><stop offset="1" stop-color="#252b32"/></linearGradient>
+      <linearGradient id="gunWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6339"/><stop offset=".45" stop-color="#63391f"/><stop offset="1" stop-color="#2e1b12"/></linearGradient>
+    </defs>
+    <path d="M70 128 Q42 113 20 130 L8 173 Q35 196 111 183 L170 158 L158 119Z" fill="url(#gunWood)" stroke="#171719" stroke-width="8"/>
+    <path d="M28 145 Q68 130 116 151 M32 165 Q72 151 126 165" fill="none" stroke="#c18a56" stroke-width="3" opacity=".55"/>
+    <path d="M139 119 L193 110 L211 166 L160 178Z" fill="url(#gunWood)" stroke="#171719" stroke-width="7"/>
+    <path d="M184 99 L492 76 L523 89 L521 112 L190 139Z" fill="url(#gunSteel)" stroke="#111820" stroke-width="8"/>
+    <path d="M187 116 L495 97 L523 110 L521 132 L194 155Z" fill="url(#gunSteel)" stroke="#111820" stroke-width="8"/>
+    <path d="M493 78 L545 75 L548 93 L496 100Z" fill="#171d24" stroke="#070a0d" stroke-width="5"/>
+    <path d="M495 99 L547 96 L549 114 L497 121Z" fill="#171d24" stroke="#070a0d" stroke-width="5"/>
+    <ellipse cx="545" cy="84" rx="5" ry="8" fill="#050607"/><ellipse cx="546" cy="105" rx="5" ry="8" fill="#050607"/>
+    <path d="M201 107 L492 86 M202 128 L492 107" stroke="#f1f4f6" stroke-width="3" opacity=".55"/>
+    <path d="M157 111 L235 105 L248 153 L175 165Z" fill="#454e58" stroke="#151a20" stroke-width="7"/>
+    <path d="M172 117 L226 113 L231 126 L177 135Z" fill="#c0c7ce" opacity=".65"/>
+    <path d="M213 150 Q236 161 228 190 L206 194 L196 161Z" fill="#242a31" stroke="#090c10" stroke-width="6"/>
+    <path d="M174 160 Q157 201 198 207 Q226 207 224 174" fill="none" stroke="#161a20" stroke-width="8"/>
+    <path d="M185 165 Q180 185 198 188" fill="none" stroke="#b6bec6" stroke-width="4"/>
+    <path d="M253 139 L360 130 L372 166 L258 178Z" fill="url(#gunWood)" stroke="#1c1714" stroke-width="7"/>
+    <path d="M267 148 L350 141 M270 160 L356 153" stroke="#d09a64" stroke-width="3" opacity=".5"/>
+    <circle cx="190" cy="143" r="6" fill="#d5dbe0" stroke="#151a20" stroke-width="3"/>
+    <path d="M475 75 L482 61 L490 75 M240 103 L245 91 L252 102" fill="none" stroke="#171d24" stroke-width="5"/>
   </svg>
-  <span class="bang">PENG!!!</span>
+  <span class="muzzle-flash"></span>
+  <span class="bang">BANG!</span>
 </div>
 <!-- Biber-Bot -->
 <div id="biber" class="biber is-alive">
@@ -353,7 +398,7 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
         <!-- X-Augen im toten Zustand -->
         <g class="biber-eyes-x" stroke="#17131a" stroke-width="5" stroke-linecap="round">
           <path d="M52 56l13 13m0-13L52 69"/>
-          <path d="M86 56l13 13m0-13L86 69"/>
+                    <path d="M86 56l13 13m0-13L86 69"/>
         </g>
         <!-- Nase -->
         <ellipse cx="75" cy="82" rx="11" ry="8" fill="#21191b"/>
@@ -553,7 +598,7 @@ function scheduleBiberNudge(){
     ];
 
     showBiber(messages[Math.min(biberNudgeLevel,2)]);
-    if(biberNudgeLevel<2)biberNudgeLevel++;
+          if(biberNudgeLevel<2)biberNudgeLevel++;
     scheduleBiberNudge();
   },9000);
 }
@@ -611,184 +656,87 @@ function toggleBiberMute(){
   }
 }
 function disableBiber(){
-  // Verhindert, dass der Ausschaltvorgang mehrfach gestartet wird.
-  if(biberState==="dead" || biberState==="shooting")return;
-
-  // Laufende Sprachausgabe und Führung beenden.
+  if(biberState==="dead"||biberState==="shooting")return;
   stopBiberVoice();
   clearBiberTimer();
   biberTourActive=false;
 
-  // Biber kündigt sein Ende an.
   const message=document.getElementById("biberMessage");
   const text=document.getElementById("biberText");
-
   if(message)message.style.display="block";
   if(text)text.textContent="WAS?! Du willst mich ausschalten?! Na warte ...";
 
-  // Schrotflinte einblenden und Nachladegeräusch abspielen.
   biberState="shooting";
   updateBiberAppearance();
-
   const shotEffect=document.getElementById("biberShotEffect");
   if(shotEffect)shotEffect.classList.add("active");
 
-function disableBiber(){
-    if(biberState === "dead") return;
-
-    // Biber-Stimme und laufende Ansagen stoppen
-    stopBiberVoice();
-
-    // Biber soll während der Animation nicht mehr reagieren
-    biberState = "alive";
-
-    const shotEffect = document.getElementById("biberShotEffect");
-
-    // Schrotflinte sichtbar machen
-    if(shotEffect){
-        shotEffect.classList.add("active");
-    }
-
-    // Erst das Nachladen
-    playBiberReloadSound();
-
-    // Danach der Schuss
-    setTimeout(() => {
-        playBiberShotSound();
-
-        // Biber fällt nach dem Schuss um
-        setTimeout(() => {
-            biberState = "dead";
-            localStorage.setItem("biberState", "dead");
-            updateBiberAppearance();
-
-            // Treffer- und Fallgeräusch
-            playBiberDeathSound();
-
-            // Freche letzte Worte
-            setTimeout(() => {
-                speakBiberRevengeLine();
-            }, 500);
-
-            // Schrotflinten-Effekt wieder ausblenden
-            setTimeout(() => {
-                if(shotEffect){
-                    shotEffect.classList.remove("active");
-                }
-            }, 1800);
-
-        }, 250);
-
-    }, 1200);
-}
-
   playBiberReloadSound();
+  setTimeout(()=>playBiberShotSound(),1100);
 
-  // Nach dem Nachladen folgt der Cartoon-Schuss.
-  setTimeout(()=>{
-    playBiberShotSound();
-  },1100);
-
-  // Der Biber fällt um und ruft seinen Racheschwur.
   setTimeout(()=>{
     biberState="dead";
     localStorage.setItem("biberState","dead");
     updateBiberAppearance();
-
     playBiberDeathSound();
-    speakBiberRevengeLine();
-
     if(text)text.textContent="ICH KOMME WIEDER! DAS SCHWÖRE ICH DIR!";
-
-    if(shotEffect)shotEffect.classList.remove("active");
+    setTimeout(()=>speakBiberRevengeLine(),350);
+    setTimeout(()=>{if(shotEffect)shotEffect.classList.remove("active")},1800);
   },1450);
 }
+
 function playBiberReloadSound(){
   const ctx=getBiberAudioContext();
   if(!ctx)return;
-
   const now=ctx.currentTime;
-
-  function clickSound(time,frequency,duration){
-    const osc=ctx.createOscillator();
-    const gain=ctx.createGain();
-
-    osc.type="square";
-    osc.frequency.setValueAtTime(frequency,time);
-    gain.gain.setValueAtTime(.0001,time);
-    gain.gain.exponentialRampToValueAtTime(.22,time+.008);
-    gain.gain.exponentialRampToValueAtTime(.0001,time+duration);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(time);
-    osc.stop(time+duration);
+  function metalClick(time,frequency,duration,volume){
+    const osc=ctx.createOscillator();const gain=ctx.createGain();
+    osc.type="triangle";osc.frequency.setValueAtTime(frequency,time);
+    gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(volume,time+.004);gain.gain.exponentialRampToValueAtTime(.0001,time+duration);
+    osc.connect(gain);gain.connect(ctx.destination);osc.start(time);osc.stop(time+duration);
   }
-
-  // Metallisches Klacken und deutliches Einrasten
-  clickSound(now,950,.07);
-  clickSound(now+.32,520,.11);
-  clickSound(now+.72,1100,.09);
+  function shortRattle(time){
+    const size=Math.floor(ctx.sampleRate*.12);const buffer=ctx.createBuffer(1,size,ctx.sampleRate);const data=buffer.getChannelData(0);
+    for(let i=0;i<size;i++)data[i]=(Math.random()*2-1)*(1-i/size);
+    const source=ctx.createBufferSource();source.buffer=buffer;
+    const filter=ctx.createBiquadFilter();filter.type="bandpass";filter.frequency.value=1800;filter.Q.value=1.2;
+    const gain=ctx.createGain();gain.gain.value=.12;source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);source.start(time);source.stop(time+.12);
+  }
+  metalClick(now,720,.09,.24);shortRattle(now+.12);
+  metalClick(now+.34,390,.13,.3);metalClick(now+.62,1050,.08,.2);
+  shortRattle(now+.72);metalClick(now+.91,560,.12,.32);
 }
 
 function playBiberShotSound(){
   const ctx=getBiberAudioContext();
   if(!ctx)return;
-
   const now=ctx.currentTime;
-
-  // Lauter, kurzer Cartoon-Schuss mit tiefem Knall
-  const buffer=ctx.createBuffer(
-    1,
-    Math.floor(ctx.sampleRate*.45),
-    ctx.sampleRate
-  );
-
+  const length=Math.floor(ctx.sampleRate*.75);
+  const buffer=ctx.createBuffer(1,length,ctx.sampleRate);
   const data=buffer.getChannelData(0);
-
-  for(let i=0;i<data.length;i++){
-    const fade=1-i/data.length;
-    data[i]=(Math.random()*2-1)*fade;
+  for(let i=0;i<length;i++){
+    const t=i/ctx.sampleRate;
+    const envelope=Math.exp(-t*13)*(1-Math.exp(-t*500));
+    data[i]=(Math.random()*2-1)*envelope;
   }
+  const noise=ctx.createBufferSource();noise.buffer=buffer;
+  const high=ctx.createBiquadFilter();high.type="highpass";high.frequency.setValueAtTime(90,now);
+  const low=ctx.createBiquadFilter();low.type="lowpass";low.frequency.setValueAtTime(4200,now);low.frequency.exponentialRampToValueAtTime(450,now+.42);
+  const crack=ctx.createGain();crack.gain.setValueAtTime(.0001,now);crack.gain.exponentialRampToValueAtTime(.95,now+.004);crack.gain.exponentialRampToValueAtTime(.0001,now+.62);
+  noise.connect(high);high.connect(low);low.connect(crack);crack.connect(ctx.destination);
+  noise.start(now);noise.stop(now+.75);
 
-  const noise=ctx.createBufferSource();
-  noise.buffer=buffer;
+  const boom=ctx.createOscillator();boom.type="sine";
+  boom.frequency.setValueAtTime(92,now);boom.frequency.exponentialRampToValueAtTime(34,now+.32);
+  const boomGain=ctx.createGain();boomGain.gain.setValueAtTime(.0001,now);boomGain.gain.exponentialRampToValueAtTime(.85,now+.012);boomGain.gain.exponentialRampToValueAtTime(.0001,now+.38);
+  boom.connect(boomGain);boomGain.connect(ctx.destination);boom.start(now);boom.stop(now+.4);
 
-  const filter=ctx.createBiquadFilter();
-  filter.type="lowpass";
-  filter.frequency.setValueAtTime(2400,now);
-  filter.frequency.exponentialRampToValueAtTime(120,now+.4);
-
-  const gain=ctx.createGain();
-  gain.gain.setValueAtTime(.0001,now);
-  gain.gain.exponentialRampToValueAtTime(1,now+.008);
-  gain.gain.exponentialRampToValueAtTime(.0001,now+.43);
-
-  noise.connect(filter);
-  filter.connect(gain);
-  gain.connect(ctx.destination);
-
-  noise.start(now);
-  noise.stop(now+.45);
-
-  // Tiefer Bass-Knall
-  const bass=ctx.createOscillator();
-  const bassGain=ctx.createGain();
-
-  bass.type="sine";
-  bass.frequency.setValueAtTime(100,now);
-  bass.frequency.exponentialRampToValueAtTime(28,now+.35);
-
-  bassGain.gain.setValueAtTime(.0001,now);
-  bassGain.gain.exponentialRampToValueAtTime(.9,now+.012);
-  bassGain.gain.exponentialRampToValueAtTime(.0001,now+.4);
-
-  bass.connect(bassGain);
-  bassGain.connect(ctx.destination);
-
-  bass.start(now);
-  bass.stop(now+.42);
+  const echo=ctx.createBufferSource();echo.buffer=buffer;
+  const echoFilter=ctx.createBiquadFilter();echoFilter.type="lowpass";echoFilter.frequency.value=1100;
+  const echoGain=ctx.createGain();echoGain.gain.setValueAtTime(.0001,now+.13);echoGain.gain.exponentialRampToValueAtTime(.16,now+.15);echoGain.gain.exponentialRampToValueAtTime(.0001,now+.72);
+  echo.connect(echoFilter);echoFilter.connect(echoGain);echoGain.connect(ctx.destination);echo.start(now+.13);echo.stop(now+.75);
 }
+
 
 function toggleBiber(){
   if(biberState==="dead"){
@@ -850,8 +798,7 @@ function nextTour(){
 
   startBiberTimer();
 }
-
-function startTour(){
+  function startTour(){
   if(biberState==="dead")return;
   clearBiberTimer();
   tourStep=0;
@@ -928,6 +875,7 @@ function renderCategorySelect(){
 }
 
 function selectCategory(name){
+  showDictionary();
   biberUserDidAction("Kategorie");
   currentCategory=name;
   document.getElementById("heading").textContent=name;
@@ -936,6 +884,7 @@ function selectCategory(name){
 }
 
 function showAll(){
+  showDictionary();
   biberUserDidAction("AZ");
   currentCategory="Alle";
   document.getElementById("heading").textContent="Alle Begriffe A–Z";
@@ -1033,6 +982,22 @@ async function openTerm(t){
   }
 
   const media=mediaResult.data||[];
+  const images=media.filter(item=>item.media_type==="image");
+
+  if(images.length>0){
+    const heading=document.createElement("h3");
+    heading.textContent="🖼️ Bilder und Memes";
+    detail.appendChild(heading);
+
+    images.forEach(item=>{
+      const url=db.storage.from("duden-images").getPublicUrl(item.file_path).data.publicUrl;
+      const image=document.createElement("img");
+      image.src=url;
+      image.alt=item.caption||t.term;
+      image.className="media-image";
+      image.loading="lazy";
+      detail.appendChild(image);
+        const media=mediaResult.data||[];
   const images=media.filter(item=>item.media_type==="image");
 
   if(images.length>0){
@@ -1324,7 +1289,7 @@ async function login(){
   const email=document.getElementById("email").value.trim();
   const password=document.getElementById("password").value;
   const status=document.getElementById("loginStatus");
-  status.textContent="Anmeldung läuft...";
+    status.textContent="Anmeldung läuft...";
 
   const result=await db.auth.signInWithPassword({email,password});
 
@@ -1390,6 +1355,219 @@ async function addTerm(){
   });
 
   await loadData();
+}
+
+// ======================================
+// MINISPIELE: NAVIGATION
+// ======================================
+function showMinigames(){
+  document.getElementById("dictionaryHero").style.display="none";
+  document.getElementById("dictionarySearchTitle").style.display="none";
+  document.getElementById("search").style.display="none";
+  document.getElementById("dictionaryToolbar").style.display="none";
+  document.getElementById("termGrid").style.display="none";
+  document.getElementById("adminPanel").style.display="none";
+  document.getElementById("minigamesPanel").style.display="block";
+  backToGameMenu();
+}
+
+function showDictionary(){
+  stopBeaverGame();
+  document.getElementById("minigamesPanel").style.display="none";
+  document.getElementById("dictionaryHero").style.display="";
+  document.getElementById("dictionarySearchTitle").style.display="";
+  document.getElementById("search").style.display="";
+  document.getElementById("dictionaryToolbar").style.display="";
+  document.getElementById("termGrid").style.display="";
+  if(isAdmin)document.getElementById("adminPanel").style.display="block";
+}
+
+function openGame(gameId){
+  document.getElementById("gameMenu").style.display="none";
+  document.querySelectorAll(".game-view").forEach(game=>game.style.display="none");
+  document.getElementById(gameId).style.display="block";
+  if(gameId==="beaverGame")drawBeaverScene();
+}
+
+function backToGameMenu(){
+  stopBeaverGame();
+  resetReaction();
+  document.querySelectorAll(".game-view").forEach(game=>game.style.display="none");
+  document.getElementById("gameMenu").style.display="grid";
+}
+
+function shuffleArray(array){
+  const copy=[...array];
+  for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}
+  return copy;
+}
+
+// ======================================
+// SPIEL 1: BIBER-JAGD
+// ======================================
+const beaverCanvas=document.getElementById("beaverCanvas");
+const beaverCtx=beaverCanvas.getContext("2d");
+let beaverGameActive=false,beaverGameTimer=null,beaverStartTime=0;
+let beaverTimeLeft=60,beaverScore=0,beaverHits=0,beaverMisses=0;
+let beaverTargets=[],beaverLastSpawn=0;
+
+function drawBeaverScene(){
+  const ctx=beaverCtx,w=beaverCanvas.width,h=beaverCanvas.height;
+  const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,"#78a9c5");sky.addColorStop(1,"#d1d9a1");
+  ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+  ctx.fillStyle="#ffe49a";ctx.beginPath();ctx.arc(760,75,38,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#526f61";ctx.beginPath();ctx.moveTo(0,260);ctx.lineTo(180,100);ctx.lineTo(350,260);ctx.lineTo(520,115);ctx.lineTo(720,270);ctx.lineTo(900,130);ctx.lineTo(900,480);ctx.lineTo(0,480);ctx.fill();
+  ctx.fillStyle="#355b35";ctx.fillRect(0,280,w,200);
+  for(let i=0;i<9;i++){
+    const x=i*115+25,treeHeight=120+(i%3)*25;
+    ctx.fillStyle="#593d2b";ctx.fillRect(x+22,280-treeHeight/2,20,treeHeight/2);
+    ctx.fillStyle=i%2===0?"#1e5437":"#286643";
+    ctx.beginPath();ctx.moveTo(x,280-treeHeight/2);ctx.lineTo(x+32,280-treeHeight);ctx.lineTo(x+65,280-treeHeight/2);ctx.fill();
+    ctx.beginPath();ctx.moveTo(x+5,245-treeHeight/2);ctx.lineTo(x+32,200-treeHeight);ctx.lineTo(x+60,245-treeHeight/2);ctx.fill();
+  }
+  ctx.fillStyle="#92734d";ctx.beginPath();ctx.moveTo(350,480);ctx.lineTo(430,300);ctx.lineTo(540,300);ctx.lineTo(650,480);ctx.fill();
+  for(let i=0;i<8;i++){const x=i*125+20;ctx.fillStyle="#1d492c";ctx.beginPath();ctx.arc(x,350,34,0,Math.PI*2);ctx.arc(x+25,350,28,0,Math.PI*2);ctx.fill();}
+  beaverTargets.forEach(target=>{
+    ctx.save();ctx.beginPath();ctx.arc(target.x,target.y,target.r+7,0,Math.PI*2);
+    ctx.fillStyle=target.type==="bonus"?"#ffd54a":"#ffffff";ctx.fill();
+    ctx.lineWidth=4;ctx.strokeStyle=target.type==="bonus"?"#a86b00":"#6c482f";ctx.stroke();
+    ctx.font="42px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(target.type==="bonus"?"⭐":"🦫",target.x,target.y+1);ctx.restore();
+  });
+  if(beaverGameActive){ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(w/2-13,h/2);ctx.lineTo(w/2+13,h/2);ctx.moveTo(w/2,h/2-13);ctx.lineTo(w/2,h/2+13);ctx.stroke();}
+}
+
+function updateBeaverStats(){
+  document.getElementById("beaverTime").textContent=beaverTimeLeft;
+  document.getElementById("beaverScore").textContent=beaverScore;
+  document.getElementById("beaverHits").textContent=beaverHits;
+  document.getElementById("beaverMisses").textContent=beaverMisses;
+}
+
+function spawnBeaverTarget(){
+  if(beaverTargets.length>=3)return;
+  const bonus=Math.random()<.22;
+  beaverTargets.push({x:70+Math.random()*(beaverCanvas.width-140),y:120+Math.random()*260,r:bonus?27:32,type:bonus?"bonus":"beaver",expires:Date.now()+1250});
+}
+
+function startBeaverGame(){
+  stopBeaverGame();beaverGameActive=true;beaverTimeLeft=60;beaverScore=0;beaverHits=0;beaverMisses=0;beaverTargets=[];beaverStartTime=Date.now();beaverLastSpawn=0;
+  document.getElementById("beaverStatus").textContent="Los geht's! Triff die Biber und sammle Bonuspunkte!";
+  updateBeaverStats();
+  beaverGameTimer=setInterval(()=>{
+    if(!beaverGameActive)return;
+    const elapsed=Math.floor((Date.now()-beaverStartTime)/1000);beaverTimeLeft=Math.max(0,60-elapsed);
+    if(Date.now()-beaverLastSpawn>750){spawnBeaverTarget();beaverLastSpawn=Date.now();}
+    beaverTargets=beaverTargets.filter(target=>target.expires>Date.now());
+    updateBeaverStats();drawBeaverScene();
+    if(beaverTimeLeft<=0)finishBeaverGame();
+  },80);
+}
+
+function stopBeaverGame(){
+  beaverGameActive=false;
+  if(beaverGameTimer){clearInterval(beaverGameTimer);beaverGameTimer=null;}
+  if(beaverCtx)drawBeaverScene();
+}
+
+function finishBeaverGame(){
+  stopBeaverGame();
+  document.getElementById("beaverStatus").textContent="Runde beendet! Du hast "+beaverScore+" Punkte erzielt und "+beaverHits+" Ziele getroffen. Starte eine neue Runde!";
+}
+
+beaverCanvas.addEventListener("click",event=>{
+  if(!beaverGameActive)return;
+  const rect=beaverCanvas.getBoundingClientRect();
+  const x=(event.clientX-rect.left)*(beaverCanvas.width/rect.width);
+  const y=(event.clientY-rect.top)*(beaverCanvas.height/rect.height);
+  let hitIndex=-1;
+  for(let i=beaverTargets.length-1;i>=0;i--){const target=beaverTargets[i];if(Math.hypot(x-target.x,y-target.y)<=target.r+8){hitIndex=i;break;}}
+  if(hitIndex>=0){
+    const target=beaverTargets.splice(hitIndex,1)[0];beaverHits++;
+    if(target.type==="bonus"){beaverScore+=25;document.getElementById("beaverStatus").textContent="Volltreffer! Das Bonusziel bringt dir 25 Punkte!";}
+    else{beaverScore+=10;document.getElementById("beaverStatus").textContent="Biber getroffen! +10 Punkte!";}
+  }else{beaverMisses++;beaverStartTime+=1000;document.getElementById("beaverStatus").textContent="Daneben! Du verlierst eine Sekunde.";}
+  updateBeaverStats();drawBeaverScene();
+});
+
+// ======================================
+// SPIEL 2: INSIDER-QUIZ
+// ======================================
+let quizScore=0,quizQuestionCount=0,quizCurrentTerm=null;
+    function startQuiz(){quizScore=0;quizQuestionCount=0;document.getElementById("quizScore").textContent="0";nextQuizQuestion();}
+function nextQuizQuestion(){
+  if(quizQuestionCount>=10){document.getElementById("quizQuestion").textContent="Fertig! Dein Ergebnis: "+quizScore+" von 10 Punkten.";document.getElementById("quizExplanation").textContent="";document.getElementById("quizAnswers").innerHTML="";document.getElementById("quizNext").style.display="none";return;}
+  const usableTerms=terms.filter(t=>t.term&&t.explanation);
+  if(usableTerms.length<2){document.getElementById("quizQuestion").textContent="Noch nicht genug Begriffe!";document.getElementById("quizExplanation").textContent="Für das Quiz müssen mindestens zwei Begriffe mit Erklärung vorhanden sein.";document.getElementById("quizAnswers").innerHTML="";document.getElementById("quizNext").style.display="none";return;}
+  quizQuestionCount++;quizCurrentTerm=usableTerms[Math.floor(Math.random()*usableTerms.length)];
+  const choices=shuffleArray([quizCurrentTerm,...shuffleArray(usableTerms.filter(t=>t.id!==quizCurrentTerm.id)).slice(0,3)]);
+  document.getElementById("quizNumber").textContent=quizQuestionCount+"/10";
+  document.getElementById("quizQuestion").textContent="Welcher Begriff passt zu dieser Erklärung?";
+  document.getElementById("quizExplanation").textContent=quizCurrentTerm.explanation;
+  document.getElementById("quizFeedback").textContent="";document.getElementById("quizNext").style.display="none";
+  const answerBox=document.getElementById("quizAnswers");answerBox.innerHTML="";
+  choices.forEach(choice=>{const button=document.createElement("button");button.className="secondary";button.textContent=choice.term;button.onclick=()=>answerQuiz(choice.id,button);answerBox.appendChild(button);});
+}
+function answerQuiz(answerId,selectedButton){
+  document.querySelectorAll("#quizAnswers button").forEach(button=>button.disabled=true);
+  const feedback=document.getElementById("quizFeedback");
+  if(answerId===quizCurrentTerm.id){quizScore++;document.getElementById("quizScore").textContent=quizScore;selectedButton.style.background="#267447";feedback.textContent="Richtig! Gut erkannt.";}
+  else{selectedButton.style.background="#8b3434";feedback.textContent="Leider falsch! Richtig wäre: "+quizCurrentTerm.term;}
+  const next=document.getElementById("quizNext");next.textContent=quizQuestionCount>=10?"Ergebnis ansehen":"Nächste Frage";next.style.display="inline-block";
+}
+
+// ======================================
+// SPIEL 3: REAKTIONSTEST
+// ======================================
+let reactionState="idle",reactionStartTime=0,reactionTimeout=null;
+function resetReaction(){
+  clearTimeout(reactionTimeout);reactionState="idle";
+  const box=document.getElementById("reactionBox");if(!box)return;
+  box.className="reaction-box";box.textContent="Drücke auf Start!";
+  const best=localStorage.getItem("reactionBest");document.getElementById("reactionResult").textContent=best?"Dein persönlicher Rekord: "+best+" ms":"Dein persönlicher Rekord: noch keiner";
+}
+function startReaction(){
+  clearTimeout(reactionTimeout);reactionState="waiting";
+  const box=document.getElementById("reactionBox");box.className="reaction-box waiting";box.textContent="Warte auf GRÜN ...";
+  document.getElementById("reactionResult").textContent="Nicht zu früh klicken!";
+  reactionTimeout=setTimeout(()=>{if(reactionState!=="waiting")return;reactionState="ready";reactionStartTime=performance.now();box.className="reaction-box ready";box.textContent="JETZT KLICKEN!";},1500+Math.random()*3500);
+}
+function reactionClick(){
+  const box=document.getElementById("reactionBox");
+  if(reactionState==="waiting"){clearTimeout(reactionTimeout);reactionState="falseStart";box.className="reaction-box waiting";box.textContent="Zu früh! Versuch es noch einmal.";document.getElementById("reactionResult").textContent="Warte, bis das Feld grün wird.";return;}
+  if(reactionState==="ready"){
+    const reaction=Math.round(performance.now()-reactionStartTime);reactionState="finished";box.className="reaction-box";box.textContent=reaction+" ms";
+    const oldBest=Number(localStorage.getItem("reactionBest"))||Infinity;const newBest=Math.min(oldBest,reaction);localStorage.setItem("reactionBest",newBest);
+    document.getElementById("reactionResult").textContent="Deine Reaktion: "+reaction+" ms. Rekord: "+newBest+" ms.";return;
+  }
+  if(reactionState==="idle"||reactionState==="falseStart")box.textContent="Drücke zuerst auf Start!";
+}
+
+// ======================================
+// SPIEL 4: INSIDER-MEMORY
+// ======================================
+let memoryCards=[],memoryOpen=[],memoryPairs=0,memoryMoves=0,memoryLocked=false;
+function startMemory(){
+  const usableTerms=shuffleArray(terms.filter(t=>t.term&&t.explanation)).slice(0,6);
+  const grid=document.getElementById("memoryGrid");grid.innerHTML="";memoryOpen=[];memoryPairs=0;memoryMoves=0;memoryLocked=false;
+  document.getElementById("memoryPairs").textContent="0";document.getElementById("memoryMoves").textContent="0";
+  if(usableTerms.length<2){document.getElementById("memoryStatus").textContent="Für Memory müssen mindestens zwei Begriffe mit Erklärung vorhanden sein.";return;}
+  memoryCards=[];
+  usableTerms.forEach((term,index)=>{memoryCards.push({pair:index,type:"term",value:term.term,revealed:false,matched:false});memoryCards.push({pair:index,type:"explanation",value:term.explanation,revealed:false,matched:false});});
+  memoryCards=shuffleArray(memoryCards);document.getElementById("memoryStatus").textContent="Finde die passenden Begriff-Erklärung-Paare!";renderMemory();
+}
+function renderMemory(){
+  const grid=document.getElementById("memoryGrid");grid.innerHTML="";
+  memoryCards.forEach((card,index)=>{const button=document.createElement("button");button.className="memory-card";if(card.revealed)button.classList.add("flipped");if(card.matched)button.classList.add("matched");button.textContent=card.revealed||card.matched?card.value:"?";button.disabled=card.matched;button.onclick=()=>flipMemoryCard(index);grid.appendChild(button);});
+}
+function flipMemoryCard(index){
+  if(memoryLocked)return;const card=memoryCards[index];if(card.revealed||card.matched)return;
+  card.revealed=true;memoryOpen.push(index);renderMemory();
+  if(memoryOpen.length===2){
+    memoryMoves++;document.getElementById("memoryMoves").textContent=memoryMoves;memoryLocked=true;
+    const first=memoryCards[memoryOpen[0]],second=memoryCards[memoryOpen[1]];
+    if(first.pair===second.pair&&first.type!==second.type){first.matched=true;second.matched=true;memoryPairs++;document.getElementById("memoryPairs").textContent=memoryPairs;memoryOpen=[];memoryLocked=false;renderMemory();if(memoryPairs===memoryCards.length/2)document.getElementById("memoryStatus").textContent="Geschafft! Alle Paare in "+memoryMoves+" Versuchen gefunden.";}
+    else{setTimeout(()=>{first.revealed=false;second.revealed=false;memoryOpen=[];memoryLocked=false;renderMemory();},1000);}
+  }
 }
 
 // ======================================
