@@ -1026,7 +1026,7 @@ async function openTerm(termId) {
     const term = terms.find(item => String(item.id) === String(termId));
     if (!term) return;
 
-    const category = term.category || term.categories?.name || "Allgemein";
+    const category = getTermCategory(term);
     const detail = document.getElementById("termDetail");
 
     detail.innerHTML = `
