@@ -970,6 +970,73 @@ async function loadData() {
 // ENDE KATEGORIEN UND WÖRTERBUCH
 // =============================================
 
+// =============================================
+// BEGRIFFE ANZEIGEN
+// =============================================
+
+function renderTerms() {
+    const grid = document.getElementById("termGrid");
+
+    if (!grid) return;
+
+    const searchValue = (
+        document.getElementById("search")?.value || ""
+    ).toLowerCase().trim();
+
+    const sortValue =
+        document.getElementById("sort")?.value || "az";
+
+    let filtered = terms.filter(term => {
+        const category = getTermCategory(term);
+
+        const matchesCategory =
+            currentCategory === "Alle" ||
+            category === currentCategory;
+
+        const matchesSearch =
+            String(term.term || "").toLowerCase().includes(searchValue) ||
+            String(term.explanation || "").toLowerCase().includes(searchValue);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    filtered.sort((a, b) => {
+        const comparison = String(a.term || "").localeCompare(
+            String(b.term || ""),
+            "de"
+        );
+
+        return sortValue === "za" ? -comparison : comparison;
+    });
+
+    if (filtered.length === 0) {
+        grid.innerHTML = `
+            <p class="empty">Keine passenden Begriffe gefunden.</p>
+        `;
+        return;
+    }
+
+    grid.innerHTML = filtered.map(term => {
+        const category = getTermCategory(term);
+
+        return `
+            <article class="term"
+                onclick="openTerm('${String(term.id).replace(/'/g, "\\'")}')">
+
+                <h3>${escapeHTML(term.term)}</h3>
+
+                <p>
+                    ${escapeHTML(
+                        term.explanation || "Noch keine Erklärung vorhanden."
+                    )}
+                </p>
+
+                <span class="tag">${escapeHTML(category)}</span>
+            </article>
+        `;
+    }).join("");
+}
+
 
 // =============================================
 // BEGRIFF ANZEIGEN
