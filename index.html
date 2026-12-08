@@ -661,12 +661,13 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 // =============================================
 
 const SUPABASE_URL = "https://pngdylkncldsouutcxtm.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_uZdrmrz-CBn6GolfrLDcHA_ZfqDqVZx";
+const SUPABASE_ANON_KEY = "DEIN_PUBLISHABLE_KEY";
 
 const db = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_ANON_KEY
 );
+
 let terms = [];
 let categories = [];
 let currentCategory = "Alle";
@@ -677,7 +678,6 @@ let currentEditingTerm = null;
 // =============================================
 // ALLGEMEINE HILFSFUNKTIONEN
 // =============================================
-
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, character => ({
         "&": "&amp;",
