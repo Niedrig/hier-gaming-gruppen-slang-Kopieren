@@ -748,7 +748,36 @@ async function loadData() {
     }
 }
 
+// =============================================
+// KATEGORIEN-AUSWAHL AKTUALISIEREN
+// =============================================
 
+function renderCategorySelect() {
+    const select = document.getElementById("termCategory");
+
+    if (!select) return;
+
+    const currentValue = select.value;
+
+    select.innerHTML = `
+        <option value="">Kategorie auswählen</option>
+        ${categories.map(category => {
+            const name = typeof category === "string"
+                ? category
+                : category.name;
+
+            return `
+                <option value="${escapeHTML(name)}">
+                    ${escapeHTML(name)}
+                </option>
+            `;
+        }).join("")}
+    `;
+
+    if (currentValue) {
+        select.value = currentValue;
+    }
+}
 function renderCategories() {
     const container = document.getElementById("categories");
     if (!container) return;
