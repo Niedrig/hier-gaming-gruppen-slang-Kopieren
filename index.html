@@ -705,40 +705,50 @@ function formatNumber(number) {
 // WÖRTERBUCH LADEN
 // =============================================
 
+
 async function loadData() {
-    const grid = document.getElementById("termGrid");
-    if (grid) grid.innerHTML = '<p class="empty">Wörterbuch wird geladen ...</p>';
-
     try {
-        const { data, error } = await db
-            .from("terms")
-            .select("*")
-            .order("term", { ascending: true });
+        const [catResult, termResult] = await Promise.all([
+            db.from("categories")
+                .select("*")
+                .order("sort_order"),
 
-        if (error) throw error;
+            db.from("terms")
+                .select("*, categories(name)")
+                .order("term")
+        ]);
 
-        terms = data || [];
+        if (catResult.error) {
+            throw catResult.error;
+        }
 
-        categories = [
-            ...new Set(
-                terms
-                    .map(term => term.category || term.categories?.name || "Allgemein")
-                    .filter(Boolean)
-            )
-        ].sort((a, b) => a.localeCompare(b, "de"));
+        if (termResult.error) {
+            throw termResult.error;
+        }
+
+        categories = catResult.data || [];
+        terms = termResult.data || [];
 
         renderCategories();
         renderTerms();
+        renderCategorySelect();
 
-        if (isAdmin) renderAdminTerms();
+        if (isAdmin) {
+            renderAdminTerms();
+        }
+
+        console.log("Wörterbuch geladen:", terms.length, "Begriffe");
 
     } catch (error) {
         console.error("Fehler beim Laden des Wörterbuchs:", error);
-        if (grid) {
-            grid.innerHTML = '<p class="empty">Das Wörterbuch konnte nicht geladen werden. Bitte lade die Seite neu.</p>';
-        }
+
+        document.getElementById("termGrid").innerHTML =
+            '<p class="empty">Fehler beim Laden: ' +
+            escapeHTML(error.message) +
+            '</p>';
     }
 }
+
 
 function renderCategories() {
     const container = document.getElementById("categories");
