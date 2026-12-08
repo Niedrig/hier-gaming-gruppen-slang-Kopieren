@@ -198,9 +198,9 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 .reaction-box.waiting{background:#7b2929}.reaction-box.ready{background:#237a43}
 .memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:18px}
 .memory-card{min-height:105px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;color:white;padding:10px;font-weight:bold;overflow-wrap:anywhere;white-space:normal}
-  .memory-card.flipped,.memory-card.matched{background:#38285a;border-color:var(--accent)}
+.memory-card.flipped,.memory-card.matched{background:#38285a;border-color:var(--accent)}
 .memory-card.matched{opacity:.55}
-@media(max-width:600px){.quiz-answers{grid-template-columns:1fr}.memory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.memory-card{min-height:85px;font-size:12px;padding:7px}.game-view,.game-card{padding:13px}}
+@media(max-width:600px){.quiz-answers{grid-template-columns:1fr}.memory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.memory-card{min-height:85px;font-size:12px;padding:7px}}
 .biber.is-dead .biber-smoke{display:block}
 .biber-smoke{display:none;position:absolute;right:15px;top:-5px;font-size:24px;animation:smokeFloat 2s infinite}
 @keyframes smokeFloat{0%{opacity:0;transform:translateY(8px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-20px)}}
@@ -224,13 +224,39 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* KARTENSPIEL */
+.cardgame-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.cardgame-tabs,.auth-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.cardtab{background:var(--panel2);border:1px solid var(--border);color:var(--muted)}
+.cardtab.active{background:#38285a;border-color:var(--accent);color:white}
+.cardgame-section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;margin-top:12px}
+.playing-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin:18px 0}
+.playing-card{position:relative;min-height:255px;padding:16px;border-radius:14px;border:2px solid #6b6384;background:linear-gradient(145deg,#27213a,#151722 72%);box-shadow:0 8px 22px #0005;overflow:hidden}
+.playing-card h3{font-size:20px;margin:6px 0 8px;overflow-wrap:anywhere}
+.playing-card .card-rarity{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#d4c3ff}
+.playing-card .card-art{height:76px;border-radius:9px;background:radial-gradient(circle at 50% 40%,#69519b,#29213d 65%,#171722);display:flex;align-items:center;justify-content:center;font-size:42px;margin:10px 0}
+  .playing-card .card-definition{font-size:12px;line-height:1.45;color:#d0ccda;min-height:48px}
+.card-stats{display:flex;justify-content:space-between;margin-top:10px;font-weight:bold;font-size:13px}
+.card-count{position:absolute;right:10px;top:10px;background:#0009;border:1px solid #ffffff30;border-radius:20px;padding:4px 8px;font-size:11px}
+.playing-card.rarity-Ungewöhnlich{border-color:#56a878}.playing-card.rarity-Selten{border-color:#5798ed}.playing-card.rarity-Episch{border-color:#a66bdf}.playing-card.rarity-Legendär{border-color:#e4b54c;background:linear-gradient(145deg,#44351c,#171722 75%)}.playing-card.rarity-Mythisch{border-color:#ed70b9;background:linear-gradient(145deg,#49213f,#171722 75%)}.playing-card.rarity-Unerreicht{border-color:#6ce4e5;background:linear-gradient(145deg,#17464b,#171722 75%)}
+.booster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:16px}
+.booster-card{padding:20px;border:1px solid var(--border);border-radius:14px;background:var(--panel2)}.booster-card h3{margin:8px 0}.booster-card p{color:var(--muted);min-height:40px;font-size:13px;line-height:1.5}.booster-icon{font-size:40px}.booster-card.gold{border-color:#a88743}.booster-card.myth{border-color:#9c65d6}
+.booster-inventory{display:grid;gap:10px}.booster-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--panel2);padding:12px;border-radius:10px}
+.daily-reward-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin:16px 0}.daily-reward-grid div{background:var(--panel2);padding:12px;border-radius:10px;color:var(--muted);font-size:12px}.daily-reward-grid strong{display:block;color:white;margin-top:7px}
+.duel-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.duel-preview div{background:var(--panel2);padding:16px;border-radius:12px;font-size:28px}.duel-preview strong,.duel-preview span{display:block;font-size:14px;margin-top:7px}.duel-preview span{color:var(--muted);font-size:12px}
+.cardgame-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}.player-auth-modal label{display:block;color:var(--muted);font-size:13px;margin-top:8px}
+@media(max-width:600px){.cardgame-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cardgame-section{padding:13px}.playing-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.playing-card{padding:11px;min-height:245px}.playing-card h3{font-size:16px}}
+
 </style>
 </head>
-
 <body>
 <header>
   <div class="logo">Hier Gaming <span>&</span> Gruppen Slang</div>
-  <button class="secondary" onclick="openLogin()">Admin</button>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="secondary" id="playerHeaderButton" onclick="openPlayerAuth()">Spieler-Login</button>
+    <button class="secondary" onclick="openLogin()">Admin</button>
+  </div>
 </header>
 
 <div class="layout">
@@ -243,6 +269,8 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
       <button class="category" onclick="showAll()">A–Z Alphabet</button>
       <div class="section-label">SPIELE</div>
       <button class="category" onclick="showMinigames()">🎮 Minispiele</button>
+      <div class="section-label">KARTENSPIEL</div>
+      <button class="category" onclick="showCardGame()">🃏 Kartenspiel</button>
     </div>
   </aside>
 
@@ -270,124 +298,267 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
     <!-- MINISPIELE -->
     <div id="minigamesPanel">
       <div class="games-header">
-        <div><h2>🎮 Minispiele</h2><p style="color:var(--muted)">Die Spiele unseres Freundeskreises.</p></div>
+        <div>
+          <h2>🎮 Minispiele</h2>
+          <p style="color:var(--muted)">Die Spiele unseres Freundeskreises.</p>
+        </div>
         <button class="secondary" onclick="showDictionary()">← Wörterbuch</button>
       </div>
+
       <div id="gameMenu" class="games-grid">
-        <div class="game-card"><div class="game-icon">🦫</div><h3>Biber-Jagd</h3><p>Eine Moorhuhn-artige Waldjagd. Triff den Biber und seltene Bonusziele in 60 Sekunden.</p><button onclick="openGame('beaverGame')">Spielen</button></div>
-        <div class="game-card"><div class="game-icon">🧠</div><h3>Insider-Quiz</h3><p>Erkennst du eure Gruppen-Begriffe anhand ihrer Erklärungen?</p><button onclick="openGame('quizGame');startQuiz()">Spielen</button></div>
-        <div class="game-card"><div class="game-icon">⚡</div><h3>Reaktionstest</h3><p>Warte auf das grüne Signal und klicke so schnell wie möglich.</p><button onclick="openGame('reactionGame');resetReaction()">Spielen</button></div>
-        <div class="game-card"><div class="game-icon">🃏</div><h3>Insider-Memory</h3><p>Finde die passenden Begriffe und Erklärungen.</p><button onclick="openGame('memoryGame');startMemory()">Spielen</button></div>
+        <div class="game-card">
+          <div class="game-icon">🦫</div>
+          <h3>Biber-Jagd</h3>
+          <p>Eine Moorhuhn-artige Waldjagd. Triff den Biber und seltene Bonusziele in 60 Sekunden.</p>
+          <button onclick="openGame('beaverGame')">Spielen</button>
+        </div>
+        <div class="game-card">
+          <div class="game-icon">🧠</div>
+          <h3>Insider-Quiz</h3>
+          <p>Erkennst du eure Gruppen-Begriffe anhand ihrer Erklärungen?</p>
+          <button onclick="openGame('quizGame');startQuiz()">Spielen</button>
+        </div>
+        <div class="game-card">
+          <div class="game-icon">⚡</div>
+          <h3>Reaktionstest</h3>
+          <p>Warte auf das grüne Signal und klicke so schnell wie möglich.</p>
+          <button onclick="openGame('reactionGame');resetReaction()">Spielen</button>
+        </div>
+        <div class="game-card">
+          <div class="game-icon">🃏</div>
+          <h3>Insider-Memory</h3>
+          <p>Finde die passenden Begriffe und Erklärungen.</p>
+          <button onclick="openGame('memoryGame');startMemory()">Spielen</button>
+        </div>
       </div>
+
       <div id="beaverGame" class="game-view">
-        <div class="games-header"><h3>🦫 Biber-Jagd</h3><button class="secondary" onclick="backToGameMenu()">← Zurück</button></div>
-        <div class="game-stats"><div class="game-stat">Zeit<strong id="beaverTime">60</strong></div><div class="game-stat">Punkte<strong id="beaverScore">0</strong></div><div class="game-stat">Treffer<strong id="beaverHits">0</strong></div><div class="game-stat">Fehlschüsse<strong id="beaverMisses">0</strong></div></div>
+        <div class="games-header">
+          <h3>🦫 Biber-Jagd</h3>
+          <button class="secondary" onclick="backToGameMenu()">← Zurück</button>
+        </div>
+        <div class="game-stats">
+          <div class="game-stat">Zeit<strong id="beaverTime">60</strong></div>
+          <div class="game-stat">Punkte<strong id="beaverScore">0</strong></div>
+          <div class="game-stat">Treffer<strong id="beaverHits">0</strong></div>
+          <div class="game-stat">Fehlschüsse<strong id="beaverMisses">0</strong></div>
+        </div>
         <canvas id="beaverCanvas" width="900" height="480"></canvas>
         <p id="beaverStatus" class="game-status">Triff die Biber! Goldene Bonusziele bringen 25 Punkte. Ein Fehlschuss kostet eine Sekunde.</p>
         <button onclick="startBeaverGame()">Runde starten</button>
       </div>
+
       <div id="quizGame" class="game-view">
-        <div class="games-header"><h3>🧠 Insider-Quiz</h3><button class="secondary" onclick="backToGameMenu()">← Zurück</button></div>
-        <div class="game-stats"><div class="game-stat">Punkte<strong id="quizScore">0</strong></div><div class="game-stat">Frage<strong id="quizNumber">0</strong></div></div>
-        <h3 id="quizQuestion">Lade Frage ...</h3><p id="quizExplanation" class="game-status"></p><div id="quizAnswers" class="quiz-answers"></div><p id="quizFeedback" class="game-status"></p><button id="quizNext" onclick="nextQuizQuestion()" style="display:none">Nächste Frage</button>
+        <div class="games-header">
+          <h3>🧠 Insider-Quiz</h3>
+          <button class="secondary" onclick="backToGameMenu()">← Zurück</button>
+        </div>
+        <div class="game-stats">
+          <div class="game-stat">Punkte<strong id="quizScore">0</strong></div>
+          <div class="game-stat">Frage<strong id="quizNumber">0</strong></div>
+        </div>
+        <h3 id="quizQuestion">Lade Frage ...</h3>
+        <p id="quizExplanation" class="game-status"></p>
+        <div id="quizAnswers" class="quiz-answers"></div>
+        <p id="quizFeedback" class="game-status"></p>
+        <button id="quizNext" onclick="nextQuizQuestion()" style="display:none">Nächste Frage</button>
       </div>
+
       <div id="reactionGame" class="game-view">
-        <div class="games-header"><h3>⚡ Reaktionstest</h3><button class="secondary" onclick="backToGameMenu()">← Zurück</button></div>
-        <p class="game-status">Klicke auf Start und warte, bis das Feld grün wird. Klicke nicht zu früh!</p><div id="reactionBox" class="reaction-box" onclick="reactionClick()">Drücke auf Start!</div><p id="reactionResult" class="game-status">Dein Rekord: noch keiner</p><button onclick="startReaction()">Start</button>
+        <div class="games-header">
+          <h3>⚡ Reaktionstest</h3>
+          <button class="secondary" onclick="backToGameMenu()">← Zurück</button>
+        </div>
+        <p class="game-status">Klicke auf Start und warte, bis das Feld grün wird. Klicke nicht zu früh!</p>
+        <div id="reactionBox" class="reaction-box" onclick="reactionClick()">Drücke auf Start!</div>
+        <p id="reactionResult" class="game-status">Dein Rekord: noch keiner</p>
+        <button onclick="startReaction()">Start</button>
       </div>
+
       <div id="memoryGame" class="game-view">
-        <div class="games-header"><h3>🃏 Insider-Memory</h3><button class="secondary" onclick="backToGameMenu()">← Zurück</button></div>
-        <div class="game-stats"><div class="game-stat">Paare<strong id="memoryPairs">0</strong></div><div class="game-stat">Versuche<strong id="memoryMoves">0</strong></div></div><p id="memoryStatus" class="game-status">Finde die passenden Begriff-Erklärung-Paare.</p><div id="memoryGrid" class="memory-grid"></div><button onclick="startMemory()" style="margin-top:16px">Neu mischen</button>
+        <div class="games-header">
+          <h3>🃏 Insider-Memory</h3>
+          <button class="secondary" onclick="backToGameMenu()">← Zurück</button>
+        </div>
+        <div class="game-stats">
+          <div class="game-stat">Paare<strong id="memoryPairs">0</strong></div>
+          <div class="game-stat">Versuche<strong id="memoryMoves">0</strong></div>
+        </div>
+        <p id="memoryStatus" class="game-status">Finde die passenden Begriff-Erklärung-Paare.</p>
+        <div id="memoryGrid" class="memory-grid"></div>
+        <button onclick="startMemory()" style="margin-top:16px">Neu mischen</button>
       </div>
     </div>
 
+    <!-- KARTENSPIEL -->
+    <div id="cardGamePanel" style="display:none">
+      <div class="games-header">
+        <div>
+          <h2>🃏 Duden-Kartenspiel</h2>
+          <p style="color:var(--muted)">Sammle Karten aus euren echten Wörterbuch-Begriffen.</p>
+        </div>
+        <button class="secondary" onclick="showDictionary()">← Wörterbuch</button>
+      </div>
+
+      <div id="playerWelcome" class="game-view" style="display:block;margin-bottom:16px">
+        <h3>Willkommen in deiner Sammlung</h3>
+        <p class="game-status">Melde dich an, um Karten zu sammeln, Booster zu öffnen und Belohnungen abzuholen.</p>
+        <button onclick="openPlayerAuth()">Anmelden oder registrieren</button>
+      </div>
+
+      <div id="cardGameContent" style="display:none">
+        <div class="cardgame-stats">
+          <div class="game-stat">Spieler<strong id="playerUsername">–</strong></div>
+          <div class="game-stat">Münzen<strong id="playerCoins">0</strong></div>
+          <div class="game-stat">Karten<strong id="playerCardCount">0</strong></div>
+          <div class="game-stat">Booster<strong id="playerBoosterCount">0</strong></div>
+        </div>
+
+        <div class="cardgame-tabs">
+          <button class="cardtab active" onclick="showCardTab('collection',this)">Meine Sammlung</button>
+          <button class="cardtab" onclick="showCardTab('shop',this)">Booster-Shop</button>
+          <button class="cardtab" onclick="showCardTab('rewards',this)">Tägliche Belohnung</button>
+          <button class="cardtab" onclick="showCardTab('duels',this)">Duelle</button>
+        </div>
+
+        <section id="cardTabCollection" class="cardgame-section">
+          <div class="games-header">
+            <div>
+              <h3>📚 Meine Karten</h3>
+              <p class="game-status">Jede Karte wird einzeln gespeichert. Doppelte Karten bleiben erhalten.</p>
+            </div>
+            <button class="secondary" onclick="loadPlayerData()">Aktualisieren</button>
+          </div>
+          <input id="cardSearch" class="search" placeholder="Karte suchen ..." oninput="renderPlayerCards()">
+          <div id="playerCardGrid" class="playing-card-grid"></div>
+        </section>
+
+        <section id="cardTabShop" class="cardgame-section" style="display:none">
+          <h3>🛒 Booster-Shop</h3>
+          <p class="game-status">Kaufe Booster mit deinen Münzen. Die gezogenen Karten werden deiner Sammlung hinzugefügt.</p>
+          <div class="booster-grid">
+            <article class="booster-card bronze">
+              <div class="booster-icon">🥉</div>
+              <h3>Bronze-Pack</h3>
+              <p>3 Karten · 100 Münzen</p>
+              <button onclick="buyBooster('bronze')">Kaufen</button>
+            </article>
+            <article class="booster-card silver">
+              <div class="booster-icon">🥈</div>
+              <h3>Silber-Pack</h3>
+              <p>5 Karten · 250 Münzen</p>
+              <button onclick="buyBooster('silver')">Kaufen</button>
+            </article>
+            <article class="booster-card gold">
+              <div class="booster-icon">🥇</div>
+              <h3>Gold-Pack</h3>
+              <p>5 Karten · mindestens 1 seltene Karte · 500 Münzen</p>
+              <button onclick="buyBooster('gold')">Kaufen</button>
+            </article>
+            <article class="booster-card myth">
+              <div class="booster-icon">✨</div>
+              <h3>Mythen-Pack</h3>
+              <p>5 Karten · erhöhte Chancen auf hohe Seltenheiten · 1.000 Münzen</p>
+              <button onclick="buyBooster('myth')">Kaufen</button>
+            </article>
+          </div>
+          <h3 style="margin-top:28px">Deine ungeöffneten Booster</h3>
+          <div id="playerBoosterList" class="booster-inventory"></div>
+        </section>
+
+        <section id="cardTabRewards" class="cardgame-section" style="display:none">
+          <h3>🎁 Tägliche Belohnung</h3>
+          <p class="game-status">Komm jeden Tag zurück, um deine Serie fortzusetzen.</p>
+          <div class="daily-reward-grid">
+            <div>Tag 1<strong>50 Münzen</strong></div>
+            <div>Tag 2<strong>100 Münzen</strong></div>
+            <div>Tag 3<strong>Bronze-Pack</strong></div>
+            <div>Tag 4<strong>150 Münzen</strong></div>
+            <div>Tag 5<strong>Silber-Pack</strong></div>
+            <div>Tag 6<strong>250 Münzen</strong></div>
+            <div>Tag 7<strong>Gold-Pack</strong></div>
+          </div>
+          <p id="dailyRewardStatus" class="game-status"></p>
+          <button onclick="claimDailyReward()">Tagesbelohnung abholen</button>
+          <h3 style="margin-top:28px">🎮 Minispiele</h3>
+          <p class="game-status">Jedes der vier Minispiele kann einmal pro Tag eine Belohnung geben: 25 Münzen und eine zufällige Karte.</p>
+          <button class="secondary" onclick="showMinigames()">Zu den Minispielen</button>
+        </section>
+
+        <section id="cardTabDuels" class="cardgame-section" style="display:none">
+          <h3>⚔️ Duelle</h3>
+          <p class="game-status">Die Datenbank ist bereits für Spieler-Duelle vorbereitet. Als Nächstes bauen wir Deckbau, Freundeseinladungen und Computergegner mit dem eigentlichen rundenbasierten Kampfsystem ein.</p>
+          <div class="duel-preview">
+            <div>👥<strong>Freunde</strong><span>Freunde herausfordern</span></div>
+            <div>🤖<strong>Computer</strong><span>Gegen KI antreten</span></div>
+            <div>⚔️<strong>Deckbau</strong><span>Eigene Karten auswählen</span></div>
+          </div>
+        </section>
+
+        <div class="cardgame-footer">
+          <button class="secondary" onclick="playerLogout()">Abmelden</button>
+          <span id="cardGameStatus" class="game-status"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN-BEREICH -->
     <div id="adminPanel" class="admin-panel">
-      <h2>🛠️ Wörterbuch verwalten</h2>
-      <p>Neuen Begriff hinzufügen</p>
-      <label>Begriff</label><input id="newTerm" placeholder="z. B. GG">
-      <label>Kategorie</label><select id="newCategory"></select>
-      <label>Erklärung</label><textarea id="newExplanation"></textarea>
-      <label>Hochdeutsch-Übersetzung</label><input id="newTranslation">
-      <label>Beispiel</label><textarea id="newExample"></textarea>
-      <button onclick="addTerm()">Begriff speichern</button>
-      <button class="secondary" onclick="logout()">Abmelden</button>
-      <p id="adminStatus"></p>
-      <hr style="border-color:var(--border);margin:25px 0">
-      <h2>📚 Gespeicherte Begriffe verwalten</h2>
-      <div id="adminTermList"></div>
+      <h2>Begriff verwalten</h2>
+      <input id="newTerm" placeholder="Neuer Begriff">
+      <textarea id="newExplanation" placeholder="Erklärung"></textarea>
+      <input id="newCategory" placeholder="Kategorie">
+      <div class="admin-actions">
+        <button onclick="addTerm()">Begriff hinzufügen</button>
+        <button class="secondary" onclick="loadData()">Aktualisieren</button>
+      </div>
+      <h3>Vorhandene Begriffe</h3>
+      <div id="adminTerms"></div>
     </div>
   </main>
 </div>
 
-<footer>Hier Gaming & Gruppen Slang · Unser inoffizieller Freundeskreis-Duden</footer>
+<footer>Hier Gaming & Gruppen Slang · Unser eigener Gruppen-Duden</footer>
 
-<!-- Detaillierter, stilisierter Schrotflinten-Schusseffekt -->
-<div id="biberShotEffect" class="biber-shot-effect" aria-hidden="true">
-  <svg class="biber-shotgun-svg" viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="gunSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0e5e9"/><stop offset=".22" stop-color="#77818c"/><stop offset=".52" stop-color="#303943"/><stop offset=".78" stop-color="#9ba4ad"/><stop offset="1" stop-color="#252b32"/></linearGradient>
-      <linearGradient id="gunWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6339"/><stop offset=".45" stop-color="#63391f"/><stop offset="1" stop-color="#2e1b12"/></linearGradient>
-    </defs>
-    <path d="M70 128 Q42 113 20 130 L8 173 Q35 196 111 183 L170 158 L158 119Z" fill="url(#gunWood)" stroke="#171719" stroke-width="8"/>
-    <path d="M28 145 Q68 130 116 151 M32 165 Q72 151 126 165" fill="none" stroke="#c18a56" stroke-width="3" opacity=".55"/>
-    <path d="M139 119 L193 110 L211 166 L160 178Z" fill="url(#gunWood)" stroke="#171719" stroke-width="7"/>
-    <path d="M184 99 L492 76 L523 89 L521 112 L190 139Z" fill="url(#gunSteel)" stroke="#111820" stroke-width="8"/>
-    <path d="M187 116 L495 97 L523 110 L521 132 L194 155Z" fill="url(#gunSteel)" stroke="#111820" stroke-width="8"/>
-    <path d="M493 78 L545 75 L548 93 L496 100Z" fill="#171d24" stroke="#070a0d" stroke-width="5"/>
-    <path d="M495 99 L547 96 L549 114 L497 121Z" fill="#171d24" stroke="#070a0d" stroke-width="5"/>
-    <ellipse cx="545" cy="84" rx="5" ry="8" fill="#050607"/><ellipse cx="546" cy="105" rx="5" ry="8" fill="#050607"/>
-    <path d="M201 107 L492 86 M202 128 L492 107" stroke="#f1f4f6" stroke-width="3" opacity=".55"/>
-    <path d="M157 111 L235 105 L248 153 L175 165Z" fill="#454e58" stroke="#151a20" stroke-width="7"/>
-    <path d="M172 117 L226 113 L231 126 L177 135Z" fill="#c0c7ce" opacity=".65"/>
-    <path d="M213 150 Q236 161 228 190 L206 194 L196 161Z" fill="#242a31" stroke="#090c10" stroke-width="6"/>
-    <path d="M174 160 Q157 201 198 207 Q226 207 224 174" fill="none" stroke="#161a20" stroke-width="8"/>
-    <path d="M185 165 Q180 185 198 188" fill="none" stroke="#b6bec6" stroke-width="4"/>
-    <path d="M253 139 L360 130 L372 166 L258 178Z" fill="url(#gunWood)" stroke="#1c1714" stroke-width="7"/>
-    <path d="M267 148 L350 141 M270 160 L356 153" stroke="#d09a64" stroke-width="3" opacity=".5"/>
-    <circle cx="190" cy="143" r="6" fill="#d5dbe0" stroke="#151a20" stroke-width="3"/>
-    <path d="M475 75 L482 61 L490 75 M240 103 L245 91 L252 102" fill="none" stroke="#171d24" stroke-width="5"/>
-  </svg>
-  <span class="muzzle-flash"></span>
-  <span class="bang">BANG!</span>
-</div>
-<!-- Biber-Bot -->
-<div id="biber" class="biber is-alive">
-  <div id="biberMessage" class="biber-message">
-    <strong>🦫 Biber-Bot</strong>
+<!-- BIBER-BOT -->
+<div class="biber is-alive" id="biber">
+  <div class="biber-message" id="biberMessage">
     <span class="biber-speech-label"></span>
-    <p id="biberText"></p>
+    <p id="biberText">Na endlich! Da bist du ja.</p>
     <div class="biber-controls">
-      <button id="biberNextButton" onclick="nextTour()">Weiter</button>
+      <button id="biberNextButton" onclick="nextBiberTour()">Weiter</button>
       <button id="biberMuteButton" class="secondary" onclick="toggleBiberMute()">Stumm</button>
-      <button class="secondary" onclick="disableBiber()">Ausschalten</button>
+      <button class="secondary" onclick="hideBiberMessage()">Ausblenden</button>
+      <button class="secondary" onclick="toggleBiber()">Biber aus</button>
     </div>
   </div>
 
-  <button class="biber-character-button" onclick="toggleBiber()" aria-label="Biber-Bot einschalten oder öffnen">
-    <svg class="biber-svg" viewBox="0 0 150 175" xmlns="http://www.w3.org/2000/svg">
+  <button class="biber-character-button" onclick="biberCharacterClick()" aria-label="Biber-Bot">
+    <svg class="biber-svg" viewBox="0 0 150 180" xmlns="http://www.w3.org/2000/svg">
       <g class="biber-body">
-        <!-- Schwanz -->
-        <ellipse cx="123" cy="145" rx="22" ry="29" fill="#70452d" stroke="#291b19" stroke-width="4" transform="rotate(25 123 145)"/>
-        <path d="M108 132l28 24M105 145l30 17M112 125l23 18" stroke="#3b261e" stroke-width="3" fill="none"/>
-        <!-- Körper / Hoodie -->
-        <path d="M37 105 Q20 119 27 158 Q40 174 103 166 Q123 153 111 116 Q99 94 75 94Z" fill="#6735b8" stroke="#251832" stroke-width="5"/>
-        <path d="M49 111Q75 128 99 111" fill="none" stroke="#b48aff" stroke-width="4"/>
-        <path d="M59 125l-8 26M91 125l8 26" stroke="#d7c3ff" stroke-width="3"/>
+        <!-- Körper -->
+        <ellipse cx="75" cy="145" rx="37" ry="31" fill="#795038" stroke="#291b19" stroke-width="5"/>
+        <ellipse cx="75" cy="143" rx="23" ry="21" fill="#d2a16f" stroke="#291b19" stroke-width="3"/>
         <circle cx="75" cy="143" r="13" fill="#40206e" stroke="#c6a5ff" stroke-width="2"/>
         <path d="M68 143q7-10 14 0q-7 11-14 0" fill="#c6a5ff"/>
+
         <!-- Arme -->
         <path d="M38 118Q12 118 12 142Q12 151 23 149L48 137" fill="#8d5739" stroke="#291b19" stroke-width="5"/>
         <path d="M105 119Q132 115 134 139Q134 151 119 150L101 138" fill="#8d5739" stroke="#291b19" stroke-width="5"/>
+
         <!-- Kopf -->
         <ellipse cx="75" cy="70" rx="48" ry="49" fill="#a96b43" stroke="#291b19" stroke-width="5"/>
+
         <!-- Ohren -->
         <circle cx="35" cy="43" r="13" fill="#a96b43" stroke="#291b19" stroke-width="4"/>
         <circle cx="115" cy="43" r="13" fill="#a96b43" stroke="#291b19" stroke-width="4"/>
         <circle cx="35" cy="43" r="6" fill="#d58c75"/>
         <circle cx="115" cy="43" r="6" fill="#d58c75"/>
+
         <!-- Wangen -->
         <ellipse cx="48" cy="82" rx="17" ry="13" fill="#c7835b"/>
         <ellipse cx="102" cy="82" rx="17" ry="13" fill="#c7835b"/>
+
         <!-- Augen normal -->
         <g class="biber-eyes-normal">
           <ellipse cx="58" cy="62" rx="5" ry="8" fill="#17131a"/>
@@ -395,30 +566,36 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
           <circle cx="59" cy="59" r="2" fill="white"/>
           <circle cx="93" cy="59" r="2" fill="white"/>
         </g>
+
         <!-- X-Augen im toten Zustand -->
         <g class="biber-eyes-x" stroke="#17131a" stroke-width="5" stroke-linecap="round">
           <path d="M52 56l13 13m0-13L52 69"/>
-                    <path d="M86 56l13 13m0-13L86 69"/>
+          <path d="M86 56l13 13m0-13L86 69"/>
         </g>
+
         <!-- Nase -->
         <ellipse cx="75" cy="82" rx="11" ry="8" fill="#21191b"/>
         <path d="M75 89v7" stroke="#291b19" stroke-width="3"/>
+
         <!-- Mund -->
         <g class="biber-mouth">
           <path d="M59 96Q75 113 91 96Q89 119 75 119Q61 116 59 96" fill="#451b20" stroke="#291b19" stroke-width="3"/>
           <rect x="68" y="98" width="13" height="13" rx="2" fill="#fff3d8"/>
         </g>
+
         <!-- Klebeband -->
         <g class="biber-mouth-tape">
           <rect x="54" y="94" width="42" height="15" rx="3" fill="#e5c987" stroke="#6b5230" stroke-width="2"/>
           <path d="M60 96l7 11m4-11l7 11m4-11l7 11" stroke="#b99b62" stroke-width="1.5"/>
         </g>
+
         <!-- Kopfhörer -->
         <path d="M27 67Q22 5 75 12Q128 5 123 67" fill="none" stroke="#25213b" stroke-width="11"/>
         <path d="M27 67Q22 5 75 12Q128 5 123 67" fill="none" stroke="#9c65ff" stroke-width="4"/>
         <rect x="17" y="48" width="17" height="35" rx="8" fill="#29243e" stroke="#a16aff" stroke-width="4"/>
         <rect x="116" y="48" width="17" height="35" rx="8" fill="#29243e" stroke="#a16aff" stroke-width="4"/>
         <path d="M24 58h4m-4 9h4m93-9h4m-4 9h4" stroke="#d7baff" stroke-width="2"/>
+
         <!-- Stirnband -->
         <path d="M42 25Q75 5 108 25" fill="none" stroke="#242039" stroke-width="8"/>
         <path d="M60 19l15-6 15 6" fill="none" stroke="#a77aff" stroke-width="3"/>
@@ -435,6 +612,38 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
   </div>
 </div>
 
+<div id="playerAuthOverlay" class="overlay" onclick="if(event.target===this)closePlayerAuth()">
+  <div class="modal player-auth-modal">
+    <button class="close" onclick="closePlayerAuth()">✕</button>
+    <h2 id="playerAuthTitle">Spieler-Anmeldung</h2>
+    <div class="auth-tabs">
+      <button id="authLoginTab" class="cardtab active" onclick="setPlayerAuthMode('login')">Anmelden</button>
+      <button id="authRegisterTab" class="cardtab" onclick="setPlayerAuthMode('register')">Registrieren</button>
+    </div>
+    <div id="playerRegisterFields" style="display:none">
+      <label>Benutzername</label>
+      <input id="playerUsernameInput" class="search" maxlength="20" placeholder="3–20 Zeichen: Buchstaben, Zahlen, _">
+    </div>
+    <label>E-Mail-Adresse</label>
+    <input id="playerEmailInput" type="email" class="search" placeholder="deine@email.de">
+    <label>Passwort</label>
+    <input id="playerPasswordInput" type="password" class="search" placeholder="Mindestens 6 Zeichen">
+    <button id="playerAuthSubmit" onclick="submitPlayerAuth()">Anmelden</button>
+    <button id="playerResetButton" class="secondary" style="margin-left:6px" onclick="sendPasswordReset()">Passwort vergessen?</button>
+    <p id="playerAuthMessage" class="game-status"></p>
+  </div>
+</div>
+
+<div id="openedBoosterOverlay" class="overlay" onclick="if(event.target===this)closeOpenedBooster()">
+  <div class="modal" style="max-width:850px">
+    <button class="close" onclick="closeOpenedBooster()">✕</button>
+    <h2>🎉 Deine gezogenen Karten!</h2>
+    <p class="game-status">Alle Karten wurden einzeln in deiner Sammlung gespeichert.</p>
+    <div id="openedBoosterCards" class="playing-card-grid"></div>
+    <button onclick="closeOpenedBooster()">Weiter</button>
+  </div>
+</div>
+
 <div id="loginOverlay" class="overlay" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal">
     <button class="close" onclick="closeLogin()">✕</button>
@@ -446,1119 +655,1895 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
     <p id="loginStatus"></p>
   </div>
 </div>
-
 <script>
-// ======================================
-// SUPABASE
-// ======================================
-const SUPABASE_URL="https://pngdylkncldsouutcxtm.supabase.co";
-const SUPABASE_KEY="sb_publishable_uZdrmrz-CBn6GolfrLDcHA_ZfqDqVZx";
+// =============================================
+// SUPABASE VERBINDUNG
+// =============================================
 
-let db=null,terms=[],categories=[],currentCategory="Alle",isAdmin=false;
+const SUPABASE_URL = "https://pngdylkncldsouutcxtm.supabase.co";
+const SUPABASE_ANON_KEY = "DEIN_BISHERIGER_SUPABASE_ANON_KEY";
 
-// ======================================
-// BIBER-BOT: ZUSTÄNDE UND STIMME
-// ======================================
-const tour=[
-  "Na endlich! Willkommen im Gruppen-Duden. Ich bin der Biber-Bot. Und ja, ich bin hier offensichtlich der Einzige, der arbeitet.",
-  "Erste Aufgabe: Benutze das Suchfeld und suche irgendeinen Begriff. Los, das wirst du doch wohl hinbekommen!",
-  "Links findest du unsere Kategorien. Klick auf eine Kategorie. Ich möchte sehen, ob du das auch schaffst!",
-  "Jetzt probier die A–Z-Übersicht aus. Keine Sorge, die Buchstaben beißen nicht.",
-  "Klick auf einen Begriff, um seine Erklärung, Übersetzung, Bilder und Sprachnachrichten anzusehen.",
-  "Geschafft! War doch gar nicht so schwer. Ohne mich wäre das hier wahrscheinlich nichts geworden!"
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+let terms = [];
+let categories = [];
+let currentCategory = "Alle";
+let isAdmin = false;
+let currentEditingTerm = null;
+
+
+// =============================================
+// ALLGEMEINE HILFSFUNKTIONEN
+// =============================================
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+function showMessage(elementId, message, color = "var(--muted)") {
+    const element = document.getElementById(elementId);
+    if (!element) return;
+    element.textContent = message;
+    element.style.color = color;
+}
+
+function formatNumber(number) {
+    return Number(number || 0).toLocaleString("de-DE");
+}
+
+
+// =============================================
+// WÖRTERBUCH LADEN
+// =============================================
+
+async function loadData() {
+    const grid = document.getElementById("termGrid");
+    if (grid) grid.innerHTML = '<p class="empty">Wörterbuch wird geladen ...</p>';
+
+    try {
+        const { data, error } = await db
+            .from("terms")
+            .select("*")
+            .order("term", { ascending: true });
+
+        if (error) throw error;
+
+        terms = data || [];
+
+        categories = [
+            ...new Set(
+                terms
+                    .map(term => term.category || term.categories?.name || "Allgemein")
+                    .filter(Boolean)
+            )
+        ].sort((a, b) => a.localeCompare(b, "de"));
+
+        renderCategories();
+        renderTerms();
+
+        if (isAdmin) renderAdminTerms();
+
+    } catch (error) {
+        console.error("Fehler beim Laden des Wörterbuchs:", error);
+        if (grid) {
+            grid.innerHTML = '<p class="empty">Das Wörterbuch konnte nicht geladen werden. Bitte lade die Seite neu.</p>';
+        }
+    }
+}
+
+function renderCategories() {
+    const container = document.getElementById("categories");
+    if (!container) return;
+
+    container.innerHTML = categories.map(category => `
+        <button class="category ${currentCategory === category ? "active" : ""}"
+            onclick="selectCategory('${escapeHTML(category).replace(/'/g, "\\'")}')">
+            ${escapeHTML(category)}
+        </button>
+    `).join("");
+}
+
+function selectCategory(category) {
+    currentCategory = category;
+    document.querySelectorAll("aside .category").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    renderCategories();
+    renderTerms();
+
+    const heading = document.getElementById("heading");
+    if (heading) heading.textContent = category === "Alle" ? "Alle Begriffe" : category;
+}
+
+function showAll() {
+    currentCategory = "Alle";
+    const search = document.getElementById("search");
+    if (search) search.value = "";
+    renderCategories();
+    renderTerms();
+    showDictionary();
+}
+
+function renderTerms() {
+    const grid = document.getElementById("termGrid");
+    if (!grid) return;
+
+    const searchValue = (document.getElementById("search")?.value || "").toLowerCase().trim();
+    const sortValue = document.getElementById("sort")?.value || "az";
+
+    let filtered = terms.filter(term => {
+        const category = term.category || term.categories?.name || "Allgemein";
+        const matchesCategory = currentCategory === "Alle" || category === currentCategory;
+        const matchesSearch =
+            String(term.term || "").toLowerCase().includes(searchValue) ||
+            String(term.explanation || "").toLowerCase().includes(searchValue);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    filtered.sort((a, b) => {
+        const comparison = String(a.term || "").localeCompare(String(b.term || ""), "de");
+        return sortValue === "za" ? -comparison : comparison;
+    });
+
+    if (!filtered.length) {
+        grid.innerHTML = '<p class="empty">Keine passenden Begriffe gefunden.</p>';
+        return;
+    }
+
+    grid.innerHTML = filtered.map(term => {
+        const category = term.category || term.categories?.name || "Allgemein";
+
+        return `
+            <article class="term" onclick="openTerm('${term.id}')">
+                <h3>${escapeHTML(term.term)}</h3>
+                <p>${escapeHTML(term.explanation || "Noch keine Erklärung vorhanden.")}</p>
+                <span class="tag">${escapeHTML(category)}</span>
+            </article>
+        `;
+    }).join("");
+}
+
+
+// =============================================
+// BEGRIFF ANZEIGEN
+// =============================================
+
+async function openTerm(termId) {
+    const term = terms.find(item => String(item.id) === String(termId));
+    if (!term) return;
+
+    const category = term.category || term.categories?.name || "Allgemein";
+    const detail = document.getElementById("termDetail");
+
+    detail.innerHTML = `
+        <h2>${escapeHTML(term.term)}</h2>
+        <span class="tag">${escapeHTML(category)}</span>
+        <p>${escapeHTML(term.explanation || "Keine Erklärung vorhanden.")}</p>
+        <div id="termMedia"><p class="game-status">Medien werden geladen ...</p></div>
+        ${isAdmin ? `
+            <div class="admin-actions">
+                <button onclick="editTerm('${term.id}')">Bearbeiten</button>
+                <button class="secondary" onclick="deleteTerm('${term.id}')">Löschen</button>
+            </div>
+        ` : ""}
+    `;
+
+    document.getElementById("termOverlay").style.display = "flex";
+
+    try {
+        const { data, error } = await db
+            .from("term_media")
+            .select("*")
+            .eq("term_id", term.id);
+
+        if (error) throw error;
+
+        const mediaContainer = document.getElementById("termMedia");
+        if (!mediaContainer) return;
+
+        if (!data || !data.length) {
+            mediaContainer.innerHTML = "";
+            return;
+        }
+
+        mediaContainer.innerHTML = data.map(media => {
+            const url = escapeHTML(media.url || media.file_url || "");
+            const type = String(media.media_type || media.type || "").toLowerCase();
+
+            if (type.includes("image") || type.includes("bild")) {
+                return `<img class="media-image" src="${url}" alt="Bild zu ${escapeHTML(term.term)}">`;
+            }
+
+            if (type.includes("audio") || type.includes("voice") || type.includes("sprach")) {
+                return `<audio controls style="width:100%;margin:12px 0"><source src="${url}"></audio>`;
+            }
+
+            return "";
+        }).join("");
+
+    } catch (error) {
+        console.error("Medien konnten nicht geladen werden:", error);
+        const mediaContainer = document.getElementById("termMedia");
+        if (mediaContainer) mediaContainer.innerHTML = "";
+    }
+}
+
+function closeTerm() {
+    document.getElementById("termOverlay").style.display = "none";
+}
+
+
+// =============================================
+// NAVIGATION
+// =============================================
+
+function hideMainSections() {
+    document.getElementById("dictionaryHero").style.display = "none";
+    document.getElementById("dictionarySearchTitle").style.display = "none";
+    document.getElementById("search").style.display = "none";
+    document.getElementById("dictionaryToolbar").style.display = "none";
+    document.getElementById("termGrid").style.display = "none";
+    document.getElementById("minigamesPanel").style.display = "none";
+    document.getElementById("cardGamePanel").style.display = "none";
+}
+
+function showDictionary() {
+    hideMainSections();
+
+    document.getElementById("dictionaryHero").style.display = "block";
+    document.getElementById("dictionarySearchTitle").style.display = "block";
+    document.getElementById("search").style.display = "block";
+    document.getElementById("dictionaryToolbar").style.display = "flex";
+    document.getElementById("termGrid").style.display = "grid";
+
+    document.getElementById("adminPanel").style.display = isAdmin ? "block" : "none";
+    renderTerms();
+}
+
+function showMinigames() {
+    hideMainSections();
+    document.getElementById("minigamesPanel").style.display = "block";
+    document.getElementById("gameMenu").style.display = "grid";
+    document.querySelectorAll(".game-view").forEach(element => {
+        element.style.display = "none";
+    });
+}
+
+function openGame(gameId) {
+    document.getElementById("gameMenu").style.display = "none";
+
+    document.querySelectorAll("#minigamesPanel .game-view").forEach(element => {
+        element.style.display = "none";
+    });
+
+    const game = document.getElementById(gameId);
+    if (game) game.style.display = "block";
+}
+
+function backToGameMenu() {
+    document.querySelectorAll("#minigamesPanel .game-view").forEach(element => {
+        element.style.display = "none";
+    });
+
+    document.getElementById("gameMenu").style.display = "grid";
+    stopBeaverGame();
+    stopReaction();
+}
+
+function showCardGame() {
+    hideMainSections();
+    document.getElementById("cardGamePanel").style.display = "block";
+
+    if (currentPlayer) {
+        document.getElementById("playerWelcome").style.display = "none";
+        document.getElementById("cardGameContent").style.display = "block";
+        loadPlayerData();
+    } else {
+        document.getElementById("playerWelcome").style.display = "block";
+        document.getElementById("cardGameContent").style.display = "none";
+    }
+}
+
+
+// =============================================
+// ADMIN-ANMELDUNG
+// =============================================
+
+function openLogin() {
+    document.getElementById("loginOverlay").style.display = "flex";
+}
+
+function closeLogin() {
+    document.getElementById("loginOverlay").style.display = "none";
+}
+
+async function login() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    showMessage("loginStatus", "Anmeldung läuft ...");
+
+    try {
+        const { error } = await db.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+
+        const { data, error: adminError } = await db.rpc("is_admin");
+        if (adminError) throw adminError;
+
+        if (data !== true) {
+            await db.auth.signOut();
+            throw new Error("Dieses Konto hat keine Administratorrechte.");
+        }
+
+        isAdmin = true;
+        closeLogin();
+
+        document.getElementById("adminPanel").style.display = "block";
+        renderAdminTerms();
+
+        showMessage("loginStatus", "Erfolgreich angemeldet.", "#6ee7a1");
+
+    } catch (error) {
+        showMessage("loginStatus", error.message || "Anmeldung fehlgeschlagen.", "#ff8585");
+    }
+}
+
+async function logout() {
+    await db.auth.signOut();
+    isAdmin = false;
+    document.getElementById("adminPanel").style.display = "none";
+    showDictionary();
+}
+
+function renderAdminTerms() {
+    const container = document.getElementById("adminTerms");
+    if (!container) return;
+
+    container.innerHTML = terms.map(term => `
+        <div style="padding:12px;border-bottom:1px solid var(--border)">
+            <strong>${escapeHTML(term.term)}</strong>
+            <p style="color:var(--muted)">${escapeHTML(term.explanation || "")}</p>
+            <div class="admin-actions">
+                <button onclick="editTerm('${term.id}')">Bearbeiten</button>
+                <button class="secondary" onclick="deleteTerm('${term.id}')">Löschen</button>
+            </div>
+        </div>
+    `).join("");
+}
+
+async function addTerm() {
+    const term = document.getElementById("newTerm").value.trim();
+    const explanation = document.getElementById("newExplanation").value.trim();
+    const category = document.getElementById("newCategory").value.trim() || "Allgemein";
+
+    if (!term || !explanation) {
+        alert("Bitte Begriff und Erklärung ausfüllen.");
+        return;
+    }
+
+    const { error } = await db.from("terms").insert({
+        term,
+        explanation,
+        category
+    });
+
+    if (error) {
+        alert("Fehler: " + error.message);
+        return;
+    }
+
+    document.getElementById("newTerm").value = "";
+    document.getElementById("newExplanation").value = "";
+    document.getElementById("newCategory").value = "";
+
+    await loadData();
+    alert("Begriff wurde hinzugefügt.");
+}
+
+async function editTerm(termId) {
+    const term = terms.find(item => String(item.id) === String(termId));
+    if (!term) return;
+
+    const newName = prompt("Begriff:", term.term);
+    if (newName === null) return;
+
+    const newExplanation = prompt("Erklärung:", term.explanation || "");
+    if (newExplanation === null) return;
+
+    const { error } = await db
+        .from("terms")
+        .update({
+            term: newName.trim(),
+            explanation: newExplanation.trim()
+        })
+        .eq("id", termId);
+
+    if (error) {
+        alert("Fehler: " + error.message);
+        return;
+    }
+
+    await loadData();
+    closeTerm();
+}
+
+async function deleteTerm(termId) {
+    const term = terms.find(item => String(item.id) === String(termId));
+    if (!term) return;
+
+    if (!confirm(`Möchtest du „${term.term}“ wirklich löschen?`)) return;
+
+    const { error } = await db
+        .from("terms")
+        .delete()
+        .eq("id", termId);
+
+    if (error) {
+        alert("Fehler: " + error.message);
+        return;
+    }
+
+    closeTerm();
+    await loadData();
+}
+
+
+// =============================================
+// BIBER-BOT
+// =============================================
+
+const biberLines = [
+    "Na endlich! Da bist du ja.",
+    "Was gibt's? Ich hoffe, du hast was Sinnvolles vor.",
+    "Du suchst einen Begriff? Dann streng dich mal an.",
+    "Ich bin hier übrigens der wichtigste auf dieser Seite.",
+    "Noch nichts gefunden? Das überrascht mich jetzt nicht.",
+    "Du kannst auch mal die Minispiele ausprobieren. Nur so als Tipp.",
+    "Ich beobachte dich. Nicht, dass du hier Unsinn machst.",
+    "Schon wieder am Suchen? Du bist aber beschäftigt.",
+    "Wenn du einen Begriff vermisst, sag dem Admin Bescheid.",
+    "Ich würde dir ja helfen, aber ich bin heute nicht besonders motiviert."
 ];
 
-let tourStep=0;
-let biberTourActive=false;
-let biberNudgeTimer=null;
-let biberNudgeLevel=0;
-let biberState="alive";
-let biberSpeaking=false;
-let biberLastReactionAt=0;
-let biberAudioContext=null;
+let biberLineIndex = 0;
+let biberMuted = false;
+let biberTourIndex = 0;
+let biberTourActive = false;
 
-const biberExpectedActions={1:"Suche",2:"Kategorie",3:"AZ",4:"Begriff"};
+const biberTourLines = [
+    "Willkommen! Ich bin dein Biber-Bot. Ich passe hier auf.",
+    "Im Wörterbuch findest du alle Begriffe aus unserer Gruppe.",
+    "Unter Minispiele kannst du dich austoben.",
+    "Und im Kartenspiel kannst du Karten sammeln. Endlich mal etwas Vernünftiges!",
+    "So, genug erklärt. Viel Spaß!"
+];
 
-function biberElement(){return document.getElementById("biber")}
+function biberSpeak(text) {
+    const biber = document.getElementById("biber");
+    document.getElementById("biberText").textContent = text;
 
-function updateBiberAppearance(){
-  const b=biberElement();
-  b.classList.remove("is-alive","is-muted","is-dead","is-shooting");
-  b.classList.add("is-"+biberState);
+    biber.classList.add("is-speaking");
 
-  document.getElementById("biberMuteButton").textContent=
-    biberState==="muted"?"Ton einschalten":"Stumm";
+    if (!biberMuted && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
 
-  document.getElementById("biberNextButton").disabled=
-    biberState==="dead";
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "de-DE";
+        utterance.rate = 1.08;
+        utterance.pitch = 0.88;
+
+        utterance.onend = () => biber.classList.remove("is-speaking");
+        utterance.onerror = () => biber.classList.remove("is-speaking");
+
+        window.speechSynthesis.speak(utterance);
+    } else {
+        setTimeout(() => biber.classList.remove("is-speaking"), 1500);
+    }
 }
 
-function stopBiberVoice(){
-  if("speechSynthesis" in window){
-    window.speechSynthesis.cancel();
-  }
-  biberSpeaking=false;
-  const b=biberElement();
-  if(b)b.classList.remove("is-speaking");
+function biberCharacterClick() {
+    const biber = document.getElementById("biber");
+
+    if (biber.classList.contains("is-dead")) {
+        biber.classList.remove("is-dead");
+        biber.classList.add("is-alive");
+        biberSpeak("Na gut, ich bin wieder da. Aber das war unhöflich!");
+        return;
+    }
+
+    biberLineIndex = (biberLineIndex + 1) % biberLines.length;
+    biberSpeak(biberLines[biberLineIndex]);
+
+    document.getElementById("biberMessage").style.display = "block";
 }
 
-function setBiberSpeaking(value){
-  biberSpeaking=value;
-  const b=biberElement();
-  if(b)b.classList.toggle("is-speaking",value);
+function biberUserDidAction(action) {
+    if (Math.random() < 0.035) {
+        biberSpeak(action + "? Na, das wurde aber auch Zeit.");
+    }
 }
 
-// Kleine, selbst erzeugte Cartoon-Soundeffekte – dafür werden keine Audiodateien benötigt.
-function getBiberAudioContext(){
-  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-  if(!AudioContextClass)return null;
-  if(!biberAudioContext)biberAudioContext=new AudioContextClass();
-  if(biberAudioContext.state==="suspended")biberAudioContext.resume();
-  return biberAudioContext;
+function nextBiberTour() {
+    if (biberTourIndex >= biberTourLines.length) {
+        biberTourActive = false;
+        document.getElementById("biberMessage").style.display = "none";
+        return;
+    }
+
+    biberSpeak(biberTourLines[biberTourIndex]);
+    biberTourIndex++;
+
+    if (biberTourIndex >= biberTourLines.length) {
+        document.getElementById("biberNextButton").textContent = "Fertig";
+    }
 }
 
-function playBiberShotSound(){
-  const ctx=getBiberAudioContext();
-  if(!ctx)return;
-  const now=ctx.currentTime;
-  const buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.22),ctx.sampleRate);
-  const data=buffer.getChannelData(0);
-  for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);
-  const noise=ctx.createBufferSource();noise.buffer=buffer;
-  const filter=ctx.createBiquadFilter();filter.type="lowpass";filter.frequency.setValueAtTime(1300,now);filter.frequency.exponentialRampToValueAtTime(180,now+.2);
-  const gain=ctx.createGain();gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.75,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+.22);
-  noise.connect(filter);filter.connect(gain);gain.connect(ctx.destination);noise.start(now);noise.stop(now+.23);
-  const thump=ctx.createOscillator();const thumpGain=ctx.createGain();thump.type="sine";thump.frequency.setValueAtTime(105,now);thump.frequency.exponentialRampToValueAtTime(42,now+.18);
-  thumpGain.gain.setValueAtTime(.0001,now);thumpGain.gain.exponentialRampToValueAtTime(.55,now+.01);thumpGain.gain.exponentialRampToValueAtTime(.0001,now+.2);
-  thump.connect(thumpGain);thumpGain.connect(ctx.destination);thump.start(now);thump.stop(now+.21);
+function toggleBiberMute() {
+    biberMuted = !biberMuted;
+
+    if (biberMuted && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+
+    document.getElementById("biberMuteButton").textContent =
+        biberMuted ? "Ton an" : "Stumm";
+
+    if (biberMuted) {
+        biberSpeak("Na schön. Dann bin ich eben still.");
+    }
 }
 
-function playBiberDeathSound(){
-  const ctx=getBiberAudioContext();
-  if(!ctx)return;
-  const now=ctx.currentTime;
-  const osc=ctx.createOscillator(),gain=ctx.createGain();
-  osc.type="triangle";osc.frequency.setValueAtTime(620,now);osc.frequency.exponentialRampToValueAtTime(95,now+.65);
-  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.28,now+.04);gain.gain.exponentialRampToValueAtTime(.0001,now+.68);
-  osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+.7);
+function hideBiberMessage() {
+    document.getElementById("biberMessage").style.display = "none";
 }
 
-function speakBiberRevengeLine(){
-  if(!("speechSynthesis" in window))return;
-  const line=new SpeechSynthesisUtterance("ICH KOMME WIEDER! DAS SCHWÖRE ICH DIR!");
-  line.lang="de-DE";line.rate=1.02;line.pitch=1.18;line.volume=1;
-  window.speechSynthesis.speak(line);
-}
+function toggleBiber() {
+    const biber = document.getElementById("biber");
 
-function speakBiber(message){
-  if(biberState!=="alive" || !("speechSynthesis" in window))return;
+    if (biber.classList.contains("is-dead")) {
+        biber.classList.remove("is-dead");
+        biber.classList.add("is-alive");
+        biberSpeak("Ich bin wieder da. Das war wohl ein Fehler.");
+        return;
+    }
 
-  stopBiberVoice();
+    biber.classList.remove("is-alive");
+    biber.classList.add("is-dead");
 
-  const utterance=new SpeechSynthesisUtterance(message);
-  utterance.lang="de-DE";
-  utterance.rate=1.08;
-  utterance.pitch=1.12;
-  utterance.volume=1;
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
 
-  const voices=window.speechSynthesis.getVoices();
-  const germanVoice=voices.find(v=>v.lang.toLowerCase().startsWith("de"));
-  if(germanVoice)utterance.voice=germanVoice;
+    const message = document.getElementById("biberMessage");
+    message.style.display = "block";
+    biberSpeak("WAS?! Du kannst mich doch nicht einfach ausschalten!");
 
-  utterance.onstart=()=>setBiberSpeaking(true);
-  utterance.onend=()=>setBiberSpeaking(false);
-  utterance.onerror=()=>setBiberSpeaking(false);
+    setTimeout(() => {
+        if (!biber.classList.contains("is-dead")) return;
 
-  window.speechSynthesis.speak(utterance);
-}
+        const shot = document.createElement("div");
+        shot.className = "biber-shot-effect";
+        shot.innerHTML = `
+            <div class="bang">BANG!</div>
+            <div class="muzzle-flash"></div>
+            <svg class="biber-shotgun-svg" viewBox="0 0 500 220">
+                <g transform="translate(30 55)">
+                    <rect x="80" y="65" width="290" height="35" rx="8" fill="#25252b" stroke="#111" stroke-width="8"/>
+                    <rect x="270" y="70" width="190" height="22" rx="4" fill="#777" stroke="#222" stroke-width="5"/>
+                    <rect x="45" y="52" width="90" height="60" rx="10" fill="#74452d" stroke="#23180f" stroke-width="7"/>
+                    <path d="M140 98l-20 65 55 0 35-65" fill="#70452b" stroke="#23180f" stroke-width="7"/>
+                    <path d="M90 58l30-25 45 0" fill="none" stroke="#9d704b" stroke-width="8"/>
+                </g>
+            </svg>
+        `;
 
-function showBiber(message,readAloud=true){
-  document.getElementById("biberText").textContent=message;
-  document.getElementById("biberMessage").style.display="block";
-  if(readAloud)speakBiber(message);
-}
+        document.body.appendChild(shot);
+        requestAnimationFrame(() => shot.classList.add("active"));
 
-function clearBiberTimer(){
-  if(biberNudgeTimer){
-    clearTimeout(biberNudgeTimer);
-    biberNudgeTimer=null;
-  }
-}
-
-function scheduleBiberNudge(){
-  clearBiberTimer();
-  if(!biberTourActive||!biberExpectedActions[tourStep])return;
-    biberNudgeTimer=setTimeout(()=>{
-    if(!biberTourActive)return;
-
-    const messages=[
-      "Ähm ... hallo? Ich warte übrigens noch.",
-      "Muss ich das jetzt wirklich dreimal sagen?! Mach endlich weiter!",
-      "ICH STEHE HIER NICHT ZUM SPASS RUM! KLICK ENDLICH DARAUF!"
-    ];
-
-    showBiber(messages[Math.min(biberNudgeLevel,2)]);
-          if(biberNudgeLevel<2)biberNudgeLevel++;
-    scheduleBiberNudge();
-  },9000);
-}
-
-function startBiberTimer(){
-  biberNudgeLevel=0;
-  scheduleBiberNudge();
-}
-
-function biberUserDidAction(action){
-  if(biberState!=="alive")return;
-
-  if(biberTourActive){
-    if(biberExpectedActions[tourStep]!==action)return;
-    clearBiberTimer();
-    biberTourActive=false;
-    biberNudgeLevel=0;
-    showBiber("Na also! Geht doch. Ich wusste, dass du es irgendwann hinbekommst. Drück auf Weiter!");
-    return;
-  }
-
-  // Außerhalb der Führung reagiert der Biber gelegentlich, aber nicht auf jeden Tastendruck.
-  const now=Date.now();
-  if(now-biberLastReactionAt<14000||biberSpeaking)return;
-  if(action==="Suche"&&document.getElementById("search").value.trim().length<2)return;
-  const reactions={
-    Suche:["Du suchst also etwas. Hoffentlich findest du es ohne meine Hilfe. Na gut, wahrscheinlich nicht.","Suchfeld benutzen – eine ausgezeichnete Entscheidung. Endlich passiert hier etwas."],
-    Kategorie:["Eine Kategorie! Du hast den Überblick gefunden. Ich bin beeindruckt. Ein bisschen.","Sehr schön, Ordnung muss sein. Das sage sogar ich."],
-    AZ:["Die alphabetische Übersicht. Für alle, die gerne Buchstaben sortieren. Also dich.","A bis Z. Mehr Orientierung geht nun wirklich nicht."],
-    Begriff:["Ah, ein Begriff! Lies schön aufmerksam. Ich kontrolliere dich.","Da hast du etwas geöffnet. Ich hatte kurz Zweifel, aber es hat geklappt."]
-  };
-  const options=reactions[action];
-  if(!options)return;
-  biberLastReactionAt=now;
-  showBiber(options[Math.floor(Math.random()*options.length)]);
-}
-
-function toggleBiberMute(){
-  if(biberState==="dead"){
-    showBiber("Ich bin tot. Was genau erwartest du gerade von mir?",false);
-    return;
-  }
-
-  if(biberState==="muted"){
-    biberState="alive";
-    localStorage.setItem("biberState",biberState);
-    updateBiberAppearance();
-    showBiber("Aaaah! Endlich darf ich wieder reden. Ich hatte schon Angst, du hättest mich vergessen!");
-  }else{
-    stopBiberVoice();
-    biberState="muted";
-    localStorage.setItem("biberState",biberState);
-    updateBiberAppearance();
-    showBiber("MMPH! ... Na toll. Jetzt klebt mir auch noch jemand den Mund zu.",false);
-  }
-}
-function disableBiber(){
-  if(biberState==="dead"||biberState==="shooting")return;
-  stopBiberVoice();
-  clearBiberTimer();
-  biberTourActive=false;
-
-  const message=document.getElementById("biberMessage");
-  const text=document.getElementById("biberText");
-  if(message)message.style.display="block";
-  if(text)text.textContent="WAS?! Du willst mich ausschalten?! Na warte ...";
-
-  biberState="shooting";
-  updateBiberAppearance();
-  const shotEffect=document.getElementById("biberShotEffect");
-  if(shotEffect)shotEffect.classList.add("active");
-
-  playBiberReloadSound();
-  setTimeout(()=>playBiberShotSound(),1100);
-
-  setTimeout(()=>{
-    biberState="dead";
-    localStorage.setItem("biberState","dead");
-    updateBiberAppearance();
-    playBiberDeathSound();
-    if(text)text.textContent="ICH KOMME WIEDER! DAS SCHWÖRE ICH DIR!";
-    setTimeout(()=>speakBiberRevengeLine(),350);
-    setTimeout(()=>{if(shotEffect)shotEffect.classList.remove("active")},1800);
-  },1450);
-}
-
-function playBiberReloadSound(){
-  const ctx=getBiberAudioContext();
-  if(!ctx)return;
-  const now=ctx.currentTime;
-  function metalClick(time,frequency,duration,volume){
-    const osc=ctx.createOscillator();const gain=ctx.createGain();
-    osc.type="triangle";osc.frequency.setValueAtTime(frequency,time);
-    gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(volume,time+.004);gain.gain.exponentialRampToValueAtTime(.0001,time+duration);
-    osc.connect(gain);gain.connect(ctx.destination);osc.start(time);osc.stop(time+duration);
-  }
-  function shortRattle(time){
-    const size=Math.floor(ctx.sampleRate*.12);const buffer=ctx.createBuffer(1,size,ctx.sampleRate);const data=buffer.getChannelData(0);
-    for(let i=0;i<size;i++)data[i]=(Math.random()*2-1)*(1-i/size);
-    const source=ctx.createBufferSource();source.buffer=buffer;
-    const filter=ctx.createBiquadFilter();filter.type="bandpass";filter.frequency.value=1800;filter.Q.value=1.2;
-    const gain=ctx.createGain();gain.gain.value=.12;source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);source.start(time);source.stop(time+.12);
-  }
-  metalClick(now,720,.09,.24);shortRattle(now+.12);
-  metalClick(now+.34,390,.13,.3);metalClick(now+.62,1050,.08,.2);
-  shortRattle(now+.72);metalClick(now+.91,560,.12,.32);
-}
-
-function playBiberShotSound(){
-  const ctx=getBiberAudioContext();
-  if(!ctx)return;
-  const now=ctx.currentTime;
-  const length=Math.floor(ctx.sampleRate*.75);
-  const buffer=ctx.createBuffer(1,length,ctx.sampleRate);
-  const data=buffer.getChannelData(0);
-  for(let i=0;i<length;i++){
-    const t=i/ctx.sampleRate;
-    const envelope=Math.exp(-t*13)*(1-Math.exp(-t*500));
-    data[i]=(Math.random()*2-1)*envelope;
-  }
-  const noise=ctx.createBufferSource();noise.buffer=buffer;
-  const high=ctx.createBiquadFilter();high.type="highpass";high.frequency.setValueAtTime(90,now);
-  const low=ctx.createBiquadFilter();low.type="lowpass";low.frequency.setValueAtTime(4200,now);low.frequency.exponentialRampToValueAtTime(450,now+.42);
-  const crack=ctx.createGain();crack.gain.setValueAtTime(.0001,now);crack.gain.exponentialRampToValueAtTime(.95,now+.004);crack.gain.exponentialRampToValueAtTime(.0001,now+.62);
-  noise.connect(high);high.connect(low);low.connect(crack);crack.connect(ctx.destination);
-  noise.start(now);noise.stop(now+.75);
-
-  const boom=ctx.createOscillator();boom.type="sine";
-  boom.frequency.setValueAtTime(92,now);boom.frequency.exponentialRampToValueAtTime(34,now+.32);
-  const boomGain=ctx.createGain();boomGain.gain.setValueAtTime(.0001,now);boomGain.gain.exponentialRampToValueAtTime(.85,now+.012);boomGain.gain.exponentialRampToValueAtTime(.0001,now+.38);
-  boom.connect(boomGain);boomGain.connect(ctx.destination);boom.start(now);boom.stop(now+.4);
-
-  const echo=ctx.createBufferSource();echo.buffer=buffer;
-  const echoFilter=ctx.createBiquadFilter();echoFilter.type="lowpass";echoFilter.frequency.value=1100;
-  const echoGain=ctx.createGain();echoGain.gain.setValueAtTime(.0001,now+.13);echoGain.gain.exponentialRampToValueAtTime(.16,now+.15);echoGain.gain.exponentialRampToValueAtTime(.0001,now+.72);
-  echo.connect(echoFilter);echoFilter.connect(echoGain);echoGain.connect(ctx.destination);echo.start(now+.13);echo.stop(now+.75);
+        setTimeout(() => shot.remove(), 2100);
+    }, 850);
 }
 
 
-function toggleBiber(){
-  if(biberState==="dead"){
-    // Biber steht wieder auf
-    biberState="alive";
-    localStorage.setItem("biberState","alive");
-    updateBiberAppearance();
-    tourStep=0;
-    biberTourActive=false;
-    showBiber("Ach, JETZT braucht man mich wieder?! Na schön. Ich hoffe, du hast deine Lektion gelernt.");
-    document.getElementById("biberNextButton").textContent="Führung starten";
-    return;
-  }
+// =============================================
+// MINISPIEL 1: BIBER-JAGD
+// =============================================
 
-  const box=document.getElementById("biberMessage");
+const beaverCanvas = document.getElementById("beaverCanvas");
+const beaverContext = beaverCanvas.getContext("2d");
 
-  if(box.style.display==="block"){
-    box.style.display="none";
-    stopBiberVoice();
-    clearBiberTimer();
-    biberTourActive=false;
-    return;
-  }
+let beaverTargets = [];
+let beaverScore = 0;
+let beaverHits = 0;
+let beaverMisses = 0;
+let beaverTime = 60;
+let beaverRunning = false;
+let beaverTimer = null;
+let beaverAnimation = null;
+let beaverLastSpawn = 0;
 
-  if(biberState==="muted"){
-    showBiber("Ich würde ja etwas sagen, aber du hast mir den Mund zugeklebt. Drück auf „Ton einschalten“!",false);
-  }else{
-    showBiber("Was gibt's? Ich kann dir die Website erklären oder dich herumführen. Aber bitte verschwende nicht meine Zeit.");
-  }
+function spawnBeaverTarget() {
+    const isBonus = Math.random() < 0.12;
 
-  document.getElementById("biberNextButton").textContent="Führung starten";
-}
-
-function nextTour(){
-  if(biberState==="dead")return;
-
-  clearBiberTimer();
-
-  if(!biberTourActive && tourStep===0){
-    startTour();
-    return;
-  }
-
-  if(tourStep>=tour.length-1){
-    biberTourActive=false;
-    clearBiberTimer();
-    document.getElementById("biberMessage").style.display="none";
-    stopBiberVoice();
-    tourStep=0;
-    return;
-  }
-
-  tourStep++;
-  biberTourActive=true;
-  showBiber(tour[tourStep]);
-
-  document.getElementById("biberNextButton").textContent=
-    tourStep===tour.length-1?"Fertig":"Weiter";
-
-  startBiberTimer();
-}
-  function startTour(){
-  if(biberState==="dead")return;
-  clearBiberTimer();
-  tourStep=0;
-  biberTourActive=true;
-  showBiber(tour[0]);
-  document.getElementById("biberNextButton").textContent="Weiter";
-}
-
-// ======================================
-// SUPABASE UND DATEN LADEN
-// ======================================
-async function initialize(){
-  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-  await loadData();
-
-  updateBiberAppearance();
-
-  if(biberState==="dead"){
-    document.getElementById("biberMessage").style.display="none";
-  }
-
-  if(localStorage.getItem("biberSeen")!=="yes"&&biberState!=="dead"){
-    localStorage.setItem("biberSeen","yes");
-    setTimeout(()=>startTour(),1500);
-  }
-}
-
-async function loadData(){
-  const [catResult,termResult]=await Promise.all([
-    db.from("categories").select("*").order("sort_order"),
-    db.from("terms").select("*, categories(name)").order("term")
-  ]);
-
-  if(catResult.error||termResult.error){
-    document.getElementById("termGrid").textContent="Fehler beim Laden der Daten. Bitte Supabase-Einstellungen prüfen.";
-    console.error(catResult.error,termResult.error);
-    return;
-  }
-
-  categories=catResult.data||[];
-  terms=termResult.data||[];
-
-  renderCategories();
-  renderTerms();
-  renderCategorySelect();
-  if(isAdmin)renderAdminTerms();
-}
-
-// ======================================
-// KATEGORIEN
-// ======================================
-function renderCategories(){
-  const el=document.getElementById("categories");
-  el.innerHTML="";
-
-  categories.forEach(cat=>{
-    const button=document.createElement("button");
-    button.className="category"+(currentCategory===cat.name?" active":"");
-    button.textContent="▸ "+cat.name;
-    button.onclick=()=>selectCategory(cat.name);
-    el.appendChild(button);
-  });
-}
-
-function renderCategorySelect(){
-  const select=document.getElementById("newCategory");
-  select.innerHTML="";
-  categories.forEach(cat=>{
-    const option=document.createElement("option");
-    option.value=cat.id;
-    option.textContent=cat.name;
-    select.appendChild(option);
-  });
-}
-
-function selectCategory(name){
-  showDictionary();
-  biberUserDidAction("Kategorie");
-  currentCategory=name;
-  document.getElementById("heading").textContent=name;
-    renderCategories();
-  renderTerms();
-}
-
-function showAll(){
-  showDictionary();
-  biberUserDidAction("AZ");
-  currentCategory="Alle";
-  document.getElementById("heading").textContent="Alle Begriffe A–Z";
-  renderCategories();
-  renderTerms();
-}
-
-// ======================================
-// BEGRIFFE ANZEIGEN UND SUCHEN
-// ======================================
-function renderTerms(){
-  const query=document.getElementById("search").value.toLowerCase();
-  const sort=document.getElementById("sort").value;
-
-  let filtered=terms.filter(t=>
-    (currentCategory==="Alle"||t.categories?.name===currentCategory)&&
-    (t.term.toLowerCase().includes(query)||
-    (t.explanation||"").toLowerCase().includes(query)||
-    (t.translation||"").toLowerCase().includes(query))
-  );
-
-  filtered.sort((a,b)=>a.term.localeCompare(b.term,"de"));
-  if(sort==="za")filtered.reverse();
-
-  const grid=document.getElementById("termGrid");
-  grid.innerHTML="";
-
-  if(!filtered.length){
-    grid.innerHTML='<p class="empty">Keine Begriffe gefunden.</p>';
-    return;
-  }
-
-  filtered.forEach(t=>{
-    const card=document.createElement("div");
-    card.className="term";
-
-    const title=document.createElement("h3");
-    title.textContent=t.term;
-
-    const description=document.createElement("p");
-    description.textContent=t.explanation;
-
-    const tag=document.createElement("span");
-    tag.className="tag";
-    tag.textContent=t.categories?.name||"Sonstiges";
-
-    card.append(title,description,tag);
-    card.onclick=()=>openTerm(t);
-    grid.appendChild(card);
-  });
-}
-
-// ======================================
-// BEGRIFF MIT BILDERN UND AUDIO ÖFFNEN
-// ======================================
-
-async function openTerm(t){
-  biberUserDidAction("Begriff");
-
-  const detail=document.getElementById("termDetail");
-  detail.innerHTML="";
-
-  const title=document.createElement("h2");
-  title.textContent=t.term;
-  detail.appendChild(title);
-
-  const fields=[
-    ["Erklärung",t.explanation],
-    ["Hochdeutsch",t.translation],
-    ["Beispiel",t.example]
-  ];
-
-  fields.forEach(([label,value])=>{
-    if(!value)return;
-    const h=document.createElement("h3");
-    h.textContent=label;
-    const p=document.createElement("p");
-    p.textContent=value;
-    detail.append(h,p);
-  });
-
-  const loading=document.createElement("p");
-  loading.textContent="Medien werden geladen ...";
-  detail.appendChild(loading);
-  document.getElementById("termOverlay").style.display="flex";
-
-  const mediaResult=await db.from("term_media").select("*").eq("term_id",t.id).order("created_at");
-  loading.remove();
-
-  if(mediaResult.error){
-    const error=document.createElement("p");
-    error.textContent="Medien konnten nicht geladen werden.";
-    detail.appendChild(error);
-    return;
-  }
-
-  const media=mediaResult.data||[];
-  const images=media.filter(item=>item.media_type==="image");
-
-  if(images.length>0){
-    const heading=document.createElement("h3");
-    heading.textContent="🖼️ Bilder und Memes";
-    detail.appendChild(heading);
-
-    images.forEach(item=>{
-      const url=db.storage.from("duden-images").getPublicUrl(item.file_path).data.publicUrl;
-      const image=document.createElement("img");
-      image.src=url;
-      image.alt=item.caption||t.term;
-      image.className="media-image";
-      image.loading="lazy";
-      detail.appendChild(image);
-
-      if(item.caption){
-        const caption=document.createElement("p");
-        caption.textContent=item.caption;
-        caption.className="media-caption";
-        detail.appendChild(caption);
-      }
+    beaverTargets.push({
+        x: 70 + Math.random() * (beaverCanvas.width - 140),
+        y: 100 + Math.random() * (beaverCanvas.height - 180),
+        radius: isBonus ? 24 : 34,
+        bonus: isBonus,
+        emoji: isBonus ? "🦫" : "🦫",
+        speed: 0.5 + Math.random() * 1.5,
+        direction: Math.random() < 0.5 ? -1 : 1,
+        life: 220
     });
-  }
+}
 
-  const audioFiles=media.filter(item=>item.media_type==="audio");
-  const audioHeading=document.createElement("h3");
-  audioHeading.textContent="🎤 Sprachnachrichten";
-  detail.appendChild(audioHeading);
+function drawBeaverGame() {
+    const ctx = beaverContext;
+    const width = beaverCanvas.width;
+    const height = beaverCanvas.height;
 
-  if(audioFiles.length===0){
-    const empty=document.createElement("p");
-    empty.textContent="Noch keine Sprachnachrichten vorhanden.";
-    detail.appendChild(empty);
-  }else{
-    audioFiles.forEach(item=>{
-      const url=db.storage.from("duden-audio").getPublicUrl(item.file_path).data.publicUrl;
+    ctx.clearRect(0, 0, width, height);
 
-      if(item.caption){
-        const caption=document.createElement("p");
-        caption.textContent=item.caption;
-        detail.appendChild(caption);
-      }
+    const gradient = ctx.createLinearGradient(0, 0, 0, height);
+    gradient.addColorStop(0, "#365b49");
+    gradient.addColorStop(1, "#142d25");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, height);
 
-      const audio=document.createElement("audio");
-      audio.controls=true;
-      audio.preload="metadata";
-      audio.src=url;
-      audio.style.cssText="width:100%;margin-bottom:15px";
-      detail.appendChild(audio);
+    // Waldhintergrund
+    for (let i = 0; i < 13; i++) {
+        const x = i * 78;
+        ctx.fillStyle = i % 2 ? "#234c36" : "#1c402f";
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x - 35, height);
+        ctx.lineTo(x + 75, height);
+        ctx.fill();
+    }
+
+    // Bäume
+    for (let i = 0; i < 12; i++) {
+        const x = i * 85 + 25;
+        ctx.fillStyle = "#493522";
+        ctx.fillRect(x, 145, 14, 220);
+        ctx.fillStyle = "#1c5a35";
+        ctx.beginPath();
+        ctx.arc(x + 7, 130, 48, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    // Ziele
+    beaverTargets.forEach(target => {
+        ctx.save();
+        ctx.translate(target.x, target.y);
+
+        ctx.font = `${target.radius * 2}px Arial`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(target.emoji, 0, 0);
+
+        if (target.bonus) {
+            ctx.strokeStyle = "#ffdb62";
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.arc(0, 0, target.radius + 9, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+
+        ctx.restore();
     });
-  }
+
+    if (beaverRunning) {
+        beaverAnimation = requestAnimationFrame(drawBeaverGame);
+    }
+}
+
+function startBeaverGame() {
+    stopBeaverGame();
+
+    beaverScore = 0;
+    beaverHits = 0;
+    beaverMisses = 0;
+    beaverTime = 60;
+    beaverTargets = [];
+    beaverRunning = true;
+
+    updateBeaverStats();
+    showMessage("beaverStatus", "Los geht's! Triff die Biber!");
+
+    for (let i = 0; i < 5; i++) spawnBeaverTarget();
+
+    drawBeaverGame();
+
+    beaverTimer = setInterval(() => {
+        beaverTime--;
+        updateBeaverStats();
+
+        if (beaverTime <= 0) finishBeaverGame();
+    }, 1000);
+
+    beaverLastSpawn = Date.now();
+}
+
+function stopBeaverGame() {
+    beaverRunning = false;
+
+    if (beaverTimer) clearInterval(beaverTimer);
+    if (beaverAnimation) cancelAnimationFrame(beaverAnimation);
+
+    beaverTimer = null;
+    beaverAnimation = null;
+}
+
+function updateBeaverStats() {
+    document.getElementById("beaverTime").textContent = beaverTime;
+    document.getElementById("beaverScore").textContent = beaverScore;
+    document.getElementById("beaverHits").textContent = beaverHits;
+    document.getElementById("beaverMisses").textContent = beaverMisses;
+}
+
+function beaverShoot(event) {
+    if (!beaverRunning) return;
+
+    const rect = beaverCanvas.getBoundingClientRect();
+    const scaleX = beaverCanvas.width / rect.width;
+    const scaleY = beaverCanvas.height / rect.height;
+
+    const x = (event.clientX - rect.left) * scaleX;
+    const y = (event.clientY - rect.top) * scaleY;
+
+    let hitIndex = -1;
+
+    for (let i = beaverTargets.length - 1; i >= 0; i--) {
+        const target = beaverTargets[i];
+        const distance = Math.hypot(x - target.x, y - target.y);
+
+        if (distance <= target.radius + 10) {
+            hitIndex = i;
+            break;
+        }
+    }
+
+    if (hitIndex >= 0) {
+        const target = beaverTargets.splice(hitIndex, 1)[0];
+
+        beaverHits++;
+        beaverScore += target.bonus ? 25 : 10;
+
+        spawnBeaverTarget();
+    } else {
+        beaverMisses++;
+        beaverTime = Math.max(0, beaverTime - 1);
+    }
+
+    updateBeaverStats();
+}
+
+beaverCanvas.addEventListener("pointerdown", beaverShoot);
+
+function finishBeaverGame() {
+    if (!beaverRunning) return;
+
+    stopBeaverGame();
+
+    showMessage(
+        "beaverStatus",
+        `Runde beendet! Punkte: ${beaverScore}. Treffer: ${beaverHits}.`
+    );
+
+    alert(`Biber-Jagd beendet!\n\nPunkte: ${beaverScore}\nTreffer: ${beaverHits}\nFehlschüsse: ${beaverMisses}`);
+
+    claimMinigameReward("biber_jagd");
 }
 
 
-function closeTerm(){
-  document.getElementById("termOverlay").style.display="none";
+// =============================================
+// MINISPIEL 2: INSIDER-QUIZ
+// =============================================
+
+let quizQuestions = [];
+let quizCurrent = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function createQuizQuestions() {
+    const usable = terms.filter(term => term.term && term.explanation);
+
+    quizQuestions = usable
+        .sort(() => Math.random() - 0.5)
+        .slice(0, Math.min(10, usable.length))
+        .map(correct => {
+            const wrong = usable
+                .filter(term => term.id !== correct.id)
+                .sort(() => Math.random() - 0.5)
+                .slice(0, 3);
+
+            const answers = [correct, ...wrong].sort(() => Math.random() - 0.5);
+
+            return {
+                correctId: correct.id,
+                question: correct.explanation,
+                answers
+            };
+        });
 }
 
-// ======================================
-// ADMIN: BEGRIFFE VERWALTEN
-// ======================================
-function renderAdminTerms(){
-  const list=document.getElementById("adminTermList");
-  if(!list)return;
-  list.innerHTML="";
+function startQuiz() {
+    quizScore = 0;
+    quizCurrent = 0;
+    quizAnswered = false;
 
-  if(!terms.length){
-    list.textContent="Noch keine Begriffe vorhanden.";
-    return;
-  }
+    createQuizQuestions();
+    document.getElementById("quizScore").textContent = "0";
 
-  terms.forEach(t=>{
-    const item=document.createElement("div");
-    item.style.cssText="background:var(--panel2);padding:14px;margin:10px 0;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap";
+    if (!quizQuestions.length) {
+        document.getElementById("quizQuestion").textContent =
+            "Es sind noch nicht genügend Begriffe für ein Quiz vorhanden.";
+        document.getElementById("quizAnswers").innerHTML = "";
+        return;
+    }
 
-    const name=document.createElement("strong");
-    name.textContent=t.term;
-
-    const actions=document.createElement("div");
-    actions.className="admin-actions";
-
-    const edit=document.createElement("button");
-    edit.textContent="Bearbeiten";
-    edit.onclick=()=>editTerm(t);
-
-    const del=document.createElement("button");
-    del.textContent="Löschen";
-    del.className="secondary";
-    del.onclick=()=>deleteTerm(t.id,t.term);
-
-    const imageButton=document.createElement("button");
-    imageButton.textContent="🖼️ Bild hochladen";
-    imageButton.className="secondary";
-
-    const imageInput=document.createElement("input");
-    imageInput.type="file";
-    imageInput.accept="image/jpeg,image/png,image/gif,image/webp";
-    imageInput.style.display="none";
-    imageButton.onclick=()=>imageInput.click();
-    imageInput.onchange=()=>{if(imageInput.files.length>0)uploadImage(t,imageInput)};
-
-    const audioButton=document.createElement("button");
-    audioButton.textContent="🎤 Sprachnachricht hochladen";
-    audioButton.className="secondary";
-
-    const audioInput=document.createElement("input");
-    audioInput.type="file";
-    audioInput.accept=".ogg,.opus,.m4a,.mp3,.wav,.aac,audio/*";
-    audioInput.style.display="none";
-    audioButton.onclick=()=>audioInput.click();
-    audioInput.onchange=()=>{if(audioInput.files.length>0)uploadAudio(t,audioInput)};
-
-    actions.append(edit,del,imageButton,imageInput,audioButton,audioInput);
-    item.append(name,actions);
-    list.appendChild(item);
-  });
+    nextQuizQuestion();
 }
 
-// ======================================
-// BILDER HOCHLADEN
-// ======================================
-async function uploadImage(t,input){
-  if(!isAdmin)return;
-  const file=input.files[0];
-  if(!file)return;
+function nextQuizQuestion() {
+    quizAnswered = false;
 
-  const allowedTypes=["image/jpeg","image/png","image/gif","image/webp"];
-  if(!allowedTypes.includes(file.type)){
-    alert("Bitte verwende JPG, PNG, GIF oder WebP.");
-    input.value="";
-    return;
-  }
+    if (quizCurrent >= quizQuestions.length) {
+        document.getElementById("quizQuestion").textContent =
+            `Quiz beendet! Du hast ${quizScore} von ${quizQuestions.length} Punkten erreicht.`;
 
-  if(file.size>10*1024*1024){
-    alert("Das Bild darf maximal 10 MB groß sein.");
-    input.value="";
-    return;
-  }
-    const status=document.getElementById("adminStatus");
-  status.textContent="Bild wird hochgeladen ...";
+        document.getElementById("quizAnswers").innerHTML = "";
+        document.getElementById("quizNext").style.display = "none";
 
-  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const filePath=t.id+"/"+Date.now()+"_"+safeName;
+        if (quizScore >= Math.ceil(quizQuestions.length * 0.7)) {
+            claimMinigameReward("quiz");
+        }
 
-  const upload=await db.storage.from("duden-images").upload(filePath,file,{contentType:file.type,upsert:false});
+        return;
+    }
 
-  if(upload.error){
-    status.textContent="Upload fehlgeschlagen: "+upload.error.message;
-    input.value="";
-    return;
-  }
+    const question = quizQuestions[quizCurrent];
 
-  const caption=prompt("Beschreibung des Bildes (optional):","");
-  const result=await db.from("term_media").insert({
-    term_id:t.id,
-    media_type:"image",
-    file_path:filePath,
-    caption:caption===null?"":caption.trim()
-  });
+    document.getElementById("quizNumber").textContent =
+        `${quizCurrent + 1}/${quizQuestions.length}`;
 
-  if(result.error){
-    await db.storage.from("duden-images").remove([filePath]);
-    status.textContent="Fehler beim Speichern: "+result.error.message;
-    input.value="";
-    return;
-  }
+    document.getElementById("quizQuestion").textContent =
+        question.question;
 
-  status.textContent="Bild für '"+t.term+"' erfolgreich hochgeladen!";
-  input.value="";
-  await loadData();
+    document.getElementById("quizFeedback").textContent = "";
+    document.getElementById("quizNext").style.display = "none";
+
+    document.getElementById("quizAnswers").innerHTML =
+        question.answers.map(answer => `
+            <button class="secondary"
+                onclick="answerQuiz('${answer.id}')">
+                ${escapeHTML(answer.term)}
+            </button>
+        `).join("");
 }
 
-// ======================================
-// SPRACHNACHRICHT HOCHLADEN
-// ======================================
-async function uploadAudio(t,input){
-  if(!isAdmin)return;
-  const file=input.files[0];
-  if(!file)return;
+function answerQuiz(answerId) {
+    if (quizAnswered) return;
+    quizAnswered = true;
 
-  const allowedExtensions=["ogg","opus","m4a","mp3","wav","aac"];
-  const extension=file.name.split(".").pop().toLowerCase();
+    const question = quizQuestions[quizCurrent];
+    const correct = String(answerId) === String(question.correctId);
 
-  if(!allowedExtensions.includes(extension)){
-    alert("Dieses Audioformat wird nicht unterstützt.");
-    input.value="";
-    return;
-  }
+    if (correct) {
+        quizScore++;
+        showMessage("quizFeedback", "Richtig! Sehr gut.", "#6ee7a1");
+    } else {
+        const rightAnswer = question.answers.find(
+            answer => String(answer.id) === String(question.correctId)
+        );
 
-  const status=document.getElementById("adminStatus");
-  status.textContent="Sprachnachricht wird hochgeladen ...";
+        showMessage(
+            "quizFeedback",
+            `Leider falsch. Richtig wäre: ${rightAnswer?.term || "Unbekannt"}.`,
+            "#ff8585"
+        );
+    }
 
-  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const filePath=t.id+"/"+Date.now()+"_"+safeName;
+    document.getElementById("quizScore").textContent = quizScore;
+    document.getElementById("quizNext").style.display = "inline-block";
 
-  const mimeTypes={ogg:"audio/ogg",opus:"audio/ogg",m4a:"audio/mp4",mp3:"audio/mpeg",wav:"audio/wav",aac:"audio/aac"};
-  const contentType=file.type||mimeTypes[extension];
-
-  const upload=await db.storage.from("duden-audio").upload(filePath,file,{contentType,upsert:false});
-
-  if(upload.error){
-    status.textContent="Upload fehlgeschlagen: "+upload.error.message;
-    input.value="";
-    return;
-  }
-
-  const caption=prompt("Beschreibung der Sprachnachricht (optional):","");
-  const result=await db.from("term_media").insert({
-    term_id:t.id,
-    media_type:"audio",
-    file_path:filePath,
-    caption:caption===null?"":caption.trim()
-  });
-
-  if(result.error){
-    await db.storage.from("duden-audio").remove([filePath]);
-    status.textContent="Fehler beim Speichern: "+result.error.message;
-    input.value="";
-    return;
-  }
-
-  status.textContent="Sprachnachricht für '"+t.term+"' erfolgreich hochgeladen!";
-  input.value="";
-  await loadData();
+    quizCurrent++;
 }
 
-// ======================================
-// BEGRIFFE BEARBEITEN
-// ======================================
-async function editTerm(t){
-  const term=prompt("Begriff:",t.term);
-  if(term===null)return;
 
-  const explanation=prompt("Erklärung:",t.explanation||"");
-  if(explanation===null)return;
+// =============================================
+// MINISPIEL 3: REAKTIONSTEST
+// =============================================
 
-  const translation=prompt("Hochdeutsch-Übersetzung:",t.translation||"");
-  if(translation===null)return;
+let reactionState = "idle";
+let reactionStartTime = 0;
+let reactionTimeout = null;
+let reactionBest = Number(localStorage.getItem("reactionBest") || 0);
 
-  const example=prompt("Beispiel:",t.example||"");
-  if(example===null)return;
+function resetReaction() {
+    stopReaction();
 
-  const result=await db.from("terms").update({
-    term:term.trim(),
-    explanation:explanation.trim(),
-    translation:translation.trim(),
-    example:example.trim()
-  }).eq("id",t.id);
+    reactionState = "idle";
 
-  if(result.error){
-    alert("Fehler beim Bearbeiten: "+result.error.message);
-    return;
-  }
-
-  document.getElementById("adminStatus").textContent="Begriff erfolgreich bearbeitet!";
-  await loadData();
+    document.getElementById("reactionBox").className = "reaction-box";
+    document.getElementById("reactionBox").textContent = "Drücke auf Start!";
+    document.getElementById("reactionResult").textContent =
+        reactionBest
+            ? `Dein Rekord: ${reactionBest} ms`
+            : "Dein Rekord: noch keiner";
 }
 
-// ======================================
-// BEGRIFFE LÖSCHEN
-// ======================================
-async function deleteTerm(id,name){
-  if(!confirm('Möchtest du "'+name+'" wirklich löschen?'))return;
+function startReaction() {
+    stopReaction();
 
-  const result=await db.from("terms").delete().eq("id",id);
+    reactionState = "waiting";
 
-  if(result.error){
-    alert("Fehler beim Löschen: "+result.error.message);
-    return;
-  }
+    const box = document.getElementById("reactionBox");
+    box.className = "reaction-box waiting";
+    box.textContent = "Warte auf GRÜN ...";
 
-  document.getElementById("adminStatus").textContent="Begriff erfolgreich gelöscht!";
-  await loadData();
+    const delay = 1500 + Math.random() * 3500;
+
+    reactionTimeout = setTimeout(() => {
+        reactionState = "ready";
+        reactionStartTime = performance.now();
+
+        box.className = "reaction-box ready";
+        box.textContent = "JETZT KLICKEN!";
+    }, delay);
 }
 
-// ======================================
-// ADMIN ANMELDUNG
-// ======================================
-function openLogin(){
-  document.getElementById("loginOverlay").style.display="flex";
-}
-function closeLogin(){
-  document.getElementById("loginOverlay").style.display="none";
+function stopReaction() {
+    if (reactionTimeout) clearTimeout(reactionTimeout);
+    reactionTimeout = null;
 }
 
-async function login(){
-  if(!db)return;
+function reactionClick() {
+    const box = document.getElementById("reactionBox");
 
-  const email=document.getElementById("email").value.trim();
-  const password=document.getElementById("password").value;
-  const status=document.getElementById("loginStatus");
-    status.textContent="Anmeldung läuft...";
+    if (reactionState === "waiting") {
+        stopReaction();
+        reactionState = "idle";
+        box.className = "reaction-box";
+        box.textContent = "Zu früh! Versuch es noch einmal.";
+        document.getElementById("reactionResult").textContent = "Du musst auf das grüne Signal warten.";
+        return;
+    }
 
-  const result=await db.auth.signInWithPassword({email,password});
+    if (reactionState === "ready") {
+        const result = Math.round(performance.now() - reactionStartTime);
 
-  if(result.error){
-    status.textContent="Anmeldung fehlgeschlagen: "+result.error.message;
-    return;
-  }
+        reactionState = "idle";
+        box.className = "reaction-box";
+        box.textContent = `${result} ms`;
 
-  const admin=await db.rpc("is_admin");
+        let message = `Deine Reaktionszeit: ${result} ms`;
 
-  if(admin.error||admin.data!==true){
-    await db.auth.signOut();
-    status.textContent="Dieses Konto hat keine Admin-Berechtigung.";
-    return;
-  }
+        if (!reactionBest || result < reactionBest) {
+            reactionBest = result;
+            localStorage.setItem("reactionBest", String(result));
+            message += " – Neuer Rekord!";
+            claimMinigameReward("reaktionstest");
+        }
 
-  isAdmin=true;
-  document.getElementById("adminPanel").style.display="block";
-  await loadData();
-  renderAdminTerms();
-  status.textContent="Erfolgreich angemeldet!";
-  closeLogin();
+        document.getElementById("reactionResult").textContent = message;
+    }
 }
 
-// ======================================
-// ADMIN ABMELDUNG
-// ======================================
-async function logout(){
-  if(db)await db.auth.signOut();
-  isAdmin=false;
-  document.getElementById("adminPanel").style.display="none";
+
+// =============================================
+// MINISPIEL 4: INSIDER-MEMORY
+// =============================================
+
+let memoryCards = [];
+let memoryFirst = null;
+let memorySecond = null;
+let memoryLocked = false;
+let memoryMatched = 0;
+let memoryMoves = 0;
+
+function startMemory() {
+    const usable = terms.filter(term => term.term && term.explanation);
+
+    if (usable.length < 4) {
+        document.getElementById("memoryStatus").textContent =
+            "Für das Memory werden mindestens vier Wörterbuch-Begriffe benötigt.";
+        return;
+    }
+
+    const selected = usable
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 8);
+
+    memoryCards = [];
+
+    selected.forEach((term, index) => {
+        memoryCards.push({
+            id: index,
+            pair: index,
+            text: term.term,
+            type: "term"
+        });
+
+        memoryCards.push({
+            id: index + 100,
+            pair: index,
+            text: term.explanation,
+            type: "explanation"
+        });
+    });
+
+    memoryCards.sort(() => Math.random() - 0.5);
+
+    memoryFirst = null;
+    memorySecond = null;
+    memoryLocked = false;
+    memoryMatched = 0;
+    memoryMoves = 0;
+
+    document.getElementById("memoryPairs").textContent = "0";
+    document.getElementById("memoryMoves").textContent = "0";
+    document.getElementById("memoryStatus").textContent =
+        "Finde die passenden Begriff-Erklärung-Paare.";
+
+    renderMemory();
 }
 
-// ======================================
-// NEUEN BEGRIFF HINZUFÜGEN
-// ======================================
-async function addTerm(){
-  if(!isAdmin)return;
+function renderMemory() {
+    const grid = document.getElementById("memoryGrid");
 
-  const term=document.getElementById("newTerm").value.trim();
-  const category_id=document.getElementById("newCategory").value;
-  const explanation=document.getElementById("newExplanation").value.trim();
-  const translation=document.getElementById("newTranslation").value.trim();
-  const example=document.getElementById("newExample").value.trim();
-  const status=document.getElementById("adminStatus");
-
-  if(!term||!explanation){
-    status.textContent="Begriff und Erklärung sind erforderlich.";
-    return;
-  }
-
-  const result=await db.from("terms").insert({term,category_id,explanation,translation,example});
-
-  if(result.error){
-    status.textContent="Fehler: "+result.error.message;
-    return;
-  }
-
-  status.textContent="Begriff gespeichert!";
-
-  ["newTerm","newExplanation","newTranslation","newExample"].forEach(id=>{
-    document.getElementById(id).value="";
-  });
-
-  await loadData();
+    grid.innerHTML = memoryCards.map((card, index) => `
+        <button class="memory-card"
+            id="memoryCard${index}"
+            onclick="flipMemoryCard(${index})">
+            ?
+        </button>
+    `).join("");
 }
 
-// ======================================
-// MINISPIELE: NAVIGATION
-// ======================================
-function showMinigames(){
-  document.getElementById("dictionaryHero").style.display="none";
-  document.getElementById("dictionarySearchTitle").style.display="none";
-  document.getElementById("search").style.display="none";
-  document.getElementById("dictionaryToolbar").style.display="none";
-  document.getElementById("termGrid").style.display="none";
-  document.getElementById("adminPanel").style.display="none";
-  document.getElementById("minigamesPanel").style.display="block";
-  backToGameMenu();
+function flipMemoryCard(index) {
+    if (memoryLocked) return;
+
+    const card = memoryCards[index];
+    const element = document.getElementById(`memoryCard${index}`);
+
+    if (!card || card.matched || element.classList.contains("flipped")) return;
+
+    element.classList.add("flipped");
+    element.textContent = card.text;
+
+    if (memoryFirst === null) {
+        memoryFirst = index;
+        return;
+    }
+
+    memorySecond = index;
+    memoryMoves++;
+
+    document.getElementById("memoryMoves").textContent = memoryMoves;
+
+    const firstCard = memoryCards[memoryFirst];
+    const secondCard = memoryCards[memorySecond];
+
+    if (firstCard.pair === secondCard.pair) {
+        firstCard.matched = true;
+        secondCard.matched = true;
+
+        document.getElementById(`memoryCard${memoryFirst}`).classList.add("matched");
+        document.getElementById(`memoryCard${memorySecond}`).classList.add("matched");
+
+        memoryMatched++;
+        document.getElementById("memoryPairs").textContent = memoryMatched;
+
+        memoryFirst = null;
+        memorySecond = null;
+
+        if (memoryMatched === 8) {
+            document.getElementById("memoryStatus").textContent =
+                `Geschafft! Du hast alle Paare in ${memoryMoves} Versuchen gefunden.`;
+
+            claimMinigameReward("memory");
+        }
+
+    } else {
+        memoryLocked = true;
+
+        setTimeout(() => {
+            const firstElement = document.getElementById(`memoryCard${memoryFirst}`);
+            const secondElement = document.getElementById(`memoryCard${memorySecond}`);
+
+            if (firstElement) {
+                firstElement.classList.remove("flipped");
+                firstElement.textContent = "?";
+            }
+
+            if (secondElement) {
+                secondElement.classList.remove("flipped");
+                secondElement.textContent = "?";
+            }
+
+            memoryFirst = null;
+            memorySecond = null;
+            memoryLocked = false;
+        }, 1000);
+    }
 }
 
-function showDictionary(){
-  stopBeaverGame();
-  document.getElementById("minigamesPanel").style.display="none";
-  document.getElementById("dictionaryHero").style.display="";
-  document.getElementById("dictionarySearchTitle").style.display="";
-  document.getElementById("search").style.display="";
-  document.getElementById("dictionaryToolbar").style.display="";
-  document.getElementById("termGrid").style.display="";
-  if(isAdmin)document.getElementById("adminPanel").style.display="block";
+
+// =============================================
+// SEITENSTART
+// =============================================
+
+async function initialize() {
+    await loadData();
+
+    const { data } = await db.auth.getSession();
+
+    if (data?.session) {
+        const user = data.session.user;
+
+        const { data: adminStatus } = await db.rpc("is_admin");
+
+        if (adminStatus === true) {
+            isAdmin = true;
+            document.getElementById("adminPanel").style.display = "block";
+        }
+    }
+
+    if (!localStorage.getItem("biberTourSeen")) {
+        biberTourActive = true;
+        document.getElementById("biberMessage").style.display = "block";
+        nextBiberTour();
+        localStorage.setItem("biberTourSeen", "true");
+    }
 }
 
-function openGame(gameId){
-  document.getElementById("gameMenu").style.display="none";
-  document.querySelectorAll(".game-view").forEach(game=>game.style.display="none");
-  document.getElementById(gameId).style.display="block";
-  if(gameId==="beaverGame")drawBeaverScene();
-}
-
-function backToGameMenu(){
-  stopBeaverGame();
-  resetReaction();
-  document.querySelectorAll(".game-view").forEach(game=>game.style.display="none");
-  document.getElementById("gameMenu").style.display="grid";
-}
-
-function shuffleArray(array){
-  const copy=[...array];
-  for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}
-  return copy;
-}
-
-// ======================================
-// SPIEL 1: BIBER-JAGD
-// ======================================
-const beaverCanvas=document.getElementById("beaverCanvas");
-const beaverCtx=beaverCanvas.getContext("2d");
-let beaverGameActive=false,beaverGameTimer=null,beaverStartTime=0;
-let beaverTimeLeft=60,beaverScore=0,beaverHits=0,beaverMisses=0;
-let beaverTargets=[],beaverLastSpawn=0;
-
-function drawBeaverScene(){
-  const ctx=beaverCtx,w=beaverCanvas.width,h=beaverCanvas.height;
-  const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,"#78a9c5");sky.addColorStop(1,"#d1d9a1");
-  ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
-  ctx.fillStyle="#ffe49a";ctx.beginPath();ctx.arc(760,75,38,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle="#526f61";ctx.beginPath();ctx.moveTo(0,260);ctx.lineTo(180,100);ctx.lineTo(350,260);ctx.lineTo(520,115);ctx.lineTo(720,270);ctx.lineTo(900,130);ctx.lineTo(900,480);ctx.lineTo(0,480);ctx.fill();
-  ctx.fillStyle="#355b35";ctx.fillRect(0,280,w,200);
-  for(let i=0;i<9;i++){
-    const x=i*115+25,treeHeight=120+(i%3)*25;
-    ctx.fillStyle="#593d2b";ctx.fillRect(x+22,280-treeHeight/2,20,treeHeight/2);
-    ctx.fillStyle=i%2===0?"#1e5437":"#286643";
-    ctx.beginPath();ctx.moveTo(x,280-treeHeight/2);ctx.lineTo(x+32,280-treeHeight);ctx.lineTo(x+65,280-treeHeight/2);ctx.fill();
-    ctx.beginPath();ctx.moveTo(x+5,245-treeHeight/2);ctx.lineTo(x+32,200-treeHeight);ctx.lineTo(x+60,245-treeHeight/2);ctx.fill();
-  }
-  ctx.fillStyle="#92734d";ctx.beginPath();ctx.moveTo(350,480);ctx.lineTo(430,300);ctx.lineTo(540,300);ctx.lineTo(650,480);ctx.fill();
-  for(let i=0;i<8;i++){const x=i*125+20;ctx.fillStyle="#1d492c";ctx.beginPath();ctx.arc(x,350,34,0,Math.PI*2);ctx.arc(x+25,350,28,0,Math.PI*2);ctx.fill();}
-  beaverTargets.forEach(target=>{
-    ctx.save();ctx.beginPath();ctx.arc(target.x,target.y,target.r+7,0,Math.PI*2);
-    ctx.fillStyle=target.type==="bonus"?"#ffd54a":"#ffffff";ctx.fill();
-    ctx.lineWidth=4;ctx.strokeStyle=target.type==="bonus"?"#a86b00":"#6c482f";ctx.stroke();
-    ctx.font="42px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(target.type==="bonus"?"⭐":"🦫",target.x,target.y+1);ctx.restore();
-  });
-  if(beaverGameActive){ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(w/2-13,h/2);ctx.lineTo(w/2+13,h/2);ctx.moveTo(w/2,h/2-13);ctx.lineTo(w/2,h/2+13);ctx.stroke();}
-}
-
-function updateBeaverStats(){
-  document.getElementById("beaverTime").textContent=beaverTimeLeft;
-  document.getElementById("beaverScore").textContent=beaverScore;
-  document.getElementById("beaverHits").textContent=beaverHits;
-  document.getElementById("beaverMisses").textContent=beaverMisses;
-}
-
-function spawnBeaverTarget(){
-  if(beaverTargets.length>=3)return;
-  const bonus=Math.random()<.22;
-  beaverTargets.push({x:70+Math.random()*(beaverCanvas.width-140),y:120+Math.random()*260,r:bonus?27:32,type:bonus?"bonus":"beaver",expires:Date.now()+1250});
-}
-
-function startBeaverGame(){
-  stopBeaverGame();beaverGameActive=true;beaverTimeLeft=60;beaverScore=0;beaverHits=0;beaverMisses=0;beaverTargets=[];beaverStartTime=Date.now();beaverLastSpawn=0;
-  document.getElementById("beaverStatus").textContent="Los geht's! Triff die Biber und sammle Bonuspunkte!";
-  updateBeaverStats();
-  beaverGameTimer=setInterval(()=>{
-    if(!beaverGameActive)return;
-    const elapsed=Math.floor((Date.now()-beaverStartTime)/1000);beaverTimeLeft=Math.max(0,60-elapsed);
-    if(Date.now()-beaverLastSpawn>750){spawnBeaverTarget();beaverLastSpawn=Date.now();}
-    beaverTargets=beaverTargets.filter(target=>target.expires>Date.now());
-    updateBeaverStats();drawBeaverScene();
-    if(beaverTimeLeft<=0)finishBeaverGame();
-  },80);
-}
-
-function stopBeaverGame(){
-  beaverGameActive=false;
-  if(beaverGameTimer){clearInterval(beaverGameTimer);beaverGameTimer=null;}
-  if(beaverCtx)drawBeaverScene();
-}
-
-function finishBeaverGame(){
-  stopBeaverGame();
-  document.getElementById("beaverStatus").textContent="Runde beendet! Du hast "+beaverScore+" Punkte erzielt und "+beaverHits+" Ziele getroffen. Starte eine neue Runde!";
-}
-
-beaverCanvas.addEventListener("click",event=>{
-  if(!beaverGameActive)return;
-  const rect=beaverCanvas.getBoundingClientRect();
-  const x=(event.clientX-rect.left)*(beaverCanvas.width/rect.width);
-  const y=(event.clientY-rect.top)*(beaverCanvas.height/rect.height);
-  let hitIndex=-1;
-  for(let i=beaverTargets.length-1;i>=0;i--){const target=beaverTargets[i];if(Math.hypot(x-target.x,y-target.y)<=target.r+8){hitIndex=i;break;}}
-  if(hitIndex>=0){
-    const target=beaverTargets.splice(hitIndex,1)[0];beaverHits++;
-    if(target.type==="bonus"){beaverScore+=25;document.getElementById("beaverStatus").textContent="Volltreffer! Das Bonusziel bringt dir 25 Punkte!";}
-    else{beaverScore+=10;document.getElementById("beaverStatus").textContent="Biber getroffen! +10 Punkte!";}
-  }else{beaverMisses++;beaverStartTime+=1000;document.getElementById("beaverStatus").textContent="Daneben! Du verlierst eine Sekunde.";}
-  updateBeaverStats();drawBeaverScene();
-});
-
-// ======================================
-// SPIEL 2: INSIDER-QUIZ
-// ======================================
-let quizScore=0,quizQuestionCount=0,quizCurrentTerm=null;
-    function startQuiz(){quizScore=0;quizQuestionCount=0;document.getElementById("quizScore").textContent="0";nextQuizQuestion();}
-function nextQuizQuestion(){
-  if(quizQuestionCount>=10){document.getElementById("quizQuestion").textContent="Fertig! Dein Ergebnis: "+quizScore+" von 10 Punkten.";document.getElementById("quizExplanation").textContent="";document.getElementById("quizAnswers").innerHTML="";document.getElementById("quizNext").style.display="none";return;}
-  const usableTerms=terms.filter(t=>t.term&&t.explanation);
-  if(usableTerms.length<2){document.getElementById("quizQuestion").textContent="Noch nicht genug Begriffe!";document.getElementById("quizExplanation").textContent="Für das Quiz müssen mindestens zwei Begriffe mit Erklärung vorhanden sein.";document.getElementById("quizAnswers").innerHTML="";document.getElementById("quizNext").style.display="none";return;}
-  quizQuestionCount++;quizCurrentTerm=usableTerms[Math.floor(Math.random()*usableTerms.length)];
-  const choices=shuffleArray([quizCurrentTerm,...shuffleArray(usableTerms.filter(t=>t.id!==quizCurrentTerm.id)).slice(0,3)]);
-  document.getElementById("quizNumber").textContent=quizQuestionCount+"/10";
-  document.getElementById("quizQuestion").textContent="Welcher Begriff passt zu dieser Erklärung?";
-  document.getElementById("quizExplanation").textContent=quizCurrentTerm.explanation;
-  document.getElementById("quizFeedback").textContent="";document.getElementById("quizNext").style.display="none";
-  const answerBox=document.getElementById("quizAnswers");answerBox.innerHTML="";
-  choices.forEach(choice=>{const button=document.createElement("button");button.className="secondary";button.textContent=choice.term;button.onclick=()=>answerQuiz(choice.id,button);answerBox.appendChild(button);});
-}
-function answerQuiz(answerId,selectedButton){
-  document.querySelectorAll("#quizAnswers button").forEach(button=>button.disabled=true);
-  const feedback=document.getElementById("quizFeedback");
-  if(answerId===quizCurrentTerm.id){quizScore++;document.getElementById("quizScore").textContent=quizScore;selectedButton.style.background="#267447";feedback.textContent="Richtig! Gut erkannt.";}
-  else{selectedButton.style.background="#8b3434";feedback.textContent="Leider falsch! Richtig wäre: "+quizCurrentTerm.term;}
-  const next=document.getElementById("quizNext");next.textContent=quizQuestionCount>=10?"Ergebnis ansehen":"Nächste Frage";next.style.display="inline-block";
-}
-
-// ======================================
-// SPIEL 3: REAKTIONSTEST
-// ======================================
-let reactionState="idle",reactionStartTime=0,reactionTimeout=null;
-function resetReaction(){
-  clearTimeout(reactionTimeout);reactionState="idle";
-  const box=document.getElementById("reactionBox");if(!box)return;
-  box.className="reaction-box";box.textContent="Drücke auf Start!";
-  const best=localStorage.getItem("reactionBest");document.getElementById("reactionResult").textContent=best?"Dein persönlicher Rekord: "+best+" ms":"Dein persönlicher Rekord: noch keiner";
-}
-function startReaction(){
-  clearTimeout(reactionTimeout);reactionState="waiting";
-  const box=document.getElementById("reactionBox");box.className="reaction-box waiting";box.textContent="Warte auf GRÜN ...";
-  document.getElementById("reactionResult").textContent="Nicht zu früh klicken!";
-  reactionTimeout=setTimeout(()=>{if(reactionState!=="waiting")return;reactionState="ready";reactionStartTime=performance.now();box.className="reaction-box ready";box.textContent="JETZT KLICKEN!";},1500+Math.random()*3500);
-}
-function reactionClick(){
-  const box=document.getElementById("reactionBox");
-  if(reactionState==="waiting"){clearTimeout(reactionTimeout);reactionState="falseStart";box.className="reaction-box waiting";box.textContent="Zu früh! Versuch es noch einmal.";document.getElementById("reactionResult").textContent="Warte, bis das Feld grün wird.";return;}
-  if(reactionState==="ready"){
-    const reaction=Math.round(performance.now()-reactionStartTime);reactionState="finished";box.className="reaction-box";box.textContent=reaction+" ms";
-    const oldBest=Number(localStorage.getItem("reactionBest"))||Infinity;const newBest=Math.min(oldBest,reaction);localStorage.setItem("reactionBest",newBest);
-    document.getElementById("reactionResult").textContent="Deine Reaktion: "+reaction+" ms. Rekord: "+newBest+" ms.";return;
-  }
-  if(reactionState==="idle"||reactionState==="falseStart")box.textContent="Drücke zuerst auf Start!";
-}
-
-// ======================================
-// SPIEL 4: INSIDER-MEMORY
-// ======================================
-let memoryCards=[],memoryOpen=[],memoryPairs=0,memoryMoves=0,memoryLocked=false;
-function startMemory(){
-  const usableTerms=shuffleArray(terms.filter(t=>t.term&&t.explanation)).slice(0,6);
-  const grid=document.getElementById("memoryGrid");grid.innerHTML="";memoryOpen=[];memoryPairs=0;memoryMoves=0;memoryLocked=false;
-  document.getElementById("memoryPairs").textContent="0";document.getElementById("memoryMoves").textContent="0";
-  if(usableTerms.length<2){document.getElementById("memoryStatus").textContent="Für Memory müssen mindestens zwei Begriffe mit Erklärung vorhanden sein.";return;}
-  memoryCards=[];
-  usableTerms.forEach((term,index)=>{memoryCards.push({pair:index,type:"term",value:term.term,revealed:false,matched:false});memoryCards.push({pair:index,type:"explanation",value:term.explanation,revealed:false,matched:false});});
-  memoryCards=shuffleArray(memoryCards);document.getElementById("memoryStatus").textContent="Finde die passenden Begriff-Erklärung-Paare!";renderMemory();
-}
-function renderMemory(){
-  const grid=document.getElementById("memoryGrid");grid.innerHTML="";
-  memoryCards.forEach((card,index)=>{const button=document.createElement("button");button.className="memory-card";if(card.revealed)button.classList.add("flipped");if(card.matched)button.classList.add("matched");button.textContent=card.revealed||card.matched?card.value:"?";button.disabled=card.matched;button.onclick=()=>flipMemoryCard(index);grid.appendChild(button);});
-}
-function flipMemoryCard(index){
-  if(memoryLocked)return;const card=memoryCards[index];if(card.revealed||card.matched)return;
-  card.revealed=true;memoryOpen.push(index);renderMemory();
-  if(memoryOpen.length===2){
-    memoryMoves++;document.getElementById("memoryMoves").textContent=memoryMoves;memoryLocked=true;
-    const first=memoryCards[memoryOpen[0]],second=memoryCards[memoryOpen[1]];
-    if(first.pair===second.pair&&first.type!==second.type){first.matched=true;second.matched=true;memoryPairs++;document.getElementById("memoryPairs").textContent=memoryPairs;memoryOpen=[];memoryLocked=false;renderMemory();if(memoryPairs===memoryCards.length/2)document.getElementById("memoryStatus").textContent="Geschafft! Alle Paare in "+memoryMoves+" Versuchen gefunden.";}
-    else{setTimeout(()=>{first.revealed=false;second.revealed=false;memoryOpen=[];memoryLocked=false;renderMemory();},1000);}
-  }
-}
-
-// ======================================
-// WEBSITE STARTEN
-// ======================================
 initialize();
 </script>
+<script>
+// =============================================
+// SPIELER-SYSTEM
+// =============================================
+
+let currentPlayer = null;
+let playerCards = [];
+let playerBoosters = [];
+let playerGameProfile = null;
+let playerAuthMode = "login";
+
+
+// =============================================
+// REGISTRIERUNG / ANMELDUNG
+// =============================================
+
+function openPlayerAuth() {
+    document.getElementById("playerAuthOverlay").style.display = "flex";
+    setPlayerAuthMode("login");
+}
+
+function closePlayerAuth() {
+    document.getElementById("playerAuthOverlay").style.display = "none";
+}
+
+function setPlayerAuthMode(mode) {
+    playerAuthMode = mode;
+
+    const register = mode === "register";
+
+    document.getElementById("playerAuthTitle").textContent =
+        register ? "Spieler-Registrierung" : "Spieler-Anmeldung";
+
+    document.getElementById("playerRegisterFields").style.display =
+        register ? "block" : "none";
+
+    document.getElementById("authLoginTab").classList.toggle("active", !register);
+    document.getElementById("authRegisterTab").classList.toggle("active", register);
+
+    document.getElementById("playerAuthSubmit").textContent =
+        register ? "Konto erstellen" : "Anmelden";
+
+    document.getElementById("playerResetButton").style.display =
+        register ? "none" : "inline-block";
+
+    showMessage("playerAuthMessage", "");
+}
+
+async function submitPlayerAuth() {
+    const email = document.getElementById("playerEmailInput").value.trim();
+    const password = document.getElementById("playerPasswordInput").value;
+
+    if (!email || !password) {
+        showMessage("playerAuthMessage", "Bitte E-Mail und Passwort eingeben.", "#ff8585");
+        return;
+    }
+
+    if (password.length < 6) {
+        showMessage("playerAuthMessage", "Das Passwort muss mindestens 6 Zeichen haben.", "#ff8585");
+        return;
+    }
+
+    const submitButton = document.getElementById("playerAuthSubmit");
+    submitButton.disabled = true;
+    submitButton.textContent = "Bitte warten ...";
+
+    try {
+        if (playerAuthMode === "register") {
+            const username = document.getElementById("playerUsernameInput").value.trim();
+
+            if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) {
+                throw new Error(
+                    "Der Benutzername muss 3–20 Zeichen lang sein und darf nur Buchstaben, Zahlen und _ enthalten."
+                );
+            }
+
+            const { data, error } = await db.auth.signUp({
+                email,
+                password,
+                options: {
+                    data: {
+                        username: username
+                    }
+                }
+            });
+
+            if (error) throw error;
+
+            if (data.session) {
+                currentPlayer = data.user;
+                closePlayerAuth();
+                await loadPlayerData();
+                showCardGame();
+                alert("Dein Konto wurde erstellt. Viel Spaß beim Sammeln!");
+            } else {
+                showMessage(
+                    "playerAuthMessage",
+                    "Registrierung erfolgreich! Bitte bestätige zuerst deine E-Mail-Adresse. Danach kannst du dich anmelden.",
+                    "#6ee7a1"
+                );
+            }
+
+        } else {
+            const { data, error } = await db.auth.signInWithPassword({
+                email,
+                password
+            });
+
+            if (error) throw error;
+
+            currentPlayer = data.user;
+            closePlayerAuth();
+
+            await loadPlayerData();
+            showCardGame();
+
+            alert("Du bist erfolgreich angemeldet!");
+        }
+
+    } catch (error) {
+        showMessage(
+            "playerAuthMessage",
+            error.message || "Es ist ein Fehler aufgetreten.",
+            "#ff8585"
+        );
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent =
+            playerAuthMode === "register" ? "Konto erstellen" : "Anmelden";
+    }
+}
+
+
+// =============================================
+// PASSWORT ZURÜCKSETZEN
+// =============================================
+
+async function sendPasswordReset() {
+    const email = document.getElementById("playerEmailInput").value.trim();
+
+    if (!email) {
+        showMessage("playerAuthMessage", "Bitte zuerst deine E-Mail-Adresse eingeben.", "#ff8585");
+        return;
+    }
+
+    try {
+        const { error } = await db.auth.resetPasswordForEmail(email, {
+            redirectTo: window.location.origin + window.location.pathname
+        });
+
+        if (error) throw error;
+
+        showMessage(
+            "playerAuthMessage",
+            "Falls ein Konto mit dieser Adresse existiert, wurde eine E-Mail zum Zurücksetzen versendet.",
+            "#6ee7a1"
+        );
+
+    } catch (error) {
+        showMessage("playerAuthMessage", error.message, "#ff8585");
+    }
+}
+
+
+// =============================================
+// SPIELER ABMELDEN
+// =============================================
+
+async function playerLogout() {
+    const { error } = await db.auth.signOut();
+
+    if (error) {
+        alert("Abmelden fehlgeschlagen: " + error.message);
+        return;
+    }
+
+    currentPlayer = null;
+    playerCards = [];
+    playerBoosters = [];
+    playerGameProfile = null;
+
+    document.getElementById("playerWelcome").style.display = "block";
+    document.getElementById("cardGameContent").style.display = "none";
+
+    document.getElementById("playerHeaderButton").textContent = "Spieler-Login";
+
+    showMessage("cardGameStatus", "Du wurdest abgemeldet.");
+}
+
+
+// =============================================
+// SPIELERDATEN LADEN
+// =============================================
+
+async function loadPlayerData() {
+    if (!currentPlayer) return;
+
+    try {
+        const userId = currentPlayer.id;
+
+        const [
+            profileResult,
+            cardsResult,
+            boostersResult
+        ] = await Promise.all([
+            db.from("player_game_profiles")
+                .select("*")
+                .eq("user_id", userId)
+                .maybeSingle(),
+
+            db.from("player_cards")
+                .select("*, card_variants(*)")
+                .eq("user_id", userId)
+                .order("created_at", { ascending: false }),
+
+            db.from("player_boosters")
+                .select("*")
+                .eq("user_id", userId)
+                .is("opened_at", null)
+                .order("created_at", { ascending: false })
+        ]);
+
+        if (profileResult.error) throw profileResult.error;
+        if (cardsResult.error) throw cardsResult.error;
+        if (boostersResult.error) throw boostersResult.error;
+
+        playerGameProfile = profileResult.data;
+        playerCards = cardsResult.data || [];
+        playerBoosters = boostersResult.data || [];
+
+        document.getElementById("playerUsername").textContent =
+            currentPlayer.user_metadata?.username || "Spieler";
+
+        document.getElementById("playerCoins").textContent =
+            formatNumber(playerGameProfile?.coins || 0);
+
+        document.getElementById("playerCardCount").textContent =
+            formatNumber(playerCards.length);
+
+        document.getElementById("playerBoosterCount").textContent =
+            formatNumber(playerBoosters.length);
+
+        document.getElementById("playerWelcome").style.display = "none";
+        document.getElementById("cardGameContent").style.display = "block";
+
+        document.getElementById("playerHeaderButton").textContent =
+            currentPlayer.user_metadata?.username || "Spieler";
+
+        renderPlayerCards();
+        renderPlayerBoosters();
+
+        showMessage("cardGameStatus", "Sammlung aktualisiert.", "#6ee7a1");
+
+    } catch (error) {
+        console.error("Fehler beim Laden der Spielerdaten:", error);
+        showMessage(
+            "cardGameStatus",
+            "Spielerdaten konnten nicht geladen werden: " + error.message,
+            "#ff8585"
+        );
+    }
+}
+
+
+// =============================================
+// KARTEN-ANZEIGE
+// =============================================
+
+function getCardData(playerCard) {
+    return playerCard.card_variants || playerCard.card_variant || {};
+}
+
+function getCardName(card) {
+    return card.display_name || card.term || card.name || "Unbekannter Begriff";
+}
+
+function getCardDefinition(card) {
+    return card.definition || card.explanation || "Keine Erklärung vorhanden.";
+}
+
+function getRarityClass(rarity) {
+    const value = String(rarity || "Gewöhnlich").toLowerCase();
+
+    if (value.includes("mythisch")) return "rarity-mythic";
+    if (value.includes("unerreicht")) return "rarity-unreached";
+    if (value.includes("legend")) return "rarity-legendary";
+    if (value.includes("episch")) return "rarity-epic";
+    if (value.includes("selten")) return "rarity-rare";
+    if (value.includes("ungewöhnlich")) return "rarity-uncommon";
+
+    return "rarity-common";
+}
+
+function createCardHTML(playerCard) {
+    const card = getCardData(playerCard);
+
+    const name = getCardName(card);
+    const definition = getCardDefinition(card);
+    const rarity = card.rarity || "Gewöhnlich";
+    const type = card.card_type || "Standard";
+    const attack = card.attack ?? 0;
+    const defense = card.defense ?? 0;
+    const cost = card.energy_cost ?? card.cost ?? 0;
+
+    return `
+        <article class="playing-card ${getRarityClass(rarity)}">
+            <div class="playing-card-top">
+                <span>${escapeHTML(rarity)}</span>
+                <span class="card-cost">${escapeHTML(cost)}</span>
+            </div>
+
+            <div class="playing-card-art">
+                <div class="card-art-symbol">✦</div>
+                <div class="card-art-name">${escapeHTML(name)}</div>
+            </div>
+
+            <h3>${escapeHTML(name)}</h3>
+            <span class="tag">${escapeHTML(type)}</span>
+
+            <p class="playing-card-definition">
+                ${escapeHTML(definition)}
+            </p>
+
+            <div class="playing-card-stats">
+                <span>⚔️ ${escapeHTML(attack)}</span>
+                <span>🛡️ ${escapeHTML(defense)}</span>
+            </div>
+
+            ${card.ability_name ? `
+                <div class="card-ability">
+                    <strong>${escapeHTML(card.ability_name)}</strong>
+                    <p>${escapeHTML(card.ability_text || "")}</p>
+                </div>
+            ` : ""}
+
+            <div class="card-copy-number">
+                Einzelne Sammelkarte
+            </div>
+        </article>
+    `;
+}
+
+function renderPlayerCards() {
+    const container = document.getElementById("playerCardGrid");
+    if (!container) return;
+
+    const search = (
+        document.getElementById("cardSearch")?.value || ""
+    ).toLowerCase().trim();
+
+    const filtered = playerCards.filter(playerCard => {
+        const card = getCardData(playerCard);
+
+        return (
+            getCardName(card).toLowerCase().includes(search) ||
+            getCardDefinition(card).toLowerCase().includes(search) ||
+            String(card.rarity || "").toLowerCase().includes(search)
+        );
+    });
+
+    if (!filtered.length) {
+        container.innerHTML = `
+            <div class="empty">
+                ${playerCards.length
+                    ? "Keine passende Karte gefunden."
+                    : "Du besitzt noch keine Karten. Öffne deinen ersten Booster!"}
+            </div>
+        `;
+        return;
+    }
+
+    // Absichtlich keine Zusammenfassung gleicher Karten:
+    // Jede gezogene Kopie wird einzeln angezeigt.
+    container.innerHTML = filtered.map(createCardHTML).join("");
+}
+
+
+// =============================================
+// BOOSTER-INVENTAR
+// =============================================
+
+const boosterNames = {
+    bronze: "Bronze-Pack",
+    silver: "Silber-Pack",
+    gold: "Gold-Pack",
+    myth: "Mythen-Pack"
+};
+
+function renderPlayerBoosters() {
+    const container = document.getElementById("playerBoosterList");
+    if (!container) return;
+
+    if (!playerBoosters.length) {
+        container.innerHTML = '<p class="empty">Du hast keine ungeöffneten Booster.</p>';
+        return;
+    }
+
+    container.innerHTML = playerBoosters.map(booster => {
+        const name = boosterNames[booster.booster_type] || booster.booster_type || "Booster";
+
+        return `
+            <div class="booster-inventory-item">
+                <div>
+                    <strong>🎁 ${escapeHTML(name)}</strong>
+                    <p>Bereit zum Öffnen</p>
+                </div>
+                <button onclick="openBooster('${booster.id}')">Öffnen</button>
+            </div>
+        `;
+    }).join("");
+}
+
+
+// =============================================
+// BOOSTER KAUFEN
+// =============================================
+
+async function buyBooster(type) {
+    if (!currentPlayer) {
+        openPlayerAuth();
+        return;
+    }
+
+    const name = boosterNames[type];
+
+    if (!name) {
+        alert("Unbekannter Booster.");
+        return;
+    }
+
+    const prices = {
+        bronze: 100,
+        silver: 250,
+        gold: 500,
+        myth: 1000
+    };
+
+    const price = prices[type];
+
+    if (!confirm(`${name} für ${price} Münzen kaufen?`)) return;
+
+    try {
+        showMessage("cardGameStatus", "Booster wird gekauft ...");
+
+        const { data, error } = await db.rpc("buy_booster", {
+            p_booster_type: type
+        });
+
+        if (error) throw error;
+
+        await loadPlayerData();
+
+        showMessage(
+            "cardGameStatus",
+            `${name} gekauft! Du kannst ihn jetzt öffnen.`,
+            "#6ee7a1"
+        );
+
+    } catch (error) {
+        console.error(error);
+        showMessage(
+            "cardGameStatus",
+            error.message || "Der Booster konnte nicht gekauft werden.",
+            "#ff8585"
+        );
+    }
+}
+
+
+// =============================================
+// BOOSTER ÖFFNEN
+// =============================================
+
+async function openBooster(boosterId) {
+    if (!currentPlayer) return;
+
+    const booster = playerBoosters.find(item => item.id === boosterId);
+
+    if (!booster) {
+        alert("Dieser Booster wurde nicht gefunden.");
+        return;
+    }
+
+    if (!confirm("Möchtest du diesen Booster wirklich öffnen?")) return;
+
+    try {
+        showMessage("cardGameStatus", "Booster wird geöffnet ...");
+
+        const { data, error } = await db.rpc("open_booster", {
+            p_booster_id: boosterId
+        });
+
+        if (error) throw error;
+
+        await loadPlayerData();
+
+        const resultCards = Array.isArray(data)
+            ? data
+            : Array.isArray(data?.cards)
+                ? data.cards
+                : [];
+
+        const overlay = document.getElementById("openedBoosterOverlay");
+        const cardContainer = document.getElementById("openedBoosterCards");
+
+        if (resultCards.length) {
+            cardContainer.innerHTML = resultCards.map(item => {
+                if (item.card_variants || item.card_variant) {
+                    return createCardHTML(item);
+                }
+
+                const variant = item.card || item;
+                return createCardHTML({
+                    card_variants: variant
+                });
+            }).join("");
+        } else {
+            cardContainer.innerHTML = `
+                <div class="empty">
+                    Der Booster wurde geöffnet und deine Karten wurden gespeichert.
+                    Du findest sie jetzt in deiner Sammlung.
+                </div>
+            `;
+        }
+
+        overlay.style.display = "flex";
+
+        showMessage(
+            "cardGameStatus",
+            "Booster erfolgreich geöffnet!",
+            "#6ee7a1"
+        );
+
+    } catch (error) {
+        console.error(error);
+        showMessage(
+            "cardGameStatus",
+            error.message || "Der Booster konnte nicht geöffnet werden.",
+            "#ff8585"
+        );
+    }
+}
+
+function closeOpenedBooster() {
+    document.getElementById("openedBoosterOverlay").style.display = "none";
+    showCardTab("collection");
+}
+
+
+// =============================================
+// KARTENSPIEL-TABS
+// =============================================
+
+function showCardTab(tab, button) {
+    const tabs = [
+        "collection",
+        "shop",
+        "rewards",
+        "duels"
+    ];
+
+    tabs.forEach(name => {
+        const section = document.getElementById("cardTab" + name.charAt(0).toUpperCase() + name.slice(1));
+        if (section) section.style.display = name === tab ? "block" : "none";
+    });
+
+    document.querySelectorAll(".cardgame-tabs .cardtab").forEach(element => {
+        element.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    } else {
+        const index = tabs.indexOf(tab);
+        const buttons = document.querySelectorAll(".cardgame-tabs .cardtab");
+        if (index >= 0 && buttons[index]) buttons[index].classList.add("active");
+    }
+
+    if (tab === "collection") renderPlayerCards();
+    if (tab === "shop") renderPlayerBoosters();
+}
+
+
+// =============================================
+// TÄGLICHE BELOHNUNG
+// =============================================
+
+async function claimDailyReward() {
+    if (!currentPlayer) {
+        openPlayerAuth();
+        return;
+    }
+
+    try {
+        showMessage("dailyRewardStatus", "Belohnung wird abgeholt ...");
+
+        const { data, error } = await db.rpc("claim_daily_reward");
+
+        if (error) throw error;
+
+        await loadPlayerData();
+
+        let message = "Deine tägliche Belohnung wurde abgeholt!";
+
+        if (data?.message) message = data.message;
+        if (data?.reward) message = data.reward;
+
+        showMessage(
+            "dailyRewardStatus",
+            message,
+            "#6ee7a1"
+        );
+
+        alert(message);
+
+    } catch (error) {
+        console.error(error);
+
+        showMessage(
+            "dailyRewardStatus",
+            error.message || "Die tägliche Belohnung konnte nicht abgeholt werden.",
+            "#ff8585"
+        );
+    }
+}
+
+
+// =============================================
+// MINISPIEL-BELOHNUNGEN
+// =============================================
+
+async function claimMinigameReward(minigame) {
+    if (!currentPlayer) {
+        biberSpeak("Du hast gespielt, aber ohne Anmeldung gibt's keine Sammelbelohnung!");
+        return;
+    }
+
+    const allowedGames = [
+        "biber_jagd",
+        "quiz",
+        "reaktionstest",
+        "memory"
+    ];
+
+    if (!allowedGames.includes(minigame)) return;
+
+    try {
+        const { data, error } = await db.rpc("claim_minigame_reward", {
+            p_minigame: minigame
+        });
+
+        if (error) throw error;
+
+        await loadPlayerData();
+
+        let message = "Deine Minispiel-Belohnung wurde gutgeschrieben!";
+
+        if (data?.message) message = data.message;
+        if (data?.reward) message = data.reward;
+
+        alert(message);
+
+    } catch (error) {
+        console.error("Minispiel-Belohnung:", error);
+
+        if (
+            error.message?.toLowerCase().includes("already") ||
+            error.message?.toLowerCase().includes("bereits")
+        ) {
+            alert("Für dieses Minispiel hast du heute bereits eine Belohnung erhalten.");
+        } else {
+            alert(error.message || "Die Belohnung konnte nicht abgeholt werden.");
+        }
+    }
+}
+
+
+// =============================================
+// SPIELER-LOGIN BEIM SEITENSTART WIEDERHERSTELLEN
+// =============================================
+
+async function restorePlayerSession() {
+    try {
+        const { data, error } = await db.auth.getUser();
+
+        if (error) throw error;
+
+        if (data?.user) {
+            currentPlayer = data.user;
+
+            await loadPlayerData();
+        }
+
+    } catch (error) {
+        console.error("Spielersitzung konnte nicht geladen werden:", error);
+    }
+}
+
+
+// =============================================
+// AUTHENTIFIZIERUNGS-ÄNDERUNGEN
+// =============================================
+
+db.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_OUT") {
+        currentPlayer = null;
+        playerCards = [];
+        playerBoosters = [];
+        playerGameProfile = null;
+
+        const welcome = document.getElementById("playerWelcome");
+        const content = document.getElementById("cardGameContent");
+
+        if (welcome) welcome.style.display = "block";
+        if (content) content.style.display = "none";
+    }
+
+    if (event === "SIGNED_IN" && session?.user) {
+        currentPlayer = session.user;
+
+        setTimeout(() => {
+            loadPlayerData();
+        }, 0);
+    }
+});
+
+
+// =============================================
+// ABSCHLUSS-INITIALISIERUNG
+// =============================================
+
+restorePlayerSession();
+
+</script>
+
 </body>
 </html>
