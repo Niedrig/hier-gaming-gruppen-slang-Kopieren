@@ -879,37 +879,31 @@ function showAll() {
     renderTerms();
 }
 
-function renderTerms() {
-    const container = document.getElementById("termGrid");
+
+function renderCategories() {
+    const container = document.getElementById("categories");
     if (!container) return;
 
-    const filteredTerms = currentCategory === "Alle"
-        ? terms
-        : terms.filter(term =>
-            String(term.category_id) === String(currentCategory) ||
-            String(term.categories?.id) === String(currentCategory)
-        );
+    container.innerHTML = `
+        <button class="category ${currentCategory === "Alle" ? "active" : ""}"
+            onclick="selectCategory('Alle')">
+            Alle Begriffe
+        </button>
 
-    if (!filteredTerms.length) {
-        container.innerHTML = '<p class="empty">Keine Begriffe in dieser Kategorie.</p>';
-        return;
-    }
+        ${categories.map(category => {
+            const name = getCategoryName(category);
 
-    container.innerHTML = filteredTerms.map(term => {
-        const categoryName = term.categories?.name ||
-            categories.find(category =>
-                String(category.id) === String(term.category_id)
-            )?.name || "Allgemein";
-
-        return `
-            <div class="term-card" onclick="openTerm('${String(term.id).replace(/'/g, "\\'")}')">
-                <h3>${escapeHTML(term.term || "Ohne Titel")}</h3>
-                <span class="tag">${escapeHTML(categoryName)}</span>
-                <p>${escapeHTML(term.explanation || "")}</p>
-            </div>
-        `;
-    }).join("");
+            return `
+                <button
+                    class="category ${currentCategory === name ? "active" : ""}"
+                    onclick="selectCategory(${JSON.stringify(name).replace(/</g, "\\u003c")})">
+                    ${escapeHTML(name)}
+                </button>
+            `;
+        }).join("")}
+    `;
 }
+
 
 
 
