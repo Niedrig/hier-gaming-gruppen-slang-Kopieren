@@ -752,6 +752,47 @@ async function loadData() {
 // KATEGORIEN-AUSWAHL AKTUALISIEREN
 // =============================================
 
+
+// =============================================
+// KATEGORIEN UND WÖRTERBUCH
+// =============================================
+
+// Einheitlichen Kategorienamen auslesen
+function getCategoryName(category) {
+    if (!category) return "Allgemein";
+
+    if (typeof category === "string") {
+        return category;
+    }
+
+    return category.name || "Allgemein";
+}
+
+
+// Kategorie eines Begriffs auslesen
+function getTermCategory(term) {
+    if (term.categories) {
+        const joinedCategory = Array.isArray(term.categories)
+            ? term.categories[0]
+            : term.categories;
+
+        if (joinedCategory?.name) {
+            return joinedCategory.name;
+        }
+    }
+
+    if (term.category && typeof term.category === "string") {
+        return term.category;
+    }
+
+    return "Allgemein";
+}
+
+
+// =============================================
+// KATEGORIEN-AUSWAHL
+// =============================================
+
 function renderCategorySelect() {
     const select = document.getElementById("termCategory");
 
@@ -762,9 +803,7 @@ function renderCategorySelect() {
     select.innerHTML = `
         <option value="">Kategorie auswählen</option>
         ${categories.map(category => {
-            const name = typeof category === "string"
-                ? category
-                : category.name;
+            const name = getCategoryName(category);
 
             return `
                 <option value="${escapeHTML(name)}">
@@ -778,50 +817,98 @@ function renderCategorySelect() {
         select.value = currentValue;
     }
 }
+
+
+// =============================================
+// KATEGORIEN-MENÜ
+// =============================================
+
 function renderCategories() {
     const container = document.getElementById("categories");
     if (!container) return;
 
-    container.innerHTML = categories.map(category => `
-        <button class="category ${currentCategory === category ? "active" : ""}"
-            onclick="selectCategory('${escapeHTML(category).replace(/'/g, "\\'")}')">
-            ${escapeHTML(category)}
+    container.innerHTML = `
+        <button class="category ${currentCategory === "Alle" ? "active" : ""}"
+            onclick="selectCategory('Alle')">
+            Alle Begriffe
         </button>
-    `).join("");
+
+        ${categories.map(category => {
+            const name = getCategoryName(category);
+
+            return `
+                <button
+                    class="category ${currentCategory === name ? "active" : ""}"
+                    onclick="selectCategory(${JSON.stringify(name).replace(/</g, "\\u003c")})">
+                    ${escapeHTML(name)}
+                </button>
+            `;
+        }).join("")}
+    `;
 }
+
+
+// =============================================
+// KATEGORIE AUSWÄHLEN
+// =============================================
 
 function selectCategory(category) {
     currentCategory = category;
-    document.querySelectorAll("aside .category").forEach(button => {
-        button.classList.remove("active");
-    });
 
     renderCategories();
     renderTerms();
 
     const heading = document.getElementById("heading");
-    if (heading) heading.textContent = category === "Alle" ? "Alle Begriffe" : category;
+
+    if (heading) {
+        heading.textContent =
+            category === "Alle" ? "Alle Begriffe" : category;
+    }
 }
+
+
+// =============================================
+// ALLE BEGRIFFE ANZEIGEN
+// =============================================
 
 function showAll() {
     currentCategory = "Alle";
+
     const search = document.getElementById("search");
-    if (search) search.value = "";
+
+    if (search) {
+        search.value = "";
+    }
+
     renderCategories();
     renderTerms();
     showDictionary();
 }
 
+
+// =============================================
+// BEGRIFFE ANZEIGEN
+// =============================================
+
 function renderTerms() {
     const grid = document.getElementById("termGrid");
+
     if (!grid) return;
 
-    const searchValue = (document.getElementById("search")?.value || "").toLowerCase().trim();
-    const sortValue = document.getElementById("sort")?.value || "az";
+    const searchValue = (
+        document.getElementById("search")?.value || ""
+    ).toLowerCase().trim();
+
+    const sortValue =
+        document.getElementById("sort")?.value || "az";
 
     let filtered = terms.filter(term => {
-        const category = term.category || term.categories?.name || "Allgemein";
-        const matchesCategory = currentCategory === "Alle" || category === currentCategory;
+        const category = getTermCategory(term);
+
+        const matchesCategory =
+            currentCategory === "Alle" ||
+            category === currentCategory;
+
         const matchesSearch =
             String(term.term || "").toLowerCase().includes(searchValue) ||
             String(term.explanation || "").toLowerCase().includes(searchValue);
@@ -830,27 +917,105 @@ function renderTerms() {
     });
 
     filtered.sort((a, b) => {
-        const comparison = String(a.term || "").localeCompare(String(b.term || ""), "de");
+        const comparison = String(a.term || "").localeCompare(
+            String(b.term || ""),
+            "de"
+        );
+
         return sortValue === "za" ? -comparison : comparison;
     });
 
     if (!filtered.length) {
-        grid.innerHTML = '<p class="empty">Keine passenden Begriffe gefunden.</p>';
+        grid.innerHTML = `
+            <p class="empty">Keine passenden Begriffe gefunden.</p>
+        `;
         return;
     }
 
     grid.innerHTML = filtered.map(term => {
-        const category = term.category || term.categories?.name || "Allgemein";
+        const category = getTermCategory(term);
 
         return `
-            <article class="term" onclick="openTerm('${term.id}')">
+            <article class="term"
+                onclick="openTerm('${String(term.id).replace(/'/g, "\\'")}')">
+
                 <h3>${escapeHTML(term.term)}</h3>
-                <p>${escapeHTML(term.explanation || "Noch keine Erklärung vorhanden.")}</p>
+
+                <p>
+                    ${escapeHTML(
+                        term.explanation || "Noch keine Erklärung vorhanden."
+                    )}
+                </p>
+
                 <span class="tag">${escapeHTML(category)}</span>
             </article>
         `;
     }).join("");
 }
+
+
+// =============================================
+// WÖRTERBUCHDATEN LADEN
+// =============================================
+
+async function loadData() {
+    try {
+        const [catResult, termResult] = await Promise.all([
+            db.from("categories")
+                .select("*")
+                .order("sort_order"),
+
+            db.from("terms")
+                .select("*, categories(name)")
+                .order("term")
+        ]);
+
+        if (catResult.error) {
+            throw catResult.error;
+        }
+
+        if (termResult.error) {
+            throw termResult.error;
+        }
+
+        categories = catResult.data || [];
+        terms = termResult.data || [];
+
+        renderCategories();
+        renderCategorySelect();
+        renderTerms();
+
+        if (isAdmin) {
+            renderAdminTerms();
+        }
+
+        console.log(
+            "Wörterbuch geladen:",
+            terms.length,
+            "Begriffe und",
+            categories.length,
+            "Kategorien"
+        );
+
+    } catch (error) {
+        console.error("Fehler beim Laden des Wörterbuchs:", error);
+
+        const grid = document.getElementById("termGrid");
+
+        if (grid) {
+            grid.innerHTML = `
+                <p class="empty">
+                    Fehler beim Laden: ${escapeHTML(error.message)}
+                </p>
+            `;
+        }
+    }
+}
+
+
+// =============================================
+// ENDE KATEGORIEN UND WÖRTERBUCH
+// =============================================
 
 
 // =============================================
