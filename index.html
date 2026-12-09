@@ -789,36 +789,10 @@ function getTermCategory(term) {
 }
 
 
+
 // =============================================
 // KATEGORIEN-AUSWAHL
 // =============================================
-
-function renderCategorySelect() {
-    const select = document.getElementById("termCategory");
-
-    if (!select) return;
-
-    const currentValue = select.value;
-
-    select.innerHTML = `
-        <option value="">Kategorie auswählen</option>
-        ${categories.map(category => {
-            const name = getCategoryName(category);
-
-            return `
-                <option value="${escapeHTML(name)}">
-                    ${escapeHTML(name)}
-                </option>
-            `;
-        }).join("")}
-    `;
-
-    if (currentValue) {
-        select.value = currentValue;
-    }
-}
-
-
 
 function renderCategorySelect() {
     const select = document.getElementById("termCategory");
@@ -829,7 +803,7 @@ function renderCategorySelect() {
     select.innerHTML = `
         <option value="">Kategorie auswählen</option>
         ${categories.map(category => `
-            <option value="${escapeHTML(category.id)}">
+            <option value="${escapeHTML(String(category.id))}">
                 ${escapeHTML(category.name || "Unbenannte Kategorie")}
             </option>
         `).join("")}
@@ -840,71 +814,85 @@ function renderCategorySelect() {
     }
 }
 
-function renderCategories() {
-    const container = document.getElementById("categoryList");
-    if (!container) return;
 
-    container.innerHTML = `
-        <button class="category-item ${currentCategory === "Alle" ? "active" : ""}"
-                onclick="showAll()">
+// =============================================
+// KATEGORIEN ANZEIGEN
+// =============================================
+
+function renderCategories() {
+    const containers = [
+        document.getElementById("categoryList"),
+        document.getElementById("categories")
+    ].filter(Boolean);
+
+    if (containers.length === 0) return;
+
+    const categoryHTML = `
+        <button
+            class="category-item category ${String(currentCategory) === "Alle" ? "active" : ""}"
+            data-category-all="true">
             Alle Begriffe
             <span>${terms.length}</span>
         </button>
+
         ${categories.map(category => {
+            const categoryId = String(category.id);
+
             const count = terms.filter(term =>
-                String(term.category_id) === String(category.id) ||
-                String(term.categories?.id) === String(category.id)
+                String(term.category_id) === categoryId ||
+                String(term.categories?.id) === categoryId ||
+                getTermCategory(term) === String(category.name)
             ).length;
 
             return `
-                <button class="category-item ${String(currentCategory) === String(category.id) ? "active" : ""}"
-                        onclick="selectCategory('${String(category.id).replace(/'/g, "\\'")}')">
+                <button
+                    class="category-item category ${String(currentCategory) === categoryId ? "active" : ""}"
+                    data-category-id="${escapeHTML(categoryId)}">
                     ${escapeHTML(category.name || "Unbenannte Kategorie")}
                     <span>${count}</span>
                 </button>
             `;
         }).join("")}
     `;
+
+    containers.forEach(container => {
+        container.innerHTML = categoryHTML;
+
+        container.querySelectorAll("[data-category-id]").forEach(button => {
+            button.addEventListener("click", () => {
+                selectCategory(button.dataset.categoryId);
+            });
+        });
+
+        container.querySelectorAll("[data-category-all]").forEach(button => {
+            button.addEventListener("click", showAll);
+        });
+    });
 }
+
+
+// =============================================
+// KATEGORIE AUSWÄHLEN
+// =============================================
 
 function selectCategory(categoryId) {
     currentCategory = String(categoryId);
+
     renderCategories();
     renderTerms();
 }
+
+
+// =============================================
+// ALLE BEGRIFFE ANZEIGEN
+// =============================================
 
 function showAll() {
     currentCategory = "Alle";
+
     renderCategories();
     renderTerms();
 }
-
-
-function renderCategories() {
-    const container = document.getElementById("categories");
-    if (!container) return;
-
-    container.innerHTML = `
-        <button class="category ${currentCategory === "Alle" ? "active" : ""}"
-            onclick="selectCategory('Alle')">
-            Alle Begriffe
-        </button>
-
-        ${categories.map(category => {
-            const name = getCategoryName(category);
-
-            return `
-                <button
-                    class="category ${currentCategory === name ? "active" : ""}"
-                    onclick="selectCategory(${JSON.stringify(name).replace(/</g, "\\u003c")})">
-                    ${escapeHTML(name)}
-                </button>
-            `;
-        }).join("")}
-    `;
-}
-
-
 
 
 // =============================================
@@ -923,13 +911,8 @@ async function loadData() {
                 .order("term")
         ]);
 
-        if (catResult.error) {
-            throw catResult.error;
-        }
-
-        if (termResult.error) {
-            throw termResult.error;
-        }
+        if (catResult.error) throw catResult.error;
+        if (termResult.error) throw termResult.error;
 
         categories = catResult.data || [];
         terms = termResult.data || [];
@@ -967,16 +950,11 @@ async function loadData() {
 
 
 // =============================================
-// ENDE KATEGORIEN UND WÖRTERBUCH
-// =============================================
-
-// =============================================
 // BEGRIFFE ANZEIGEN
 // =============================================
 
 function renderTerms() {
     const grid = document.getElementById("termGrid");
-
     if (!grid) return;
 
     const searchValue = (
@@ -987,11 +965,20 @@ function renderTerms() {
         document.getElementById("sort")?.value || "az";
 
     let filtered = terms.filter(term => {
-        const category = getTermCategory(term);
+        const categoryName = getTermCategory(term);
+
+        const selectedCategory = categories.find(
+            category => String(category.id) === String(currentCategory)
+        );
 
         const matchesCategory =
             currentCategory === "Alle" ||
-            category === currentCategory;
+            String(term.category_id) === String(currentCategory) ||
+            String(term.categories?.id) === String(currentCategory) ||
+            (
+                selectedCategory &&
+                categoryName === String(selectedCategory.name)
+            );
 
         const matchesSearch =
             String(term.term || "").toLowerCase().includes(searchValue) ||
@@ -1020,9 +1007,7 @@ function renderTerms() {
         const category = getTermCategory(term);
 
         return `
-            <article class="term"
-                onclick="openTerm('${String(term.id).replace(/'/g, "\\'")}')">
-
+            <article class="term" data-term-id="${escapeHTML(String(term.id))}">
                 <h3>${escapeHTML(term.term)}</h3>
 
                 <p>
@@ -1035,34 +1020,67 @@ function renderTerms() {
             </article>
         `;
     }).join("");
+
+    grid.querySelectorAll("[data-term-id]").forEach(element => {
+        element.addEventListener("click", () => {
+            openTerm(element.dataset.termId);
+        });
+    });
 }
 
 
 // =============================================
-// BEGRIFF ANZEIGEN
+// EINZELNEN BEGRIFF ANZEIGEN
 // =============================================
 
 async function openTerm(termId) {
-    const term = terms.find(item => String(item.id) === String(termId));
+    const term = terms.find(
+        item => String(item.id) === String(termId)
+    );
+
     if (!term) return;
 
     const category = getTermCategory(term);
     const detail = document.getElementById("termDetail");
+    const overlay = document.getElementById("termOverlay");
+
+    if (!detail || !overlay) return;
 
     detail.innerHTML = `
         <h2>${escapeHTML(term.term)}</h2>
         <span class="tag">${escapeHTML(category)}</span>
         <p>${escapeHTML(term.explanation || "Keine Erklärung vorhanden.")}</p>
-        <div id="termMedia"><p class="game-status">Medien werden geladen ...</p></div>
+        <div id="termMedia">
+            <p class="game-status">Medien werden geladen ...</p>
+        </div>
+
         ${isAdmin ? `
             <div class="admin-actions">
-                <button onclick="editTerm('${term.id}')">Bearbeiten</button>
-                <button class="secondary" onclick="deleteTerm('${term.id}')">Löschen</button>
+                <button data-edit-term="${escapeHTML(String(term.id))}">
+                    Bearbeiten
+                </button>
+                <button class="secondary" data-delete-term="${escapeHTML(String(term.id))}">
+                    Löschen
+                </button>
             </div>
         ` : ""}
     `;
 
-    document.getElementById("termOverlay").style.display = "flex";
+    overlay.style.display = "flex";
+
+    const editButton = detail.querySelector("[data-edit-term]");
+    if (editButton) {
+        editButton.addEventListener("click", () => {
+            editTerm(editButton.dataset.editTerm);
+        });
+    }
+
+    const deleteButton = detail.querySelector("[data-delete-term]");
+    if (deleteButton) {
+        deleteButton.addEventListener("click", () => {
+            deleteTerm(deleteButton.dataset.deleteTerm);
+        });
+    }
 
     try {
         const { data, error } = await db
@@ -1082,14 +1100,29 @@ async function openTerm(termId) {
 
         mediaContainer.innerHTML = data.map(media => {
             const url = escapeHTML(media.url || media.file_url || "");
-            const type = String(media.media_type || media.type || "").toLowerCase();
+            const type = String(
+                media.media_type || media.type || ""
+            ).toLowerCase();
 
             if (type.includes("image") || type.includes("bild")) {
-                return `<img class="media-image" src="${url}" alt="Bild zu ${escapeHTML(term.term)}">`;
+                return `
+                    <img
+                        class="media-image"
+                        src="${url}"
+                        alt="Bild zu ${escapeHTML(term.term)}">
+                `;
             }
 
-            if (type.includes("audio") || type.includes("voice") || type.includes("sprach")) {
-                return `<audio controls style="width:100%;margin:12px 0"><source src="${url}"></audio>`;
+            if (
+                type.includes("audio") ||
+                type.includes("voice") ||
+                type.includes("sprach")
+            ) {
+                return `
+                    <audio controls style="width:100%;margin:12px 0">
+                        <source src="${url}">
+                    </audio>
+                `;
             }
 
             return "";
@@ -1097,15 +1130,24 @@ async function openTerm(termId) {
 
     } catch (error) {
         console.error("Medien konnten nicht geladen werden:", error);
+
         const mediaContainer = document.getElementById("termMedia");
         if (mediaContainer) mediaContainer.innerHTML = "";
     }
 }
 
-function closeTerm() {
-    document.getElementById("termOverlay").style.display = "none";
-}
 
+// =============================================
+// BEGRIFF-DETAILS SCHLIESSEN
+// =============================================
+
+function closeTerm() {
+    const overlay = document.getElementById("termOverlay");
+
+    if (overlay) {
+        overlay.style.display = "none";
+    }
+}
 
 // =============================================
 // NAVIGATION
