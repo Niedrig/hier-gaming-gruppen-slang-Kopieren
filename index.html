@@ -615,21 +615,67 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 <div id="playerAuthOverlay" class="overlay" onclick="if(event.target===this)closePlayerAuth()">
   <div class="modal player-auth-modal">
     <button class="close" onclick="closePlayerAuth()">✕</button>
+
     <h2 id="playerAuthTitle">Spieler-Anmeldung</h2>
+
     <div class="auth-tabs">
-      <button id="authLoginTab" class="cardtab active" onclick="setPlayerAuthMode('login')">Anmelden</button>
-      <button id="authRegisterTab" class="cardtab" onclick="setPlayerAuthMode('register')">Registrieren</button>
+      <button id="authLoginTab" class="cardtab active" onclick="setPlayerAuthMode('login')">
+        Anmelden
+      </button>
+
+      <button id="authRegisterTab" class="cardtab" onclick="setPlayerAuthMode('register')">
+        Registrieren
+      </button>
     </div>
+
     <div id="playerRegisterFields" style="display:none">
       <label>Benutzername</label>
-      <input id="playerUsernameInput" class="search" maxlength="20" placeholder="3–20 Zeichen: Buchstaben, Zahlen, _">
+      <input
+        id="playerUsernameInput"
+        class="search"
+        maxlength="20"
+        placeholder="3–20 Zeichen: Buchstaben, Zahlen, _"
+      >
     </div>
+
     <label>E-Mail-Adresse</label>
-    <input id="playerEmailInput" type="email" class="search" placeholder="deine@email.de">
+    <input
+      id="playerEmailInput"
+      type="email"
+      class="search"
+      placeholder="deine@email.de"
+    >
+
     <label>Passwort</label>
-    <input id="playerPasswordInput" type="password" class="search" placeholder="Mindestens 6 Zeichen">
-    <button id="playerAuthSubmit" onclick="submitPlayerAuth()">Anmelden</button>
-    <button id="playerResetButton" class="secondary" style="margin-left:6px" onclick="sendPasswordReset()">Passwort vergessen?</button>
+    <input
+      id="playerPasswordInput"
+      type="password"
+      class="search"
+      placeholder="Mindestens 6 Zeichen"
+    >
+
+    <button id="playerAuthSubmit" onclick="submitPlayerAuth()">
+      Anmelden
+    </button>
+
+    <button
+      id="playerResetButton"
+      class="secondary"
+      style="margin-left:6px"
+      onclick="sendPasswordReset()"
+    >
+      Passwort vergessen?
+    </button>
+
+    <button
+      id="playerResendButton"
+      class="secondary"
+      style="margin-top:10px;width:100%"
+      onclick="resendConfirmationEmail()"
+    >
+      Bestätigungs-E-Mail erneut senden
+    </button>
+
     <p id="playerAuthMessage" class="game-status"></p>
   </div>
 </div>
@@ -2310,7 +2356,56 @@ async function submitPlayerAuth() {
 // =============================================
 // ENDE REGISTRIERUNG / ANMELDUNG
 // =============================================
+// =============================================
+// BESTÄTIGUNGS-E-MAIL ERNEUT SENDEN
+// =============================================
 
+async function resendConfirmationEmail() {
+    const email = document.getElementById("playerEmailInput").value.trim();
+
+    if (!email) {
+        showMessage(
+            "playerAuthMessage",
+            "Bitte zuerst deine E-Mail-Adresse eingeben.",
+            "#ff8585"
+        );
+        return;
+    }
+
+    const button = document.getElementById("playerResendButton");
+
+    button.disabled = true;
+    button.textContent = "Wird gesendet ...";
+
+    try {
+        const { error } = await db.auth.resend({
+            type: "signup",
+            email: email,
+            options: {
+                emailRedirectTo: "https://niedrig.github.io/hier-gaming-gruppen-slang-Kopieren/"
+            }
+        });
+
+        if (error) throw error;
+
+        showMessage(
+            "playerAuthMessage",
+            "Eine neue Bestätigungs-E-Mail wurde angefordert. Bitte überprüfe dein Postfach.",
+            "#6ee7a1"
+        );
+
+    } catch (error) {
+        showMessage(
+            "playerAuthMessage",
+            error.message || "Die Bestätigungs-E-Mail konnte nicht erneut gesendet werden.",
+            "#ff8585"
+        );
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Bestätigungs-E-Mail erneut senden";
+    }
+}
 // =============================================
 // PASSWORT ZURÜCKSETZEN
 // =============================================
