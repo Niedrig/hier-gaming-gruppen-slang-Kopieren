@@ -1029,6 +1029,7 @@ function renderTerms() {
 }
 
 
+
 // =============================================
 // EINZELNEN BEGRIFF ANZEIGEN
 // =============================================
@@ -1050,8 +1051,9 @@ async function openTerm(termId) {
         <h2>${escapeHTML(term.term)}</h2>
         <span class="tag">${escapeHTML(category)}</span>
         <p>${escapeHTML(term.explanation || "Keine Erklärung vorhanden.")}</p>
+
         <div id="termMedia">
-            <p class="game-status">Medien werden geladen ...</p>
+            <p class="game-status">Bilder und Sprachnachrichten werden geladen ...</p>
         </div>
 
         ${isAdmin ? `
@@ -1059,6 +1061,7 @@ async function openTerm(termId) {
                 <button data-edit-term="${escapeHTML(String(term.id))}">
                     Bearbeiten
                 </button>
+
                 <button class="secondary" data-delete-term="${escapeHTML(String(term.id))}">
                     Löschen
                 </button>
@@ -1069,6 +1072,7 @@ async function openTerm(termId) {
     overlay.style.display = "flex";
 
     const editButton = detail.querySelector("[data-edit-term]");
+
     if (editButton) {
         editButton.addEventListener("click", () => {
             editTerm(editButton.dataset.editTerm);
@@ -1076,6 +1080,7 @@ async function openTerm(termId) {
     }
 
     const deleteButton = detail.querySelector("[data-delete-term]");
+
     if (deleteButton) {
         deleteButton.addEventListener("click", () => {
             deleteTerm(deleteButton.dataset.deleteTerm);
@@ -1083,56 +1088,122 @@ async function openTerm(termId) {
     }
 
     try {
+        // Medien aus Supabase-Datenbank laden
         const { data, error } = await db
             .from("term_media")
             .select("*")
-            .eq("term_id", term.id);
+            .eq("term_id", term.id)
+            .order("created_at", { ascending: true });
 
-        if (error) throw error;
+        if (error) {
+            throw error;
+        }
 
         const mediaContainer = document.getElementById("termMedia");
+
         if (!mediaContainer) return;
 
-        if (!data || !data.length) {
-            mediaContainer.innerHTML = "";
+        if (!data || data.length === 0) {
+            mediaContainer.innerHTML = `
+                <p class="game-status">Für diesen Begriff sind keine Medien gespeichert.</p>
+            `;
             return;
         }
 
-        mediaContainer.innerHTML = data.map(media => {
-            const url = escapeHTML(media.url || media.file_url || "");
+        // Bilder und Sprachnachrichten anzeigen
+        const mediaHTML = data.map(media => {
+            const filePath = media.file_path;
+
+            if (!filePath) {
+                console.warn("Medieneintrag ohne file_path:", media);
+                return "";
+            }
+
             const type = String(
-                media.media_type || media.type || ""
+                media.media_type || ""
             ).toLowerCase();
 
-            if (type.includes("image") || type.includes("bild")) {
-                return `
-                    <img
-                        class="media-image"
-                        src="${url}"
-                        alt="Bild zu ${escapeHTML(term.term)}">
+            let bucket = "";
+            let mediaElement = "";
+
+            // Bilder
+            if (
+                type.includes("image") ||
+                type.includes("bild")
+            ) {
+                bucket = "duden-images";
+
+                const { data: publicData } = db.storage
+                    .from(bucket)
+                    .getPublicUrl(filePath);
+
+                const url = escapeHTML(publicData.publicUrl);
+
+                mediaElement = `
+                    <div class="term-media-item">
+                        <img
+                            class="media-image"
+                            src="${url}"
+                            alt="${escapeHTML(media.caption || term.term)}"
+                            loading="lazy"
+                            onerror="this.outerHTML='<p class=\\'game-status\\'>Bild konnte nicht geladen werden.</p>'">
+                        ${media.caption ? `
+                            <p class="media-caption">${escapeHTML(media.caption)}</p>
+                        ` : ""}
+                    </div>
                 `;
             }
 
-            if (
+            // Sprachnachrichten und Audiodateien
+            else if (
                 type.includes("audio") ||
                 type.includes("voice") ||
                 type.includes("sprach")
             ) {
-                return `
-                    <audio controls style="width:100%;margin:12px 0">
-                        <source src="${url}">
-                    </audio>
+                bucket = "duden-audio";
+
+                const { data: publicData } = db.storage
+                    .from(bucket)
+                    .getPublicUrl(filePath);
+
+                const url = escapeHTML(publicData.publicUrl);
+
+                mediaElement = `
+                    <div class="term-media-item">
+                        <audio
+                            controls
+                            preload="none"
+                            style="width:100%;margin:12px 0">
+                            <source src="${url}">
+                            Dein Browser unterstützt keine Audio-Wiedergabe.
+                        </audio>
+
+                        ${media.caption ? `
+                            <p class="media-caption">${escapeHTML(media.caption)}</p>
+                        ` : ""}
+                    </div>
                 `;
             }
 
-            return "";
+            return mediaElement;
         }).join("");
+
+        mediaContainer.innerHTML = mediaHTML || `
+            <p class="game-status">Keine unterstützten Medien gefunden.</p>
+        `;
 
     } catch (error) {
         console.error("Medien konnten nicht geladen werden:", error);
 
         const mediaContainer = document.getElementById("termMedia");
-        if (mediaContainer) mediaContainer.innerHTML = "";
+
+        if (mediaContainer) {
+            mediaContainer.innerHTML = `
+                <p class="game-status">
+                    Medien konnten nicht geladen werden.
+                </p>
+            `;
+        }
     }
 }
 
@@ -1140,6 +1211,15 @@ async function openTerm(termId) {
 // =============================================
 // BEGRIFF-DETAILS SCHLIESSEN
 // =============================================
+
+function closeTerm() {
+    const overlay = document.getElementById("termOverlay");
+
+    if (overlay) {
+        overlay.style.display = "none";
+    }
+}
+
 
 function closeTerm() {
     const overlay = document.getElementById("termOverlay");
