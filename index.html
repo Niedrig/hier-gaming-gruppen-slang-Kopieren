@@ -2431,8 +2431,7 @@ function renderPlayerBoosters() {
     }
 
     container.innerHTML = playerBoosters.map(booster => {
-        const name = boosterNames[booster.booster_type] || booster.booster_type || "Booster";
-
+        const name = boosterNames[booster.booster_type_id] || booster.booster_type_id || "Booster";
         return `
             <div class="booster-inventory-item">
                 <div>
