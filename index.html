@@ -254,6 +254,7 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 .arena-panel{background:var(--panel2);border:1px solid var(--border);border-radius:13px;padding:16px}
 .arena-panel h4{margin:0 0 10px}.arena-panel input,.arena-panel select{width:100%;margin:7px 0;padding:11px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px}
 .arena-list{display:grid;gap:8px;margin-top:12px}.arena-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:9px}.arena-row small{display:block;color:var(--muted)}
+.arena-deck-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:16px;margin-top:14px}.arena-deck-library,.arena-deck-current{background:#11131b;border:1px solid #373449;border-radius:14px;padding:14px;min-width:0}.arena-deck-toolbar{display:grid;grid-template-columns:1fr 160px;gap:8px}.arena-deck-toolbar input,.arena-deck-toolbar select{width:100%;min-width:0}.arena-card-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;max-height:650px;overflow:auto;padding:3px;margin-top:12px}.arena-pick-card{position:relative;text-align:left;min-height:145px;padding:12px;background:linear-gradient(145deg,#28233d,#171923 70%);border:1px solid #55476e;border-radius:12px;color:#fff;white-space:normal}.arena-pick-card:disabled{opacity:.42;filter:grayscale(.7)}.arena-pick-card strong,.arena-pick-card small{display:block}.arena-pick-card small{color:#c1b9d5;margin-top:6px;line-height:1.45}.arena-pick-card .pick-stats{display:flex;gap:10px;margin-top:9px;font-size:12px}.arena-pick-card .pick-add{display:block;margin-top:10px;color:#c4a7ff;font-size:12px;font-weight:bold}.arena-deck-slots{display:grid;gap:7px;margin-top:12px}.arena-slot{display:flex;align-items:center;gap:9px;padding:9px;background:#1a1b27;border:1px solid #363547;border-radius:9px;min-height:51px}.arena-slot-number{width:25px;height:25px;display:grid;place-items:center;background:#302747;border-radius:7px;color:#d9c8ff;font-size:12px;flex-shrink:0}.arena-slot-info{flex:1;min-width:0}.arena-slot-info strong,.arena-slot-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.arena-slot-info small{color:var(--muted);font-size:11px}.arena-slot button{padding:7px 10px}.arena-deck-summary{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding:11px;background:#211b31;border-radius:9px}.arena-deck-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.arena-filter-note{font-size:12px;color:var(--muted);margin:8px 0}.arena-toolbar-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.arena-toolbar-actions button{flex:1}@media(max-width:850px){.arena-deck-layout{grid-template-columns:1fr}.arena-card-list{max-height:460px}}
 .arena-battle{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.arena-side{padding:14px;border-radius:12px;background:var(--panel2);border:1px solid var(--border)}.arena-hp{height:12px;background:#451f2a;border-radius:10px;overflow:hidden;margin:8px 0}.arena-hp span{display:block;height:100%;background:#48c78e;transition:width .25s}.arena-hand{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:12px 0}.arena-hand button{min-height:110px;text-align:left;background:linear-gradient(145deg,#38285a,#202333);border:1px solid #8065b4}.arena-hand button:disabled{opacity:.45;cursor:not-allowed}.arena-log{max-height:180px;overflow:auto;background:#11131a;border-radius:9px;padding:12px;color:#c9c6d5;font-size:13px;line-height:1.6}.arena-note{font-size:12px;color:var(--muted);line-height:1.5}
 @media(max-width:600px){.arena-battle{grid-template-columns:1fr}}
 
@@ -530,13 +531,33 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
           <h3>⚔️ Duden-Arena</h3>
           <p class="game-status">Baue dein Deck und kämpfe gegen die Computergegner. Du kannst außerdem PvP-Herausforderungen an andere registrierte Spieler senden.</p>
           <div class="arena-grid">
-            <div class="arena-panel">
-              <h4>🃏 Deckbau</h4>
-              <label for="arenaDeckName">Deckname</label><input id="arenaDeckName" maxlength="30" value="Mein erstes Deck" placeholder="Deckname">
-              <label for="arenaDeckSelect">Gespeichertes Deck</label><select id="arenaDeckSelect"><option value="">Decks werden geladen ...</option></select>
-              <div class="arena-row"><span id="arenaDeckCount">0 / 8 Karten ausgewählt</span><button class="secondary" onclick="arenaSaveDeck()">Deck speichern</button></div>
-              <div id="arenaDeckCards" class="arena-list"></div>
-              <p class="arena-note">Ein Deck benötigt 8 Karten. Doppelte Karten sind erlaubt, sofern du mehrere Exemplare besitzt.</p>
+            <div class="arena-panel" style="grid-column:1/-1">
+              <h4>🃏 Deck-Editor</h4>
+              <p class="arena-note">Stelle ein vollständiges Deck aus genau 20 Karten zusammen. Du kannst nur Karten einsetzen, die du tatsächlich besitzt. Mehrere Exemplare desselben Begriffs sind erlaubt, wenn sie als getrennte Karten in deiner Sammlung liegen.</p>
+              <div class="arena-toolbar-actions">
+                <button class="secondary" onclick="arenaNewDeck()">＋ Neues Deck</button>
+                <button class="secondary" onclick="arenaDeleteDeck()">Deck löschen</button>
+              </div>
+              <div class="arena-deck-layout">
+                <div class="arena-deck-library">
+                  <h4>📚 Deine Sammlung <span id="arenaCollectionCount" class="arena-note"></span></h4>
+                  <div class="arena-deck-toolbar">
+                    <input id="arenaCardSearch" placeholder="Karte suchen ..." oninput="arenaRenderDeckBuilder()">
+                    <select id="arenaRarityFilter" onchange="arenaRenderDeckBuilder()"><option value="">Alle Seltenheiten</option><option>Gewöhnlich</option><option>Ungewöhnlich</option><option>Selten</option><option>Episch</option><option>Legendär</option><option>Mythisch</option><option>Unerreicht</option></select>
+                  </div>
+                  <p class="arena-filter-note">Klicke auf eine Karte, um genau dieses Exemplar deinem Deck hinzuzufügen.</p>
+                  <div id="arenaCardLibrary" class="arena-card-list"></div>
+                </div>
+                <div class="arena-deck-current">
+                  <h4>⚔️ Dein Deck</h4>
+                  <label for="arenaDeckName">Deckname</label><input id="arenaDeckName" maxlength="30" value="Mein erstes Deck" placeholder="Deckname">
+                  <label for="arenaDeckSelect">Gespeicherte Decks</label><select id="arenaDeckSelect" onchange="arenaLoadDeck(this.value)"><option value="">Neues Deck</option></select>
+                  <div class="arena-deck-summary"><strong id="arenaDeckCount">0 / 20 Karten</strong><span id="arenaDeckValidation">Noch nicht kampfbereit</span></div>
+                  <div id="arenaDeckCards" class="arena-deck-slots"></div>
+                  <div class="arena-deck-actions"><button onclick="arenaSaveDeck()">Deck speichern</button><button class="secondary" onclick="arenaSetActiveDeck()">Als aktiv festlegen</button></div>
+                  <p class="arena-note">Für PvE und PvP brauchst du ein gespeichertes Deck mit 20 Karten.</p>
+                </div>
+              </div>
             </div>
             <div class="arena-panel">
               <h4>🤖 PvE – Computergegner</h4>
@@ -3079,6 +3100,8 @@ restorePlayerSession();
 let arenaDecks = [];
 let arenaSelectedIds = [];
 let arenaBattle = null;
+const ARENA_DECK_SIZE = 20;
+let arenaDeckDirty = false;
 
 function arenaCard(playerCard) {
     const c = getCardData(playerCard);
@@ -3094,6 +3117,10 @@ function arenaCard(playerCard) {
     };
 }
 
+function arenaEscape(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+
 async function arenaLoadDecks() {
     if (!currentPlayer) return;
     try {
@@ -3101,10 +3128,11 @@ async function arenaLoadDecks() {
         if (error) throw error;
         arenaDecks = data || [];
         const select = document.getElementById("arenaDeckSelect");
-        select.innerHTML = '<option value="">Neues Deck</option>' + arenaDecks.map(d => `<option value="${escapeHTML(d.id)}">${escapeHTML(d.deck_name || "Deck")}${d.is_active ? " (Aktiv)" : ""}</option>`).join("");
-        const active = arenaDecks.find(d => d.is_active);
-        if (active) { select.value = active.id; await arenaLoadDeck(active.id); }
-        else arenaRenderDeckBuilder();
+        const previous = select.value;
+        select.innerHTML = '<option value="">Neues Deck</option>' + arenaDecks.map(d => `<option value="${arenaEscape(d.id)}">${arenaEscape(d.deck_name || "Deck")}${d.is_active ? " · Aktiv" : ""}</option>`).join("");
+        const preferred = arenaDecks.find(d => d.id === previous) || arenaDecks.find(d => d.is_active);
+        if (preferred) { select.value = preferred.id; await arenaLoadDeck(preferred.id); }
+        else { arenaSelectedIds = []; arenaRenderDeckBuilder(); }
     } catch (e) {
         console.error("Decks laden:", e);
         showMessage("arenaPveStatus", "Decks konnten nicht geladen werden: " + e.message, "#ff8585");
@@ -3112,69 +3140,142 @@ async function arenaLoadDecks() {
 }
 
 async function arenaLoadDeck(deckId) {
-    if (!deckId) { arenaSelectedIds = []; arenaRenderDeckBuilder(); return; }
+    if (!deckId) {
+        arenaSelectedIds = [];
+        document.getElementById("arenaDeckName").value = "Mein erstes Deck";
+        arenaDeckDirty = false;
+        arenaRenderDeckBuilder();
+        return;
+    }
     try {
         const { data, error } = await db.from("player_deck_cards").select("player_card_id,slot").eq("deck_id", deckId).order("slot", { ascending: true });
         if (error) throw error;
         arenaSelectedIds = (data || []).map(x => x.player_card_id).filter(id => playerCards.some(c => c.id === id));
         const deck = arenaDecks.find(d => d.id === deckId);
         if (deck) document.getElementById("arenaDeckName").value = deck.deck_name || "Mein Deck";
+        arenaDeckDirty = false;
         arenaRenderDeckBuilder();
     } catch (e) { showMessage("arenaPveStatus", "Deckinhalt konnte nicht geladen werden: " + e.message, "#ff8585"); }
 }
 
+function arenaNewDeck() {
+    document.getElementById("arenaDeckSelect").value = "";
+    document.getElementById("arenaDeckName").value = "Neues Deck";
+    arenaSelectedIds = [];
+    arenaDeckDirty = false;
+    arenaRenderDeckBuilder();
+}
+
 function arenaRenderDeckBuilder() {
-    const box = document.getElementById("arenaDeckCards");
-    if (!box) return;
-    document.getElementById("arenaDeckCount").textContent = `${arenaSelectedIds.length} / 8 Karten ausgewählt`;
+    const slots = document.getElementById("arenaDeckCards");
+    const library = document.getElementById("arenaCardLibrary");
+    if (!slots || !library) return;
     const selected = arenaSelectedIds.map(id => playerCards.find(c => c.id === id)).filter(Boolean);
-    const available = playerCards.filter(c => !arenaSelectedIds.includes(c.id));
-    box.innerHTML = `<strong>Im Deck (${selected.length})</strong>` +
-        (selected.length ? selected.map(c => `<div class="arena-row"><span>${escapeHTML(getCardName(getCardData(c)))}</span><button class="secondary" onclick="arenaRemoveCard('${c.id}')">Entfernen</button></div>`).join("") : '<p class="arena-note">Noch keine Karten ausgewählt.</p>') +
-        '<strong style="margin-top:10px">Verfügbare Karten</strong>' +
-        (available.length ? available.map(c => `<div class="arena-row"><span>${escapeHTML(getCardName(getCardData(c)))}<small>⚔ ${Number(getCardData(c).attack || 0)} · 🛡 ${Number(getCardData(c).defense || 0)} · ${escapeHTML(getCardData(c).rarity || "Gewöhnlich")}</small></span><button ${arenaSelectedIds.length >= 8 ? "disabled" : ""} onclick="arenaAddCard('${c.id}')">Hinzufügen</button></div>`).join("") : '<p class="arena-note">Keine weiteren Karten verfügbar.</p>');
+    const count = document.getElementById("arenaDeckCount");
+    count.textContent = `${selected.length} / ${ARENA_DECK_SIZE} Karten`;
+    const valid = selected.length === ARENA_DECK_SIZE;
+    document.getElementById("arenaDeckValidation").textContent = valid ? "✓ Kampfbereit" : `${ARENA_DECK_SIZE-selected.length} fehlen`;
+    document.getElementById("arenaDeckValidation").style.color = valid ? "#70e0a1" : "#e8bd70";
+    document.getElementById("arenaCollectionCount").textContent = `(${playerCards.length} Karten)`;
+    slots.innerHTML = Array.from({length:ARENA_DECK_SIZE}, (_,i) => {
+        const card = selected[i];
+        if (!card) return `<div class="arena-slot"><span class="arena-slot-number">${i+1}</span><div class="arena-slot-info"><strong>Freier Kartenplatz</strong><small>Wähle links eine Karte aus</small></div></div>`;
+        const d = getCardData(card);
+        return `<div class="arena-slot"><span class="arena-slot-number">${i+1}</span><div class="arena-slot-info"><strong>${arenaEscape(getCardName(d))}</strong><small>${arenaEscape(d.rarity || "Gewöhnlich")} · ⚡ ${Number(d.energy_cost||1)} · ⚔ ${Number(d.attack||0)} · 🛡 ${Number(d.defense||0)}</small></div><button class="secondary" onclick="arenaRemoveCard('${arenaEscape(card.id)}')" title="Entfernen">✕</button></div>`;
+    }).join("");
+
+    const query = (document.getElementById("arenaCardSearch")?.value || "").trim().toLowerCase();
+    const rarity = document.getElementById("arenaRarityFilter")?.value || "";
+    const available = playerCards.filter(c => {
+        const d = getCardData(c);
+        const name = getCardName(d).toLowerCase();
+        const definition = getCardDefinition(d).toLowerCase();
+        return !arenaSelectedIds.includes(c.id) && (!query || name.includes(query) || definition.includes(query)) && (!rarity || String(d.rarity || "Gewöhnlich").toLowerCase().includes(rarity.toLowerCase()));
+    });
+    library.innerHTML = available.length ? available.map(c => {
+        const d = getCardData(c);
+        return `<button class="arena-pick-card" onclick="arenaAddCard('${arenaEscape(c.id)}')" ${selected.length>=ARENA_DECK_SIZE?'disabled':''}><strong>${arenaEscape(getCardName(d))}</strong><small>${arenaEscape(d.rarity || "Gewöhnlich")} · ${arenaEscape(d.category || "Karte")}</small><div class="pick-stats"><span>⚡ ${Number(d.energy_cost||1)}</span><span>⚔ ${Number(d.attack||0)}</span><span>🛡 ${Number(d.defense||0)}</span></div><span class="pick-add">＋ Zum Deck hinzufügen</span></button>`;
+    }).join("") : '<p class="arena-note">Keine passenden, noch nicht eingesetzten Karten gefunden.</p>';
 }
 
 function arenaAddCard(id) {
-    if (arenaSelectedIds.length >= 8 || arenaSelectedIds.includes(id)) return;
-    arenaSelectedIds.push(id); arenaRenderDeckBuilder();
+    if (arenaSelectedIds.length >= ARENA_DECK_SIZE || arenaSelectedIds.includes(id)) return;
+    if (!playerCards.some(c => c.id === id)) return;
+    arenaSelectedIds.push(id);
+    arenaDeckDirty = true;
+    arenaRenderDeckBuilder();
 }
-function arenaRemoveCard(id) { arenaSelectedIds = arenaSelectedIds.filter(x => x !== id); arenaRenderDeckBuilder(); }
+function arenaRemoveCard(id) {
+    arenaSelectedIds = arenaSelectedIds.filter(x => x !== id);
+    arenaDeckDirty = true;
+    arenaRenderDeckBuilder();
+}
 
 async function arenaSaveDeck() {
     if (!currentPlayer) return openPlayerAuth();
-    if (arenaSelectedIds.length !== 8) return alert("Bitte wähle genau 8 Karten für dein Deck aus.");
+    if (arenaSelectedIds.length !== ARENA_DECK_SIZE) return alert(`Bitte wähle genau ${ARENA_DECK_SIZE} Karten aus. Aktuell: ${arenaSelectedIds.length}.`);
+    if (new Set(arenaSelectedIds).size !== arenaSelectedIds.length) return alert("Jedes ausgewählte Exemplar kann nur einmal in diesem Deck liegen. Für doppelte Begriffe brauchst du zwei getrennte Exemplare in deiner Sammlung.");
     const name = document.getElementById("arenaDeckName").value.trim().slice(0,30) || "Mein Deck";
     const chosenId = document.getElementById("arenaDeckSelect").value;
     try {
         let deckId = chosenId;
         if (deckId) {
-            const { error } = await db.from("player_decks").update({ deck_name:name, is_active:true }).eq("id",deckId).eq("user_id",currentPlayer.id);
+            const { error } = await db.from("player_decks").update({ deck_name:name }).eq("id",deckId).eq("user_id",currentPlayer.id);
             if (error) throw error;
             const { error: deleteError } = await db.from("player_deck_cards").delete().eq("deck_id",deckId);
             if (deleteError) throw deleteError;
         } else {
-            const { data, error } = await db.from("player_decks").insert({ user_id:currentPlayer.id, deck_name:name, is_active:true }).select().single();
+            const { data, error } = await db.from("player_decks").insert({ user_id:currentPlayer.id, deck_name:name, is_active:false }).select().single();
             if (error) throw error;
             deckId = data.id;
+            document.getElementById("arenaDeckSelect").value = deckId;
         }
         const rows = arenaSelectedIds.map((id,index) => ({ deck_id:deckId, player_card_id:id, slot:index+1 }));
         const { error: insertError } = await db.from("player_deck_cards").insert(rows);
         if (insertError) throw insertError;
-        const { error: deactivateError } = await db.from("player_decks").update({ is_active:false }).eq("user_id",currentPlayer.id).neq("id",deckId);
-        if (deactivateError) throw deactivateError;
-        showMessage("arenaPveStatus", "Deck gespeichert und aktiviert.", "#6ee7a1");
+        arenaDeckDirty = false;
+        showMessage("arenaPveStatus", "Deck gespeichert. Du kannst es jetzt als aktives Deck festlegen.", "#6ee7a1");
         await arenaLoadDecks();
     } catch (e) { console.error(e); alert("Deck konnte nicht gespeichert werden: " + e.message); }
 }
 
+async function arenaSetActiveDeck() {
+    if (!currentPlayer) return openPlayerAuth();
+    const deckId = document.getElementById("arenaDeckSelect").value;
+    if (!deckId) return alert("Speichere dein Deck zuerst.");
+    if (arenaSelectedIds.length !== ARENA_DECK_SIZE) return alert("Ein aktives Deck muss genau 20 Karten enthalten.");
+    try {
+        const { error: offError } = await db.from("player_decks").update({is_active:false}).eq("user_id",currentPlayer.id);
+        if (offError) throw offError;
+        const { error: onError } = await db.from("player_decks").update({is_active:true}).eq("id",deckId).eq("user_id",currentPlayer.id);
+        if (onError) throw onError;
+        showMessage("arenaPveStatus", "Dieses Deck ist jetzt dein aktives Kampfdeck.", "#6ee7a1");
+        await arenaLoadDecks();
+    } catch (e) { alert("Aktives Deck konnte nicht gesetzt werden: " + e.message); }
+}
+
+async function arenaDeleteDeck() {
+    if (!currentPlayer) return openPlayerAuth();
+    const deckId = document.getElementById("arenaDeckSelect").value;
+    if (!deckId) return alert("Wähle zuerst ein gespeichertes Deck aus.");
+    if (!confirm("Möchtest du dieses Deck wirklich löschen? Deine gesammelten Karten bleiben erhalten.")) return;
+    try {
+        const { error: cardsError } = await db.from("player_deck_cards").delete().eq("deck_id",deckId);
+        if (cardsError) throw cardsError;
+        const { error } = await db.from("player_decks").delete().eq("id",deckId).eq("user_id",currentPlayer.id);
+        if (error) throw error;
+        arenaNewDeck();
+        await arenaLoadDecks();
+    } catch (e) { alert("Deck konnte nicht gelöscht werden: " + e.message); }
+}
+
 function arenaStartPve() {
     if (!currentPlayer) return openPlayerAuth();
-    if (arenaSelectedIds.length !== 8) return alert("Stelle zuerst ein Deck aus genau 8 Karten zusammen und speichere es.");
+    if (arenaSelectedIds.length !== ARENA_DECK_SIZE) return alert("Stelle zuerst ein Deck aus genau 20 Karten zusammen und speichere es.");
     const difficulty = document.getElementById("arenaDifficulty").value;
     const settings = { easy:{hp:25,damage:2,name:"Trainings-Bot"}, normal:{hp:35,damage:4,name:"Arena-Kämpfer"}, hard:{hp:48,damage:6,name:"Meister-Bot"} }[difficulty];
     const cards = arenaSelectedIds.map(id => playerCards.find(c => c.id === id)).filter(Boolean).map(arenaCard);
-    if (cards.length !== 8) return alert("Einige Deckkarten sind nicht mehr in deiner Sammlung.");
+    if (cards.length !== ARENA_DECK_SIZE) return alert("Einige Deckkarten sind nicht mehr in deiner Sammlung.");
     arenaBattle = { playerHp:30, playerMaxHp:30, enemyHp:settings.hp, enemyMaxHp:settings.hp, playerEnergy:3, enemyEnergy:3, enemyDamage:settings.damage, enemyName:settings.name, deck:cards, hand:[], used:[], turn:1, over:false, log:["Der Kampf beginnt! Du bist am Zug."] };
     arenaDrawHand();
     document.getElementById("arenaBattlePanel").style.display = "block";
