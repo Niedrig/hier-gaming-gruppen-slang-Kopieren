@@ -257,6 +257,38 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 .arena-battle{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.arena-side{padding:14px;border-radius:12px;background:var(--panel2);border:1px solid var(--border)}.arena-hp{height:12px;background:#451f2a;border-radius:10px;overflow:hidden;margin:8px 0}.arena-hp span{display:block;height:100%;background:#48c78e;transition:width .25s}.arena-hand{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:12px 0}.arena-hand button{min-height:110px;text-align:left;background:linear-gradient(145deg,#38285a,#202333);border:1px solid #8065b4}.arena-hand button:disabled{opacity:.45;cursor:not-allowed}.arena-log{max-height:180px;overflow:auto;background:#11131a;border-radius:9px;padding:12px;color:#c9c6d5;font-size:13px;line-height:1.6}.arena-note{font-size:12px;color:var(--muted);line-height:1.5}
 @media(max-width:600px){.arena-battle{grid-template-columns:1fr}}
 
+
+/* PREMIUM SAMMELKARTEN-DESIGN – ersetzt die alten Platzhalterkarten */
+.playing-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(218px,1fr));gap:22px;margin:22px 0;align-items:start}
+.playing-card{--rarity:#9ca3af;--glow:rgba(156,163,175,.22);position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:390px;padding:10px;border-radius:19px;border:1px solid color-mix(in srgb,var(--rarity) 78%,white 8%);background:linear-gradient(155deg,#25283b 0%,#111522 48%,#090d18 100%);box-shadow:0 12px 30px #0008,inset 0 0 0 1px #ffffff12;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease}
+.playing-card:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 20%,var(--glow),transparent 58%);pointer-events:none}
+.playing-card:after{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--rarity) 55%,transparent);border-radius:14px;pointer-events:none}
+.playing-card:hover{transform:translateY(-7px) scale(1.015);box-shadow:0 20px 38px #000b,0 0 24px var(--glow)}
+.playing-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px 9px;color:var(--rarity);font-size:10px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase}
+.card-cost{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:14px;color:#fff;background:linear-gradient(145deg,#3b82f6,#172554);border:2px solid #bfdbfe;box-shadow:0 0 12px #3b82f688}
+.playing-card-art{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:190px;margin:0 2px 12px;padding:18px 12px;border-radius:12px;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--rarity) 45%,#20263d),#111827 70%);border:1px solid color-mix(in srgb,var(--rarity) 75%,transparent);box-shadow:inset 0 0 30px #0008}
+.playing-card-art:before,.playing-card-art:after{content:"";position:absolute;width:180px;height:180px;border:1px solid color-mix(in srgb,var(--rarity) 28%,transparent);transform:rotate(45deg);border-radius:30px}
+.playing-card-art:after{width:135px;height:135px;transform:rotate(22deg)}
+.card-art-symbol{position:relative;z-index:1;font-size:66px;line-height:1.1;color:#fff;text-shadow:0 0 18px var(--rarity),0 4px 12px #000b;margin-bottom:12px}
+.card-art-name{position:relative;z-index:1;max-width:100%;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px #000}
+.playing-card h3{margin:0 4px 7px;font-size:19px;line-height:1.15;font-weight:900;color:#fff;overflow-wrap:anywhere;text-shadow:0 2px 8px #000}
+.playing-card .tag{align-self:flex-start;margin:0 4px 8px;padding:4px 8px;border-radius:5px;background:color-mix(in srgb,var(--rarity) 20%,#111827);border:1px solid color-mix(in srgb,var(--rarity) 45%,transparent);color:#e5e7eb;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.playing-card-definition{margin:0 4px 12px;color:#cbd5e1;font-size:11px;line-height:1.45;min-height:48px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.playing-card-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin: auto 3px 9px}
+.playing-card-stats span{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 5px;border-radius:8px;background:#ffffff0b;border:1px solid #ffffff19;color:#f8fafc;font-size:13px;font-weight:900}
+.card-ability{margin:0 3px 9px;padding:9px;border-radius:8px;background:linear-gradient(100deg,color-mix(in srgb,var(--rarity) 20%,#101522),#111827);border:1px solid color-mix(in srgb,var(--rarity) 48%,transparent)}
+.card-ability strong{display:block;color:var(--rarity);font-size:10px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px}
+.card-ability p{margin:0;color:#dbe4f0;font-size:10px;line-height:1.4}
+.card-copy-number{margin:2px 4px 1px;text-align:center;color:#8490a5;font-size:9px;letter-spacing:1.2px;text-transform:uppercase}
+.playing-card.rarity-common{--rarity:#aab4c4;--glow:#aab4c426}
+.playing-card.rarity-uncommon{--rarity:#58d68d;--glow:#58d68d38}
+.playing-card.rarity-rare{--rarity:#58a6ff;--glow:#58a6ff40}
+.playing-card.rarity-epic{--rarity:#c084fc;--glow:#c084fc48}
+.playing-card.rarity-legendary{--rarity:#f5c451;--glow:#f5c45155;background:linear-gradient(155deg,#3b2d16,#151522 55%,#090d18)}
+.playing-card.rarity-mythic{--rarity:#fb79c8;--glow:#fb79c855;background:linear-gradient(155deg,#3b1839,#151522 55%,#090d18)}
+.playing-card.rarity-unreached{--rarity:#67e8f9;--glow:#67e8f966;background:linear-gradient(155deg,#123b49,#151522 55%,#090d18)}
+@media(max-width:600px){.playing-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.playing-card{min-height:350px;padding:8px}.playing-card-art{min-height:145px}.card-art-symbol{font-size:48px}.playing-card h3{font-size:15px}.playing-card-definition{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -2608,7 +2640,6 @@ function getRarityClass(rarity) {
 
 function createCardHTML(playerCard) {
     const card = getCardData(playerCard);
-
     const name = getCardName(card);
     const definition = getCardDefinition(card);
     const rarity = card.rarity || "Gewöhnlich";
@@ -2616,41 +2647,37 @@ function createCardHTML(playerCard) {
     const attack = card.attack ?? 0;
     const defense = card.defense ?? 0;
     const cost = card.energy_cost ?? card.cost ?? 0;
+    const rarityClass = getRarityClass(rarity);
+    const symbol = /blitz|macht|stoß|ult|schrei/i.test(name) ? "ϟ" :
+        /messer|slice|schwert|angriff/i.test(name) ? "⚔" :
+        /bot|npc|troll|noob/i.test(name) ? "☠" :
+        /heil|hp|leben|defensiv|schild/i.test(name) ? "✧" :
+        /bug|glitch|dc|afk/i.test(name) ? "⌁" : "✦";
 
     return `
-        <article class="playing-card ${getRarityClass(rarity)}">
+        <article class="playing-card ${rarityClass}">
             <div class="playing-card-top">
                 <span>${escapeHTML(rarity)}</span>
                 <span class="card-cost">${escapeHTML(cost)}</span>
             </div>
-
             <div class="playing-card-art">
-                <div class="card-art-symbol">✦</div>
-                <div class="card-art-name">${escapeHTML(name)}</div>
+                <div class="card-art-symbol">${symbol}</div>
+                <div class="card-art-name">${escapeHTML(type)}</div>
             </div>
-
             <h3>${escapeHTML(name)}</h3>
             <span class="tag">${escapeHTML(type)}</span>
-
-            <p class="playing-card-definition">
-                ${escapeHTML(definition)}
-            </p>
-
+            <p class="playing-card-definition">${escapeHTML(definition)}</p>
             <div class="playing-card-stats">
                 <span>⚔️ ${escapeHTML(attack)}</span>
                 <span>🛡️ ${escapeHTML(defense)}</span>
             </div>
-
             ${card.ability_name ? `
                 <div class="card-ability">
                     <strong>${escapeHTML(card.ability_name)}</strong>
                     <p>${escapeHTML(card.ability_text || "")}</p>
                 </div>
             ` : ""}
-
-            <div class="card-copy-number">
-                Einzelne Sammelkarte
-            </div>
+            <div class="card-copy-number">Einzelne Sammelkarte</div>
         </article>
     `;
 }
