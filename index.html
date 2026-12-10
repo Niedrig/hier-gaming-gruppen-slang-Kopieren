@@ -248,6 +248,15 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 .cardgame-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}.player-auth-modal label{display:block;color:var(--muted);font-size:13px;margin-top:8px}
 @media(max-width:600px){.cardgame-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cardgame-section{padding:13px}.playing-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.playing-card{padding:11px;min-height:245px}.playing-card h3{font-size:16px}}
 
+
+/* ARENA-ERWEITERUNG */
+.arena-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0}
+.arena-panel{background:var(--panel2);border:1px solid var(--border);border-radius:13px;padding:16px}
+.arena-panel h4{margin:0 0 10px}.arena-panel input,.arena-panel select{width:100%;margin:7px 0;padding:11px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px}
+.arena-list{display:grid;gap:8px;margin-top:12px}.arena-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:9px}.arena-row small{display:block;color:var(--muted)}
+.arena-battle{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.arena-side{padding:14px;border-radius:12px;background:var(--panel2);border:1px solid var(--border)}.arena-hp{height:12px;background:#451f2a;border-radius:10px;overflow:hidden;margin:8px 0}.arena-hp span{display:block;height:100%;background:#48c78e;transition:width .25s}.arena-hand{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:12px 0}.arena-hand button{min-height:110px;text-align:left;background:linear-gradient(145deg,#38285a,#202333);border:1px solid #8065b4}.arena-hand button:disabled{opacity:.45;cursor:not-allowed}.arena-log{max-height:180px;overflow:auto;background:#11131a;border-radius:9px;padding:12px;color:#c9c6d5;font-size:13px;line-height:1.6}.arena-note{font-size:12px;color:var(--muted);line-height:1.5}
+@media(max-width:600px){.arena-battle{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -486,12 +495,43 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
         </section>
 
         <section id="cardTabDuels" class="cardgame-section" style="display:none">
-          <h3>⚔️ Duelle</h3>
-          <p class="game-status">Die Datenbank ist bereits für Spieler-Duelle vorbereitet. Als Nächstes bauen wir Deckbau, Freundeseinladungen und Computergegner mit dem eigentlichen rundenbasierten Kampfsystem ein.</p>
-          <div class="duel-preview">
-            <div>👥<strong>Freunde</strong><span>Freunde herausfordern</span></div>
-            <div>🤖<strong>Computer</strong><span>Gegen KI antreten</span></div>
-            <div>⚔️<strong>Deckbau</strong><span>Eigene Karten auswählen</span></div>
+          <h3>⚔️ Duden-Arena</h3>
+          <p class="game-status">Baue dein Deck und kämpfe gegen die Computergegner. Du kannst außerdem PvP-Herausforderungen an andere registrierte Spieler senden.</p>
+          <div class="arena-grid">
+            <div class="arena-panel">
+              <h4>🃏 Deckbau</h4>
+              <label for="arenaDeckName">Deckname</label><input id="arenaDeckName" maxlength="30" value="Mein erstes Deck" placeholder="Deckname">
+              <label for="arenaDeckSelect">Gespeichertes Deck</label><select id="arenaDeckSelect"><option value="">Decks werden geladen ...</option></select>
+              <div class="arena-row"><span id="arenaDeckCount">0 / 8 Karten ausgewählt</span><button class="secondary" onclick="arenaSaveDeck()">Deck speichern</button></div>
+              <div id="arenaDeckCards" class="arena-list"></div>
+              <p class="arena-note">Ein Deck benötigt 8 Karten. Doppelte Karten sind erlaubt, sofern du mehrere Exemplare besitzt.</p>
+            </div>
+            <div class="arena-panel">
+              <h4>🤖 PvE – Computergegner</h4>
+              <label for="arenaDifficulty">Schwierigkeit</label>
+              <select id="arenaDifficulty"><option value="easy">Anfänger</option><option value="normal" selected>Herausfordernd</option><option value="hard">Meister</option></select>
+              <button onclick="arenaStartPve()">Kampf starten</button>
+              <p class="arena-note">Spiele deine Karten rundenbasiert aus. Jede Karte kostet Energie. Besiege den Gegner, bevor deine Lebenspunkte auf 0 fallen.</p>
+              <div id="arenaPveStatus" class="game-status">Noch kein Kampf aktiv.</div>
+            </div>
+            <div class="arena-panel">
+              <h4>👥 PvP – Spieler herausfordern</h4>
+              <label for="arenaOpponentId">Spieler-UUID des Gegners</label>
+              <input id="arenaOpponentId" placeholder="UUID des Supabase-Spielerkontos">
+              <button onclick="arenaCreateChallenge()">Herausforderung senden</button>
+              <button class="secondary" onclick="arenaLoadChallenges()">Herausforderungen aktualisieren</button>
+              <div id="arenaPvpList" class="arena-list"><p class="arena-note">Noch keine Herausforderungen geladen.</p></div>
+              <p class="arena-note">Hinweis: Die Herausforderung wird in deiner Tabelle „duels“ gespeichert. Für ein vollständig synchronisiertes PvP-Zugspiel sind zusätzlich passende RLS-Regeln und serverseitige Zugvalidierung erforderlich.</p>
+            </div>
+          </div>
+          <div id="arenaBattlePanel" class="arena-panel" style="display:none">
+            <div class="arena-battle">
+              <div class="arena-side"><strong>Du</strong><div class="arena-hp"><span id="arenaPlayerHpBar" style="width:100%"></span></div><div id="arenaPlayerHp">30 / 30 HP</div><small id="arenaPlayerEnergy">3 Energie</small></div>
+              <div class="arena-side"><strong id="arenaEnemyName">Computergegner</strong><div class="arena-hp"><span id="arenaEnemyHpBar" style="width:100%"></span></div><div id="arenaEnemyHp">30 / 30 HP</div><small id="arenaEnemyEnergy">3 Energie</small></div>
+            </div>
+            <h4>Deine Hand – Karte zum Ausspielen anklicken</h4><div id="arenaHand" class="arena-hand"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" onclick="arenaEndTurn()">Zug beenden</button><button class="secondary" onclick="arenaConcede()">Aufgeben</button></div>
+            <h4>Kampfprotokoll</h4><div id="arenaLog" class="arena-log"></div>
           </div>
         </section>
 
@@ -3004,6 +3044,217 @@ db.auth.onAuthStateChange((event, session) => {
 // =============================================
 
 restorePlayerSession();
+
+
+// =============================================
+// DUDEN-ARENA: DECKBAU UND PVE
+// =============================================
+let arenaDecks = [];
+let arenaSelectedIds = [];
+let arenaBattle = null;
+
+function arenaCard(playerCard) {
+    const c = getCardData(playerCard);
+    return {
+        instanceId: playerCard.id,
+        name: getCardName(c),
+        rarity: c.rarity || "Gewöhnlich",
+        cost: Math.max(0, Math.min(10, Number(c.energy_cost ?? 1) || 1)),
+        attack: Math.max(0, Number(c.attack ?? 3) || 0),
+        defense: Math.max(0, Number(c.defense ?? 2) || 0),
+        ability: c.ability_name || "",
+        abilityText: c.ability_text || ""
+    };
+}
+
+async function arenaLoadDecks() {
+    if (!currentPlayer) return;
+    try {
+        const { data, error } = await db.from("player_decks").select("*").eq("user_id", currentPlayer.id).order("created_at", { ascending: true });
+        if (error) throw error;
+        arenaDecks = data || [];
+        const select = document.getElementById("arenaDeckSelect");
+        select.innerHTML = '<option value="">Neues Deck</option>' + arenaDecks.map(d => `<option value="${escapeHTML(d.id)}">${escapeHTML(d.deck_name || "Deck")}${d.is_active ? " (Aktiv)" : ""}</option>`).join("");
+        const active = arenaDecks.find(d => d.is_active);
+        if (active) { select.value = active.id; await arenaLoadDeck(active.id); }
+        else arenaRenderDeckBuilder();
+    } catch (e) {
+        console.error("Decks laden:", e);
+        showMessage("arenaPveStatus", "Decks konnten nicht geladen werden: " + e.message, "#ff8585");
+    }
+}
+
+async function arenaLoadDeck(deckId) {
+    if (!deckId) { arenaSelectedIds = []; arenaRenderDeckBuilder(); return; }
+    try {
+        const { data, error } = await db.from("player_deck_cards").select("player_card_id,slot").eq("deck_id", deckId).order("slot", { ascending: true });
+        if (error) throw error;
+        arenaSelectedIds = (data || []).map(x => x.player_card_id).filter(id => playerCards.some(c => c.id === id));
+        const deck = arenaDecks.find(d => d.id === deckId);
+        if (deck) document.getElementById("arenaDeckName").value = deck.deck_name || "Mein Deck";
+        arenaRenderDeckBuilder();
+    } catch (e) { showMessage("arenaPveStatus", "Deckinhalt konnte nicht geladen werden: " + e.message, "#ff8585"); }
+}
+
+function arenaRenderDeckBuilder() {
+    const box = document.getElementById("arenaDeckCards");
+    if (!box) return;
+    document.getElementById("arenaDeckCount").textContent = `${arenaSelectedIds.length} / 8 Karten ausgewählt`;
+    const selected = arenaSelectedIds.map(id => playerCards.find(c => c.id === id)).filter(Boolean);
+    const available = playerCards.filter(c => !arenaSelectedIds.includes(c.id));
+    box.innerHTML = `<strong>Im Deck (${selected.length})</strong>` +
+        (selected.length ? selected.map(c => `<div class="arena-row"><span>${escapeHTML(getCardName(getCardData(c)))}</span><button class="secondary" onclick="arenaRemoveCard('${c.id}')">Entfernen</button></div>`).join("") : '<p class="arena-note">Noch keine Karten ausgewählt.</p>') +
+        '<strong style="margin-top:10px">Verfügbare Karten</strong>' +
+        (available.length ? available.map(c => `<div class="arena-row"><span>${escapeHTML(getCardName(getCardData(c)))}<small>⚔ ${Number(getCardData(c).attack || 0)} · 🛡 ${Number(getCardData(c).defense || 0)} · ${escapeHTML(getCardData(c).rarity || "Gewöhnlich")}</small></span><button ${arenaSelectedIds.length >= 8 ? "disabled" : ""} onclick="arenaAddCard('${c.id}')">Hinzufügen</button></div>`).join("") : '<p class="arena-note">Keine weiteren Karten verfügbar.</p>');
+}
+
+function arenaAddCard(id) {
+    if (arenaSelectedIds.length >= 8 || arenaSelectedIds.includes(id)) return;
+    arenaSelectedIds.push(id); arenaRenderDeckBuilder();
+}
+function arenaRemoveCard(id) { arenaSelectedIds = arenaSelectedIds.filter(x => x !== id); arenaRenderDeckBuilder(); }
+
+async function arenaSaveDeck() {
+    if (!currentPlayer) return openPlayerAuth();
+    if (arenaSelectedIds.length !== 8) return alert("Bitte wähle genau 8 Karten für dein Deck aus.");
+    const name = document.getElementById("arenaDeckName").value.trim().slice(0,30) || "Mein Deck";
+    const chosenId = document.getElementById("arenaDeckSelect").value;
+    try {
+        let deckId = chosenId;
+        if (deckId) {
+            const { error } = await db.from("player_decks").update({ deck_name:name, is_active:true }).eq("id",deckId).eq("user_id",currentPlayer.id);
+            if (error) throw error;
+            const { error: deleteError } = await db.from("player_deck_cards").delete().eq("deck_id",deckId);
+            if (deleteError) throw deleteError;
+        } else {
+            const { data, error } = await db.from("player_decks").insert({ user_id:currentPlayer.id, deck_name:name, is_active:true }).select().single();
+            if (error) throw error;
+            deckId = data.id;
+        }
+        const rows = arenaSelectedIds.map((id,index) => ({ deck_id:deckId, player_card_id:id, slot:index+1 }));
+        const { error: insertError } = await db.from("player_deck_cards").insert(rows);
+        if (insertError) throw insertError;
+        const { error: deactivateError } = await db.from("player_decks").update({ is_active:false }).eq("user_id",currentPlayer.id).neq("id",deckId);
+        if (deactivateError) throw deactivateError;
+        showMessage("arenaPveStatus", "Deck gespeichert und aktiviert.", "#6ee7a1");
+        await arenaLoadDecks();
+    } catch (e) { console.error(e); alert("Deck konnte nicht gespeichert werden: " + e.message); }
+}
+
+function arenaStartPve() {
+    if (!currentPlayer) return openPlayerAuth();
+    if (arenaSelectedIds.length !== 8) return alert("Stelle zuerst ein Deck aus genau 8 Karten zusammen und speichere es.");
+    const difficulty = document.getElementById("arenaDifficulty").value;
+    const settings = { easy:{hp:25,damage:2,name:"Trainings-Bot"}, normal:{hp:35,damage:4,name:"Arena-Kämpfer"}, hard:{hp:48,damage:6,name:"Meister-Bot"} }[difficulty];
+    const cards = arenaSelectedIds.map(id => playerCards.find(c => c.id === id)).filter(Boolean).map(arenaCard);
+    if (cards.length !== 8) return alert("Einige Deckkarten sind nicht mehr in deiner Sammlung.");
+    arenaBattle = { playerHp:30, playerMaxHp:30, enemyHp:settings.hp, enemyMaxHp:settings.hp, playerEnergy:3, enemyEnergy:3, enemyDamage:settings.damage, enemyName:settings.name, deck:cards, hand:[], used:[], turn:1, over:false, log:["Der Kampf beginnt! Du bist am Zug."] };
+    arenaDrawHand();
+    document.getElementById("arenaBattlePanel").style.display = "block";
+    document.getElementById("arenaPveStatus").textContent = "Kampf läuft – spiele deine Karten aus.";
+    arenaRenderBattle();
+}
+
+function arenaDrawHand() {
+    if (!arenaBattle) return;
+    while (arenaBattle.hand.length < 4 && arenaBattle.deck.length) arenaBattle.hand.push(arenaBattle.deck.shift());
+}
+
+function arenaRenderBattle() {
+    const b = arenaBattle; if (!b) return;
+    const pct = (v,m) => Math.max(0,Math.min(100,v/m*100));
+    document.getElementById("arenaPlayerHp").textContent = `${b.playerHp} / ${b.playerMaxHp} HP`;
+    document.getElementById("arenaEnemyHp").textContent = `${b.enemyHp} / ${b.enemyMaxHp} HP`;
+    document.getElementById("arenaPlayerHpBar").style.width = pct(b.playerHp,b.playerMaxHp)+"%";
+    document.getElementById("arenaEnemyHpBar").style.width = pct(b.enemyHp,b.enemyMaxHp)+"%";
+    document.getElementById("arenaPlayerEnergy").textContent = `${b.playerEnergy} Energie`;
+    document.getElementById("arenaEnemyEnergy").textContent = `${b.enemyEnergy} Energie`;
+    document.getElementById("arenaEnemyName").textContent = b.enemyName;
+    document.getElementById("arenaHand").innerHTML = b.hand.map((c,i) => `<button ${b.over || c.cost>b.playerEnergy ? "disabled" : ""} onclick="arenaPlayCard(${i})"><strong>${escapeHTML(c.name)}</strong><br>⚡ ${c.cost}<br>⚔ ${c.attack} · 🛡 ${c.defense}<br><small>${escapeHTML(c.ability || "Standardkarte")}</small></button>`).join("") || '<p class="arena-note">Keine Karten mehr auf der Hand.</p>';
+    document.getElementById("arenaLog").innerHTML = b.log.slice(-12).map(x=>`<div>${escapeHTML(x)}</div>`).join("");
+}
+
+function arenaPlayCard(index) {
+    const b=arenaBattle; if(!b || b.over) return;
+    const card=b.hand[index]; if(!card || card.cost>b.playerEnergy) return;
+    b.playerEnergy-=card.cost; b.hand.splice(index,1);
+    const damage=Math.max(1,card.attack);
+    b.enemyHp=Math.max(0,b.enemyHp-damage);
+    if(card.defense>0) b.playerHp=Math.min(b.playerMaxHp,b.playerHp+Math.floor(card.defense/2));
+    b.log.push(`Du spielst ${card.name}: ${damage} Schaden${card.defense ? ` und ${Math.floor(card.defense/2)} Heilung` : ""}.`);
+    if(b.enemyHp<=0) { arenaFinishBattle(true); return; }
+    arenaRenderBattle();
+}
+
+function arenaEndTurn() {
+    const b=arenaBattle; if(!b || b.over) return;
+    const enemyHit=Math.max(1,b.enemyDamage-Math.floor(Math.random()*2));
+    b.playerHp=Math.max(0,b.playerHp-enemyHit);
+    b.log.push(`${b.enemyName} greift an und verursacht ${enemyHit} Schaden.`);
+    if(b.playerHp<=0) { arenaFinishBattle(false); return; }
+    b.turn++; b.playerEnergy=Math.min(6,2+Math.floor(b.turn/2)); arenaDrawHand();
+    if(!b.hand.length && !b.deck.length) { arenaFinishBattle(b.playerHp>b.enemyHp); return; }
+    b.log.push(`Runde ${b.turn}: Du erhältst ${b.playerEnergy} Energie.`);
+    arenaRenderBattle();
+}
+
+function arenaFinishBattle(won) {
+    if(!arenaBattle) return;
+    arenaBattle.over=true;
+    arenaBattle.log.push(won ? "SIEG! Du hast den Gegner besiegt." : "NIEDERLAGE! Der Gegner war stärker.");
+    document.getElementById("arenaPveStatus").textContent=won ? "Sieg! Gut gekämpft." : "Niederlage. Passe dein Deck an und versuche es erneut.";
+    arenaRenderBattle();
+    if(won) showMessage("cardGameStatus","PvE-Sieg! Hinweis: Für sichere Münz-/XP-Belohnungen muss die Vergabe serverseitig eingerichtet werden.","#6ee7a1");
+}
+function arenaConcede(){ if(arenaBattle && !arenaBattle.over) arenaFinishBattle(false); }
+
+// PvP-Herausforderungen: persistente Einladungen über die vorhandene duels-Tabelle.
+async function arenaCreateChallenge() {
+    if(!currentPlayer) return openPlayerAuth();
+    const opponent=document.getElementById("arenaOpponentId").value.trim();
+    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(opponent)) return alert("Bitte eine gültige Spieler-UUID eingeben.");
+    if(opponent===currentPlayer.id) return alert("Du kannst dich nicht selbst herausfordern.");
+    try {
+        const {error}=await db.from("duels").insert({challenger_id:currentPlayer.id,opponent_id:opponent,opponent_type:"player",status:"pending",game_state:{version:1,mode:"pvp",message:"Herausforderung – wartet auf Annahme"}});
+        if(error) throw error;
+        document.getElementById("arenaOpponentId").value="";
+        alert("Herausforderung wurde gespeichert.");
+        await arenaLoadChallenges();
+    } catch(e) { alert("Herausforderung fehlgeschlagen: "+e.message); }
+}
+
+async function arenaLoadChallenges() {
+    if(!currentPlayer) return;
+    const box=document.getElementById("arenaPvpList");
+    try {
+        const {data,error}=await db.from("duels").select("id,challenger_id,opponent_id,opponent_type,status,winner_id,created_at").or(`challenger_id.eq.${currentPlayer.id},opponent_id.eq.${currentPlayer.id}`).order("created_at",{ascending:false}).limit(20);
+        if(error) throw error;
+        if(!data?.length){box.innerHTML='<p class="arena-note">Noch keine Herausforderungen vorhanden.</p>';return;}
+        box.innerHTML=data.map(d=>{
+            const incoming=d.opponent_id===currentPlayer.id;
+            const other=incoming?d.challenger_id:d.opponent_id;
+            const canAccept=incoming && d.status==="pending";
+            return `<div class="arena-row"><span><strong>${incoming?"Eingehend":"Ausgehend"}</strong><small>Gegner: ${escapeHTML(other)} · Status: ${escapeHTML(d.status)}</small></span>${canAccept?`<button onclick="arenaAcceptChallenge('${d.id}')">Annehmen</button>`:""}</div>`;
+        }).join("");
+    } catch(e){ box.innerHTML=`<p class="arena-note">PvP-Liste konnte nicht geladen werden: ${escapeHTML(e.message)}</p>`; }
+}
+
+async function arenaAcceptChallenge(id) {
+    if(!currentPlayer) return;
+    try {
+        const {error}=await db.from("duels").update({status:"accepted"}).eq("id",id).eq("opponent_id",currentPlayer.id).eq("status","pending");
+        if(error) throw error;
+        alert("Herausforderung angenommen. Für den eigentlichen synchronisierten PvP-Kampf müssen Zugwechsel und Ergebnis serverseitig ergänzt werden.");
+        await arenaLoadChallenges();
+    } catch(e){alert("Annehmen fehlgeschlagen: "+e.message);}
+}
+
+// Arena initialisieren, sobald das Duell-Tab geöffnet wird.
+const arenaOriginalShowCardTab = showCardTab;
+showCardTab = function(tab, button) {
+    arenaOriginalShowCardTab(tab, button);
+    if(tab==="duels" && currentPlayer) { arenaLoadDecks(); arenaLoadChallenges(); }
+};
 
 </script>
 
