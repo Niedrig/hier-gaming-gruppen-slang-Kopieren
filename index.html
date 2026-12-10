@@ -242,6 +242,7 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 .playing-card.rarity-Ungewöhnlich{border-color:#56a878}.playing-card.rarity-Selten{border-color:#5798ed}.playing-card.rarity-Episch{border-color:#a66bdf}.playing-card.rarity-Legendär{border-color:#e4b54c;background:linear-gradient(145deg,#44351c,#171722 75%)}.playing-card.rarity-Mythisch{border-color:#ed70b9;background:linear-gradient(145deg,#49213f,#171722 75%)}.playing-card.rarity-Unerreicht{border-color:#6ce4e5;background:linear-gradient(145deg,#17464b,#171722 75%)}
 .booster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:16px}
 .booster-card{padding:20px;border:1px solid var(--border);border-radius:14px;background:var(--panel2)}.booster-card h3{margin:8px 0}.booster-card p{color:var(--muted);min-height:40px;font-size:13px;line-height:1.5}.booster-icon{font-size:40px}.booster-card.gold{border-color:#a88743}.booster-card.myth{border-color:#9c65d6}
+.starter-booster{margin:0 0 24px;padding:22px;border:1px solid #c79a48;border-radius:16px;background:linear-gradient(135deg,rgba(199,154,72,.16),rgba(115,75,35,.08));display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.starter-booster h3{margin:0 0 7px}.starter-booster p{margin:0;color:var(--muted);line-height:1.5}.starter-booster .booster-icon{font-size:48px}.starter-booster-claimed{opacity:.72;border-color:var(--border)}
 .booster-inventory{display:grid;gap:10px}.booster-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--panel2);padding:12px;border-radius:10px}
 .daily-reward-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin:16px 0}.daily-reward-grid div{background:var(--panel2);padding:12px;border-radius:10px;color:var(--muted);font-size:12px}.daily-reward-grid strong{display:block;color:white;margin-top:7px}
 .duel-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.duel-preview div{background:var(--panel2);padding:16px;border-radius:12px;font-size:28px}.duel-preview strong,.duel-preview span{display:block;font-size:14px;margin-top:7px}.duel-preview span{color:var(--muted);font-size:12px}
@@ -476,6 +477,16 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
         </section>
 
         <section id="cardTabShop" class="cardgame-section" style="display:none">
+          <div id="starterBoosterPanel" class="starter-booster">
+            <div style="display:flex;align-items:center;gap:16px;flex:1;min-width:220px">
+              <div class="booster-icon">🎁</div>
+              <div>
+                <h3>Dein einmaliges Starter-Booster</h3>
+                <p id="starterBoosterDescription">20 kostenlose Karten für dein erstes Deck. Dieses Paket kann jedes Konto genau einmal öffnen.</p>
+              </div>
+            </div>
+            <button id="starterBoosterButton" onclick="claimStarterBooster()">Starter-Booster öffnen</button>
+          </div>
           <h3>🛒 Booster-Shop</h3>
           <p class="game-status">Kaufe Booster mit deinen Münzen. Die gezogenen Karten werden deiner Sammlung hinzugefügt.</p>
           <div class="booster-grid">
@@ -2304,6 +2315,7 @@ let playerCards = [];
 let playerBoosters = [];
 let playerGameProfile = null;
 let playerAuthMode = "login";
+let starterBoosterClaimed = false;
 
 
 
@@ -2546,6 +2558,7 @@ async function playerLogout() {
     playerCards = [];
     playerBoosters = [];
     playerGameProfile = null;
+    starterBoosterClaimed = false;
 
     document.getElementById("playerWelcome").style.display = "block";
     document.getElementById("cardGameContent").style.display = "none";
@@ -2595,6 +2608,10 @@ async function loadPlayerData() {
         playerGameProfile = profileResult.data;
         playerCards = cardsResult.data || [];
         playerBoosters = boostersResult.data || [];
+
+        // Einmalige Freischaltung lokal im Browser speichern (kein SQL erforderlich).
+        starterBoosterClaimed = localStorage.getItem(getStarterBoosterStorageKey()) === "true";
+        renderStarterBoosterStatus();
 
         document.getElementById("playerUsername").textContent =
             currentPlayer.user_metadata?.username || "Spieler";
@@ -2737,6 +2754,102 @@ function renderPlayerCards() {
     container.innerHTML = filtered.map(createCardHTML).join("");
 }
 
+
+// =============================================
+// EINMALIGES STARTER-BOOSTER
+// =============================================
+
+function getStarterBoosterStorageKey() {
+    return `hierGamingStarterBooster_${currentPlayer?.id || "guest"}`;
+}
+
+function renderStarterBoosterStatus() {
+    const panel = document.getElementById("starterBoosterPanel");
+    const button = document.getElementById("starterBoosterButton");
+    const description = document.getElementById("starterBoosterDescription");
+    if (!panel || !button || !description) return;
+
+    if (starterBoosterClaimed) {
+        panel.classList.add("starter-booster-claimed");
+        description.textContent = "Du hast dein Starter-Booster auf diesem Browser bereits geöffnet. Viel Spaß beim Deckbau!";
+        button.textContent = "Bereits geöffnet";
+        button.disabled = true;
+    } else {
+        panel.classList.remove("starter-booster-claimed");
+        description.textContent = "20 kostenlose Karten für dein erstes Deck. Einmal pro Konto und Browser.";
+        button.textContent = "Starter-Booster öffnen";
+        button.disabled = false;
+    }
+}
+
+async function claimStarterBooster() {
+    if (!currentPlayer) {
+        openPlayerAuth();
+        return;
+    }
+    if (starterBoosterClaimed || localStorage.getItem(getStarterBoosterStorageKey()) === "true") {
+        starterBoosterClaimed = true;
+        renderStarterBoosterStatus();
+        showMessage("cardGameStatus", "Du hast dein Starter-Booster auf diesem Browser bereits geöffnet.", "#ffcf70");
+        return;
+    }
+    if (!confirm("Möchtest du dein einmaliges Starter-Booster mit 20 Karten jetzt öffnen?")) return;
+
+    const button = document.getElementById("starterBoosterButton");
+    if (button) {
+        button.disabled = true;
+        button.textContent = "Wird geöffnet ...";
+    }
+
+    try {
+        showMessage("cardGameStatus", "Dein Starter-Booster wird zusammengestellt ...");
+
+        // Aktive Kartenvarianten laden und 20 Ziehungen mit Zurücklegen durchführen.
+        const { data: variants, error: variantsError } = await db
+            .from("card_variants")
+            .select("id, display_name, definition, category, rarity, card_type, energy_cost, attack, defense, ability_name, ability_text, visual_style")
+            .eq("active", true);
+        if (variantsError) throw variantsError;
+        if (!variants || !variants.length) throw new Error("Es sind momentan keine aktiven Karten verfügbar.");
+
+        const cardsToAdd = Array.from({ length: 20 }, () => {
+            const variant = variants[Math.floor(Math.random() * variants.length)];
+            return {
+                user_id: currentPlayer.id,
+                card_variant_id: variant.id,
+                acquired_from: "starter_booster"
+            };
+        });
+
+        const { data: insertedCards, error: insertError } = await db
+            .from("player_cards")
+            .insert(cardsToAdd)
+            .select("*, card_variants(*)");
+        if (insertError) throw insertError;
+
+        // Erst nach erfolgreichem Speichern als geöffnet markieren.
+        localStorage.setItem(getStarterBoosterStorageKey(), "true");
+        starterBoosterClaimed = true;
+        renderStarterBoosterStatus();
+        await loadPlayerData();
+
+        const cardContainer = document.getElementById("openedBoosterCards");
+        if (insertedCards && insertedCards.length) {
+            cardContainer.innerHTML = insertedCards.map(item => createCardHTML(item)).join("");
+        } else {
+            cardContainer.innerHTML = '<div class="empty">Deine 20 Karten wurden deiner Sammlung hinzugefügt. Du findest sie dort.</div>';
+        }
+        document.getElementById("openedBoosterOverlay").style.display = "flex";
+        showMessage("cardGameStatus", "Starter-Booster geöffnet! 20 Karten wurden deiner Sammlung hinzugefügt.", "#6ee7a1");
+    } catch (error) {
+        console.error("Starter-Booster konnte nicht geöffnet werden:", error);
+        if (button) {
+            button.disabled = false;
+            button.textContent = "Starter-Booster öffnen";
+        }
+        showMessage("cardGameStatus", error.message || "Das Starter-Booster konnte nicht geöffnet werden.", "#ff8585");
+    }
+}
 
 // =============================================
 // BOOSTER-INVENTAR
