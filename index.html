@@ -291,8 +291,8 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 .playing-card h3{margin:0 4px 7px;font-size:19px;line-height:1.15;font-weight:900;color:#fff;overflow-wrap:anywhere;text-shadow:0 2px 8px #000}
 .playing-card .tag{align-self:flex-start;margin:0 4px 8px;padding:4px 8px;border-radius:5px;background:color-mix(in srgb,var(--rarity) 20%,#111827);border:1px solid color-mix(in srgb,var(--rarity) 45%,transparent);color:#e5e7eb;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
 .playing-card-definition{margin:0 4px 12px;color:#cbd5e1;font-size:11px;line-height:1.45;min-height:48px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.playing-card-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin: auto 3px 9px}
-.playing-card-stats span{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 5px;border-radius:8px;background:#ffffff0b;border:1px solid #ffffff19;color:#f8fafc;font-size:13px;font-weight:900}
+.playing-card-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:auto 3px 9px}
+.playing-card-stats span{display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 3px;border-radius:8px;background:#ffffff0b;border:1px solid #ffffff19;color:#f8fafc;font-size:13px;font-weight:900}
 .card-ability{margin:0 3px 9px;padding:9px;border-radius:8px;background:linear-gradient(100deg,color-mix(in srgb,var(--rarity) 20%,#101522),#111827);border:1px solid color-mix(in srgb,var(--rarity) 48%,transparent)}
 .card-ability strong{display:block;color:var(--rarity);font-size:10px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px}
 .card-ability p{margin:0;color:#dbe4f0;font-size:10px;line-height:1.4}
@@ -2733,6 +2733,26 @@ function getCardDefinition(card) {
     return card.definition || card.explanation || "Keine Erklärung vorhanden.";
 }
 
+// Einheitliche, stabile Kartenwerte: vorhandene Supabase-Werte haben Vorrang.
+// Fehlende Werte werden aus Kartenname + Seltenheit berechnet und bleiben dadurch immer gleich.
+function getCardStats(card) {
+    const rarity = String(card.rarity || "Gewöhnlich").toLowerCase();
+    const tier = rarity.includes("mythisch") ? 5 : rarity.includes("unerreicht") ? 6 : rarity.includes("legend") ? 4 : rarity.includes("episch") ? 3 : rarity.includes("selten") ? 2 : rarity.includes("ungewöhnlich") ? 1 : 0;
+    const name = normalizeArtworkName(getCardName(card));
+    let hash = 2166136261;
+    for (const ch of (name || "karte")) hash = Math.imul(hash ^ ch.charCodeAt(0), 16777619) >>> 0;
+    const scale = [1,1.08,1.18,1.3,1.43,1.57,1.72][tier];
+    const rawAttack = 4 + (hash % 7) + tier * 2;
+    const rawDefense = 3 + ((hash >>> 5) % 7) + tier * 2;
+    const rawCost = 1 + ((hash >>> 11) % 3) + Math.floor(tier / 2);
+    return {
+        attack: card.attack !== null && card.attack !== undefined ? Math.max(0, Number(card.attack) || 0) : Math.round(rawAttack * scale),
+        defense: card.defense !== null && card.defense !== undefined ? Math.max(0, Number(card.defense) || 0) : Math.round(rawDefense * scale),
+        cost: card.energy_cost !== null && card.energy_cost !== undefined ? Math.max(0, Number(card.energy_cost) || 0) : Math.min(7, rawCost),
+        rarityTier: tier
+    };
+}
+
 function getRarityClass(rarity) {
     const value = String(rarity || "Gewöhnlich").toLowerCase();
 
@@ -2768,9 +2788,10 @@ function createCardHTML(playerCard) {
     const definition = getCardDefinition(card);
     const rarity = card.rarity || "Gewöhnlich";
     const type = card.card_type || "Standard";
-    const attack = card.attack ?? 0;
-    const defense = card.defense ?? 0;
-    const cost = card.energy_cost ?? card.cost ?? 0;
+    const stats = getCardStats(card);
+    const attack = stats.attack;
+    const defense = stats.defense;
+    const cost = card.energy_cost ?? card.cost ?? stats.cost;
     const rarityClass = getRarityClass(rarity);
     const artworkIndex = getDudenArtworkIndex(card);
     const artworkPosition = getArtworkPosition(artworkIndex);
@@ -2796,15 +2817,14 @@ function createCardHTML(playerCard) {
             <span class="variant-label">${escapeHTML(rarity)}${variantName && variantName !== type ? " · "+escapeHTML(variantName) : ""}</span>
             <p class="playing-card-definition">${escapeHTML(definition)}</p>
             <div class="playing-card-stats">
-                <span>⚔️ ${escapeHTML(attack)}</span>
-                <span>🛡️ ${escapeHTML(defense)}</span>
+                <span title="Energiekosten">⚡ ${escapeHTML(cost)}</span>
+                <span title="Angriff">⚔️ ${escapeHTML(attack)}</span>
+                <span title="Verteidigung">🛡️ ${escapeHTML(defense)}</span>
             </div>
-            ${card.ability_name ? `
-                <div class="card-ability">
-                    <strong>${escapeHTML(card.ability_name)}</strong>
-                    <p>${escapeHTML(card.ability_text || "")}</p>
-                </div>
-            ` : ""}
+            <div class="card-ability">
+                <strong>${escapeHTML(card.ability_name || "Grundeffekt")}</strong>
+                <p>${escapeHTML(card.ability_text || "Keine Spezialfähigkeit – diese Karte setzt auf ihre Grundwerte.")}</p>
+            </div>
             <div class="card-copy-number">Einzelne Sammelkarte</div>
         </article>
     `;
@@ -3317,9 +3337,9 @@ function arenaCard(playerCard) {
         rarityClass: getRarityClass(c.rarity),
         variantClass: getVariantClass(c),
         cardType: c.card_type || "Standard",
-        cost: Math.max(0, Math.min(10, Number(c.energy_cost ?? 1) || 0)),
-        attack: Math.max(0, Number(c.attack ?? 3) || 0),
-        defense: Math.max(0, Number(c.defense ?? 0) || 0),
+        cost: Math.max(0, Math.min(10, getCardStats(c).cost)),
+        attack: getCardStats(c).attack,
+        defense: getCardStats(c).defense,
         ability: c.ability_name || "",
         abilityText: c.ability_text || "",
         artStyle: arenaCardArtworkStyle(c)
@@ -3458,13 +3478,13 @@ function arenaRenderDeckBuilder() {
     document.getElementById("arenaDeckValidation").style.color = valid ? "#70e0a1" : "#e8bd70";
     const progress=document.getElementById("arenaDeckProgress"); if(progress) progress.style.width=`${selected.length/ARENA_DECK_SIZE*100}%`;
     const metrics=document.getElementById("arenaDeckMetrics");
-    if(metrics){const avg=k=>selected.length?(selected.reduce((sum,c)=>sum+Number(getCardData(c)[k]||0),0)/selected.length).toFixed(1):"0";const abilities=selected.filter(c=>getCardData(c).ability_name||getCardData(c).ability_text).length;const curve=[0,1,2,3,4,5,6].map(n=>selected.filter(c=>Math.min(6,Number(getCardData(c).energy_cost||0))===n).length);metrics.innerHTML=`<span>⚔ Ø Angriff: ${avg("attack")}</span><span>🛡 Ø Verteidigung: ${avg("defense")}</span><span>⚡ Ø Energie: ${avg("energy_cost")}</span><span>✨ Fähigkeiten: ${abilities}/20</span><span class="arena-energy-curve">Energiekurve: ${curve.map((v,i)=>`${i}:${v}`).join(" · ")}</span>`;}
+    if(metrics){const avg=k=>selected.length?(selected.reduce((sum,c)=>sum+getCardStats(getCardData(c))[k],0)/selected.length).toFixed(1):"0";const abilities=selected.filter(c=>getCardData(c).ability_name||getCardData(c).ability_text).length;const curve=[0,1,2,3,4,5,6].map(n=>selected.filter(c=>Math.min(6,getCardStats(getCardData(c)).cost)===n).length);metrics.innerHTML=`<span>⚔ Ø Angriff: ${avg("attack")}</span><span>🛡 Ø Verteidigung: ${avg("defense")}</span><span>⚡ Ø Energie: ${avg("cost")}</span><span>✨ Fähigkeiten: ${abilities}/20</span><span class="arena-energy-curve">Energiekurve: ${curve.map((v,i)=>`${i}:${v}`).join(" · ")}</span>`;}
     document.getElementById("arenaCollectionCount").textContent = `(${playerCards.length} Karten)`;
     slots.innerHTML = Array.from({length:ARENA_DECK_SIZE}, (_,i) => {
         const card = selected[i];
         if (!card) return `<div class="arena-slot"><span class="arena-slot-number">${i+1}</span><div class="arena-slot-info"><strong>Freier Kartenplatz</strong><small>Wähle links eine Karte aus</small></div></div>`;
-        const d = getCardData(card);
-        return `<div class="arena-slot"><span class="arena-slot-number">${i+1}</span><div class="playing-card-art arena-slot-thumb" style="${arenaCardArtworkStyle(d)}"></div><div class="arena-slot-info"><strong>${arenaEscape(getCardName(d))}</strong><small>${arenaEscape(d.rarity || "Gewöhnlich")} · ⚡ ${Number(d.energy_cost||1)} · ⚔ ${Number(d.attack||0)} · 🛡 ${Number(d.defense||0)}${d.ability_name ? " · ✨ "+arenaEscape(d.ability_name) : ""}</small></div><button class="secondary" onclick="arenaRemoveCard('${arenaEscape(card.id)}')" title="Aus Deck entfernen">✕</button></div>`;
+        const d = getCardData(card); const st = getCardStats(d);
+        return `<div class="arena-slot"><span class="arena-slot-number">${i+1}</span><div class="playing-card-art arena-slot-thumb" style="${arenaCardArtworkStyle(d)}"></div><div class="arena-slot-info"><strong>${arenaEscape(getCardName(d))}</strong><small>${arenaEscape(d.rarity || "Gewöhnlich")} · ⚡ ${st.cost} · ⚔ ${st.attack} · 🛡 ${st.defense}${d.ability_name ? " · ✨ "+arenaEscape(d.ability_name) : ""}</small></div><button class="secondary" onclick="arenaRemoveCard('${arenaEscape(card.id)}')" title="Aus Deck entfernen">✕</button></div>`;
     }).join("");
     const query = (document.getElementById("arenaCardSearch")?.value || "").trim().toLowerCase();
     const rarity = document.getElementById("arenaRarityFilter")?.value || "";
@@ -3474,11 +3494,11 @@ function arenaRenderDeckBuilder() {
         return !arenaSelectedIds.includes(c.id) && (!query || name.includes(query) || definition.includes(query) || String(d.ability_name||"").toLowerCase().includes(query)) && (!rarity || String(d.rarity || "Gewöhnlich").toLowerCase().includes(rarity.toLowerCase()));
     });
     const sort=document.getElementById("arenaCardSort")?.value||"name";
-    available.sort((a,b)=>{const x=getCardData(a),y=getCardData(b);if(sort==="attack")return Number(y.attack||0)-Number(x.attack||0);if(sort==="defense")return Number(y.defense||0)-Number(x.defense||0);if(sort==="cost")return Number(x.energy_cost||0)-Number(y.energy_cost||0);if(sort==="rarity"){const order={Gewöhnlich:0,Ungewöhnlich:1,Selten:2,Episch:3,Legendär:4,Mythisch:5,Unerreicht:6};return (order[y.rarity]??0)-(order[x.rarity]??0);}return getCardName(x).localeCompare(getCardName(y),"de");});
+    available.sort((a,b)=>{const x=getCardData(a),y=getCardData(b);if(sort==="attack")return getCardStats(y).attack-getCardStats(x).attack;if(sort==="defense")return getCardStats(y).defense-getCardStats(x).defense;if(sort==="cost")return getCardStats(x).cost-getCardStats(y).cost;if(sort==="rarity"){const order={Gewöhnlich:0,Ungewöhnlich:1,Selten:2,Episch:3,Legendär:4,Mythisch:5,Unerreicht:6};return (order[y.rarity]??0)-(order[x.rarity]??0);}return getCardName(x).localeCompare(getCardName(y),"de");});
     const resultCount=document.getElementById("arenaLibraryResultCount");if(resultCount)resultCount.textContent=`${available.length} verfügbar · ${arenaSelectedIds.length} im Deck`;
     library.innerHTML = available.length ? available.map(c => {
-        const d = getCardData(c); const art=arenaCardArtworkStyle(d);
-        return `<button class="arena-pick-card" onclick="arenaAddCard('${arenaEscape(c.id)}')" ${selected.length>=ARENA_DECK_SIZE?'disabled':''}><div class="playing-card-art arena-pick-art ${getRarityClass(d.rarity)}" style="${art}"></div><strong>${arenaEscape(getCardName(d))}</strong><small>${arenaEscape(d.rarity || "Gewöhnlich")} · ${arenaEscape(d.category || d.card_type || "Karte")}</small><div class="pick-stats"><span>⚡ ${Number(d.energy_cost||0)}</span><span>⚔ ${Number(d.attack||0)}</span><span>🛡 ${Number(d.defense||0)}</span></div>${d.ability_name?`<small class="pick-ability">✨ ${arenaEscape(d.ability_name)}</small>`:""}<span class="pick-add">＋ Zum Deck hinzufügen</span></button>`;
+        const d = getCardData(c); const art=arenaCardArtworkStyle(d); const st=getCardStats(d);
+        return `<button class="arena-pick-card" onclick="arenaAddCard('${arenaEscape(c.id)}')" ${selected.length>=ARENA_DECK_SIZE?'disabled':''}><div class="playing-card-art arena-pick-art ${getRarityClass(d.rarity)}" style="${art}"></div><strong>${arenaEscape(getCardName(d))}</strong><small>${arenaEscape(d.rarity || "Gewöhnlich")} · ${arenaEscape(d.category || d.card_type || "Karte")}</small><div class="pick-stats"><span>⚡ ${st.cost}</span><span>⚔ ${st.attack}</span><span>🛡 ${st.defense}</span></div>${d.ability_name?`<small class="pick-ability">✨ ${arenaEscape(d.ability_name)}</small>`:""}<span class="pick-add">＋ Zum Deck hinzufügen</span></button>`;
     }).join("") : '<p class="arena-note">Keine passenden, noch nicht eingesetzten Karten gefunden.</p>';
 }
 
@@ -3601,7 +3621,7 @@ function arenaRenderBattle() {
     if(pe)pe.innerHTML=arenaStatusMarkup([{label:"🛡 Schild",turns:b.playerShield||0},{label:"☠ Gift",turns:b.playerPoison||0},{label:"⬇ Schwäche",turns:b.playerWeak||0}].filter(x=>x.turns));
     if(ee)ee.innerHTML=arenaStatusMarkup([{label:"☠ Gift",turns:b.enemyPoison||0},{label:"⛓ Betäubt",turns:b.enemyStun||0},{label:"⬇ Schwäche",turns:b.enemyWeak||0}].filter(x=>x.turns));
     const hand=document.getElementById("arenaHand");
-    hand.innerHTML=b.hand.map((c,i)=>`<button class="playing-card arena-battle-card ${c.rarityClass} ${c.variantClass}" ${b.over||c.cost>b.playerEnergy?"disabled":""} onclick="arenaPlayCard(${i})" title="${arenaEscape(c.abilityText||c.definition)}"><div class="playing-card-top"><span>${arenaEscape(c.rarity)}</span><span class="card-cost">${c.cost}</span></div><div class="playing-card-art" style="${c.artStyle}"></div><strong>${arenaEscape(c.name)}</strong><span class="tag">${arenaEscape(c.cardType)}</span><div class="playing-card-stats"><span>⚔ ${c.attack}</span><span>🛡 ${c.defense}</span></div><div class="arena-battle-ability"><strong>${arenaEscape(c.ability||"Kartenfähigkeit")}</strong><small>${arenaEscape(c.abilityText||"Kein zusätzlicher Effekt")}</small></div></button>`).join("") || '<p class="arena-note">Keine Karten mehr auf der Hand. Beende deinen Zug, um weiterzuziehen.</p>';
+    hand.innerHTML=b.hand.map((c,i)=>`<button class="playing-card arena-battle-card ${c.rarityClass} ${c.variantClass}" ${b.over||c.cost>b.playerEnergy?"disabled":""} onclick="arenaPlayCard(${i})" title="${arenaEscape(c.abilityText||c.definition)}"><div class="playing-card-top"><span>${arenaEscape(c.rarity)}</span><span class="card-cost">${c.cost}</span></div><div class="playing-card-art" style="${c.artStyle}"></div><strong>${arenaEscape(c.name)}</strong><span class="tag">${arenaEscape(c.cardType)}</span><div class="playing-card-stats"><span>⚡ ${c.cost}</span><span>⚔ ${c.attack}</span><span>🛡 ${c.defense}</span></div><div class="arena-battle-ability"><strong>${arenaEscape(c.ability||"Kartenfähigkeit")}</strong><small>${arenaEscape(c.abilityText||"Kein zusätzlicher Effekt")}</small></div></button>`).join("") || '<p class="arena-note">Keine Karten mehr auf der Hand. Beende deinen Zug, um weiterzuziehen.</p>';
     const log=document.getElementById("arenaLog"); if(log)log.innerHTML=b.log.slice(-12).map(x=>`<div>${arenaEscape(x)}</div>`).join("");
     const end=document.getElementById("arenaEndTurnButton"); if(end)end.disabled=b.over;
     const sound=document.getElementById("arenaSoundButton"); if(sound)sound.textContent=arenaSoundEnabled?"🔊 Sound an":"🔇 Sound aus";
