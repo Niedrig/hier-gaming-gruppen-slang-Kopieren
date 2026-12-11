@@ -396,6 +396,17 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
  .arena-battle-card>strong{font-size:16px}
 }
 
+
+/* Sondereditionen: gleiche Kartenform, aber sichtbar eigene Artworks-Veredelung */
+.playing-card.variant-special{position:relative;isolation:isolate;border-color:#f5d477!important;box-shadow:0 0 0 1px #f7d87966,0 0 24px #d6a94344,inset 0 0 18px #f8df7a12}
+.playing-card.variant-special .playing-card-art{filter:saturate(1.35) contrast(1.08);}
+.playing-card.variant-special .playing-card-art:before{display:block;content:"";position:absolute;z-index:2;inset:-45% -80%;width:auto;height:auto;border:0;border-radius:0;transform:rotate(25deg) translateX(-120%);background:linear-gradient(90deg,transparent 34%,#ffffff08 43%,#fff9c9a8 50%,#ffffff12 57%,transparent 66%);animation:specialCardShine 3.8s ease-in-out infinite;pointer-events:none}
+.playing-card.variant-special .special-edition-label{display:block;margin:0 2px 7px;padding:4px 6px;border-radius:5px;text-align:center;font-size:8px;font-weight:1000;letter-spacing:1px;color:#ffe7a0;background:linear-gradient(90deg,#7c531e,#c89a39,#76501d);border:1px solid #ffe6a266}
+.special-edition-label{display:none}
+@keyframes specialCardShine{0%,55%{transform:rotate(25deg) translateX(-130%);opacity:0}70%{opacity:1}100%{transform:rotate(25deg) translateX(130%);opacity:0}}
+.arena-battle-card.variant-special{border-color:#f5d477!important;box-shadow:0 0 0 1px #f7d87966,0 0 18px #d6a94344}
+.arena-battle-card.variant-special .playing-card-art{filter:saturate(1.4) contrast(1.1) brightness(1.08)}
+.arena-special-tag{display:block;padding:3px 5px;margin:0 0 5px;text-align:center;font-size:8px;font-weight:900;letter-spacing:.8px;color:#ffe7a0;background:linear-gradient(90deg,#76501d,#c89a39,#76501d);border-radius:4px}
 </style>
 </head>
 <body>
@@ -2784,25 +2795,57 @@ function getCardDefinition(card) {
     return card.definition || card.explanation || "Keine Erklärung vorhanden.";
 }
 
-// Einheitliche, stabile Kartenwerte: vorhandene Supabase-Werte haben Vorrang.
-// Fehlende Werte werden aus Kartenname + Seltenheit berechnet und bleiben dadurch immer gleich.
-function getCardStats(card) {
+// Individuelles Kartenprofil: Jede Duden-Karte erhält anhand ihres Namens
+// einen stabilen Archetyp. Damit unterscheiden sich Werte UND Fähigkeiten.
+function getCardProfile(card) {
     const rarity = String(card.rarity || "Gewöhnlich").toLowerCase();
     const tier = rarity.includes("mythisch") ? 5 : rarity.includes("unerreicht") ? 6 : rarity.includes("legend") ? 4 : rarity.includes("episch") ? 3 : rarity.includes("selten") ? 2 : rarity.includes("ungewöhnlich") ? 1 : 0;
     const name = normalizeArtworkName(getCardName(card));
+    const variantKey = String(card.variant_key || card.visual_style || "standard").toLowerCase();
     let hash = 2166136261;
-    for (const ch of (name || "karte")) hash = Math.imul(hash ^ ch.charCodeAt(0), 16777619) >>> 0;
-    const scale = [1,1.08,1.18,1.3,1.43,1.57,1.72][tier];
-    const rawAttack = 4 + (hash % 7) + tier * 2;
-    const rawDefense = 3 + ((hash >>> 5) % 7) + tier * 2;
-    const rawCost = 1 + ((hash >>> 11) % 3) + Math.floor(tier / 2);
+    for (const ch of (name + "|" + variantKey)) hash = Math.imul(hash ^ ch.charCodeAt(0), 16777619) >>> 0;
+    const archetypes = [
+        {key:"striker",name:"Sturmangriff",text:"Verursacht beim Ausspielen zusätzlichen Schaden.",attack:8,defense:1,cost:3,effect:"bonusDamage"},
+        {key:"guardian",name:"Bollwerk",text:"Baut einen Schild auf, der eingehenden Schaden abfängt.",attack:2,defense:9,cost:3,effect:"shield"},
+        {key:"venom",name:"Giftklinge",text:"Vergiftet den Gegner. Gift verursacht Folgeschaden.",attack:5,defense:3,cost:2,effect:"poison"},
+        {key:"medic",name:"Notfallheilung",text:"Stellt einen Teil deiner Lebenspunkte wieder her.",attack:2,defense:7,cost:3,effect:"heal"},
+        {key:"breaker",name:"Schildbrecher",text:"Entfernt gegnerische Schilde und trifft besonders hart.",attack:10,defense:0,cost:4,effect:"pierce"},
+        {key:"battery",name:"Energie-Kern",text:"Gibt dir nach dem Ausspielen zusätzliche Energie.",attack:3,defense:4,cost:1,effect:"energy"},
+        {key:"trickster",name:"Störsignal",text:"Schwächt den Gegner und kann seinen Zug stören.",attack:4,defense:5,cost:2,effect:"weaken"},
+        {key:"vampire",name:"Seelenraub",text:"Ein Teil des verursachten Schadens heilt dich.",attack:7,defense:2,cost:4,effect:"lifesteal"},
+        {key:"tactician",name:"Taktik-Karte",text:"Zieht eine zusätzliche Karte vom Stapel.",attack:3,defense:6,cost:2,effect:"draw"},
+        {key:"berserker",name:"Überladung",text:"Ein kritischer Treffer verstärkt deinen Angriff deutlich.",attack:11,defense:1,cost:4,effect:"critical"},
+        {key:"scout",name:"Aufklärung",text:"Spielt günstig und bereitet deinen nächsten Angriff vor.",attack:5,defense:4,cost:1,effect:"nextBoost"},
+        {key:"saboteur",name:"Sabotage",text:"Schwächt die gegnerische Verteidigung für mehrere Runden.",attack:4,defense:3,cost:2,effect:"weaken"},
+        {key:"guardianAngel",name:"Schutzengel",text:"Erzeugt einen kleineren Schild und heilt dich leicht.",attack:1,defense:8,cost:4,effect:"sanctuary"},
+        {key:"artillery",name:"Artillerie",text:"Teurer Flächentreffer mit hohem Direktschaden.",attack:13,defense:0,cost:5,effect:"heavyHit"},
+        {key:"wildcard",name:"Chaos-Effekt",text:"Ein unberechenbarer Effekt: Schaden, Schild oder Energie.",attack:6,defense:4,cost:3,effect:"chaos"},
+        {key:"plain",name:"Standardkarte",text:"Keine Zusatzfähigkeit. Dafür gute Werte für die Kosten.",attack:7,defense:5,cost:2,effect:"none"}
+    ];
+    const archetype = archetypes[hash % archetypes.length];
+    const jitterA = ((hash >>> 5) % 5) - 2;
+    const jitterD = ((hash >>> 11) % 5) - 2;
+    const jitterC = ((hash >>> 17) % 3) - 1;
+    const rarityMult = [1,1.08,1.18,1.31,1.48,1.68,1.85][tier];
+    // Datenbankwerte werden nur als grobe Orientierung verwendet; individuelle Profile verhindern identische Karten.
+    const dbA = Number(card.attack), dbD = Number(card.defense), dbC = Number(card.energy_cost);
+    let attack = Math.max(1, Math.round((archetype.attack + jitterA + (Number.isFinite(dbA) ? Math.min(3, dbA * .12) : 0)) * rarityMult));
+    let defense = Math.max(0, Math.round((archetype.defense + jitterD + (Number.isFinite(dbD) ? Math.min(3, dbD * .12) : 0)) * rarityMult));
+    let cost = Math.max(1, Math.min(7, archetype.cost + jitterC + (tier >= 4 ? 1 : 0) + (Number.isFinite(dbC) && dbC > 0 ? (dbC >= 5 ? 1 : 0) : 0)));
+    const specialWords = /sonder|special|alternate|altart|prisma|prism|holo|foil|gold|glitch|neon|secret|limited|exklusiv/i;
+    const explicitSpecial = specialWords.test(variantKey) || tier >= 4;
+    const specialNames = ["PRISMA", "NEON", "GLITCH", "GOLDEN", "VOID", "HOLO"];
+    const special = explicitSpecial || (hash % 13 === 0);
+    const specialName = explicitSpecial && specialWords.test(variantKey) ? String(card.variant_key || card.visual_style) : specialNames[(hash >>> 8) % specialNames.length];
+    if (special) { attack = Math.round(attack * 1.16); defense = Math.round(defense * 1.14); }
     return {
-        attack: card.attack !== null && card.attack !== undefined ? Math.max(0, Number(card.attack) || 0) : Math.round(rawAttack * scale),
-        defense: card.defense !== null && card.defense !== undefined ? Math.max(0, Number(card.defense) || 0) : Math.round(rawDefense * scale),
-        cost: card.energy_cost !== null && card.energy_cost !== undefined ? Math.max(0, Number(card.energy_cost) || 0) : Math.min(7, rawCost),
-        rarityTier: tier
+        attack, defense, cost, rarityTier:tier, archetype,
+        abilityName: card.ability_name && !/standard|keine|normal/i.test(card.ability_name) ? card.ability_name : archetype.name,
+        abilityText: card.ability_text && !/keine zusatz|keine fähigkeit|standard/i.test(card.ability_text) ? card.ability_text : archetype.text,
+        special, specialName, variantKey
     };
 }
+function getCardStats(card) { return getCardProfile(card); }
 
 function getRarityClass(rarity) {
     const value = String(rarity || "Gewöhnlich").toLowerCase();
@@ -2831,7 +2874,7 @@ function getDudenArtworkIndex(card){
  return -1;
 }
 function getArtworkPosition(index){if(index<0)return "0% 0%";const col=index%10,row=Math.floor(index/10);return `${(col/9)*100}% ${(row/4)*100}%`;}
-function getVariantClass(card){const rarity=String(card.rarity||"").toLowerCase();if(rarity.includes("myth"))return "variant-mythic";if(rarity.includes("legend"))return "variant-legendary";if(/foil|holo|glanz|glitzer/i.test(String(card.visual_style||"")))return "variant-foil";return "";}
+function getVariantClass(card){const rarity=String(card.rarity||"").toLowerCase();const style=String(card.variant_key||card.visual_style||"");if(/myth|mythisch/.test(rarity))return "variant-mythic variant-special";if(/legend/.test(rarity))return "variant-legendary variant-special";if(/sonder|special|alternate|prisma|prism|holo|foil|gold|glitch|neon|secret|limited|exklusiv/i.test(style))return "variant-foil variant-special";return "";}
 
 function createCardHTML(playerCard) {
     const card = getCardData(playerCard);
@@ -2842,11 +2885,13 @@ function createCardHTML(playerCard) {
     const stats = getCardStats(card);
     const attack = stats.attack;
     const defense = stats.defense;
-    const cost = card.energy_cost ?? card.cost ?? stats.cost;
+    const cost = stats.cost;
+    const abilityName = stats.abilityName;
+    const abilityText = stats.abilityText;
     const rarityClass = getRarityClass(rarity);
     const artworkIndex = getDudenArtworkIndex(card);
     const artworkPosition = getArtworkPosition(artworkIndex);
-    const variantClass = getVariantClass(card);
+    const variantClass = getVariantClass(card) + (stats.special ? " variant-special" : "");
     const variantName = card.variant_key || card.visual_style || type;
     const symbol = /blitz|macht|stoß|ult|schrei/i.test(name) ? "ϟ" :
         /messer|slice|schwert|angriff/i.test(name) ? "⚔" :
@@ -2866,6 +2911,7 @@ function createCardHTML(playerCard) {
             <h3>${escapeHTML(name)}</h3>
             <span class="tag">${escapeHTML(type)}</span>
             <span class="variant-label">${escapeHTML(rarity)}${variantName && variantName !== type ? " · "+escapeHTML(variantName) : ""}</span>
+            ${stats.special ? `<span class="special-edition-label">✦ ${escapeHTML(stats.specialName)}-EDITION · BONUSWERTE</span>` : ""}
             <p class="playing-card-definition">${escapeHTML(definition)}</p>
             <div class="playing-card-stats">
                 <span title="Energiekosten">⚡ ${escapeHTML(cost)}</span>
@@ -2873,8 +2919,8 @@ function createCardHTML(playerCard) {
                 <span title="Verteidigung">🛡️ ${escapeHTML(defense)}</span>
             </div>
             <div class="card-ability">
-                <strong>${escapeHTML(card.ability_name || "Grundeffekt")}</strong>
-                <p>${escapeHTML(card.ability_text || "Keine Spezialfähigkeit – diese Karte setzt auf ihre Grundwerte.")}</p>
+                <strong>${escapeHTML(abilityName)}</strong>
+                <p>${escapeHTML(abilityText)}</p>
             </div>
             <div class="card-copy-number">Einzelne Sammelkarte</div>
         </article>
@@ -3380,19 +3426,24 @@ let arenaDeckDirty = false;
 
 function arenaCard(playerCard) {
     const c = getCardData(playerCard);
+    const profile = getCardProfile(c);
     return {
         instanceId: playerCard.id,
         name: getCardName(c),
         definition: getCardDefinition(c),
         rarity: c.rarity || "Gewöhnlich",
         rarityClass: getRarityClass(c.rarity),
-        variantClass: getVariantClass(c),
-        cardType: c.card_type || "Standard",
-        cost: Math.max(0, Math.min(10, getCardStats(c).cost)),
-        attack: getCardStats(c).attack,
-        defense: getCardStats(c).defense,
-        ability: c.ability_name || "",
-        abilityText: c.ability_text || "",
+        variantClass: getVariantClass(c) + (profile.special ? " variant-special" : ""),
+        cardType: c.card_type || profile.archetype.name,
+        archetype: profile.archetype.key,
+        effect: profile.archetype.effect,
+        cost: Math.max(1, Math.min(7, profile.cost)),
+        attack: profile.attack,
+        defense: profile.defense,
+        ability: profile.abilityName,
+        abilityText: profile.abilityText,
+        special: profile.special,
+        specialName: profile.specialName,
         artStyle: arenaCardArtworkStyle(c)
     };
 }
@@ -3672,7 +3723,7 @@ function arenaRenderBattle() {
     if(pe)pe.innerHTML=arenaStatusMarkup([{label:"🛡 Schild",turns:b.playerShield||0},{label:"☠ Gift",turns:b.playerPoison||0},{label:"⬇ Schwäche",turns:b.playerWeak||0}].filter(x=>x.turns));
     if(ee)ee.innerHTML=arenaStatusMarkup([{label:"☠ Gift",turns:b.enemyPoison||0},{label:"⛓ Betäubt",turns:b.enemyStun||0},{label:"⬇ Schwäche",turns:b.enemyWeak||0}].filter(x=>x.turns));
     const hand=document.getElementById("arenaHand");
-    hand.innerHTML=b.hand.map((c,i)=>`<button class="playing-card arena-battle-card ${c.rarityClass} ${c.variantClass}" ${b.over||c.cost>b.playerEnergy?"disabled":""} onclick="arenaPlayCard(${i})" title="${arenaEscape(c.abilityText||c.definition)}"><div class="playing-card-top"><span>${arenaEscape(c.rarity)}</span><span class="card-cost">${c.cost}</span></div><div class="playing-card-art" style="${c.artStyle}"></div><strong>${arenaEscape(c.name)}</strong><span class="tag">${arenaEscape(c.cardType)}</span><div class="playing-card-stats"><span>⚡ ${c.cost}</span><span>⚔ ${c.attack}</span><span>🛡 ${c.defense}</span></div><div class="arena-battle-ability"><strong>${arenaEscape(c.ability||"Kartenfähigkeit")}</strong><small>${arenaEscape(c.abilityText||"Kein zusätzlicher Effekt")}</small></div></button>`).join("") || '<p class="arena-note">Keine Karten mehr auf der Hand. Beende deinen Zug, um weiterzuziehen.</p>';
+    hand.innerHTML=b.hand.map((c,i)=>`<button class="playing-card arena-battle-card ${c.rarityClass} ${c.variantClass}" ${b.over||c.cost>b.playerEnergy?"disabled":""} onclick="arenaPlayCard(${i})" title="${arenaEscape(c.abilityText||c.definition)}"><div class="playing-card-top"><span>${arenaEscape(c.rarity)}</span><span class="card-cost">${c.cost}</span></div><div class="playing-card-art" style="${c.artStyle}"></div>${c.special?`<span class="arena-special-tag">✦ ${arenaEscape(c.specialName)}-EDITION</span>`:""}<strong>${arenaEscape(c.name)}</strong><span class="tag">${arenaEscape(c.cardType)}</span><div class="playing-card-stats"><span>⚡ ${c.cost}</span><span>⚔ ${c.attack}</span><span>🛡 ${c.defense}</span></div><div class="arena-battle-ability"><strong>${arenaEscape(c.ability||"Kartenfähigkeit")}</strong><small>${arenaEscape(c.abilityText||"Kein zusätzlicher Effekt")}</small></div></button>`).join("") || '<p class="arena-note">Keine Karten mehr auf der Hand. Beende deinen Zug, um weiterzuziehen.</p>';
     const log=document.getElementById("arenaLog"); if(log)log.innerHTML=b.log.slice(-12).map(x=>`<div>${arenaEscape(x)}</div>`).join("");
     const end=document.getElementById("arenaEndTurnButton"); if(end)end.disabled=b.over;
     const sound=document.getElementById("arenaSoundButton"); if(sound)sound.textContent=arenaSoundEnabled?"🔊 Sound an":"🔇 Sound aus";
@@ -3681,16 +3732,33 @@ function arenaRenderBattle() {
 function arenaApplyCardAbility(card, damage) {
     const b=arenaBattle; const text=(card.ability+" "+card.abilityText+" "+card.cardType).toLowerCase();
     let finalDamage=damage; const messages=[];
-    if(/krit|critical|doppel|double|verstärkt|explosiv/.test(text)){finalDamage=Math.ceil(finalDamage*1.5);messages.push("kritischer Treffer");}
-    if(/durchschlag|pierc|schild ignor|panzerbrech/.test(text)){b.enemyShield=0;messages.push("durchdringt den Schild");}
-    if(/gift|poison|vergift/.test(text)){b.enemyPoison=Math.max(b.enemyPoison,2);messages.push("Gift für 2 Runden");}
+    // Jede automatisch erzeugte Kartenklasse hat eine echte, eigene Kampfmechanik.
+    switch(card.effect) {
+        case "bonusDamage": finalDamage += 3; messages.push("+3 Angriffsschaden"); break;
+        case "shield": { const v=Math.max(4,card.defense+4); b.playerShield+=v; messages.push(`${v} Schild`); arenaSfx("shield"); break; }
+        case "poison": b.enemyPoison=Math.max(b.enemyPoison,3); messages.push("Gift für 3 Runden"); break;
+        case "heal": { const v=Math.max(4,Math.round(card.defense*1.5)); b.playerHp=Math.min(b.playerMaxHp,b.playerHp+v); messages.push(`heilt ${v} HP`); arenaSfx("heal"); break; }
+        case "pierce": b.enemyShield=0; finalDamage+=2; messages.push("Schilddurchbruch +2"); break;
+        case "energy": b.playerEnergy=Math.min(6,b.playerEnergy+1); messages.push("+1 Energie"); break;
+        case "weaken": b.enemyWeak=Math.max(b.enemyWeak,2); b.enemyStun=Math.max(b.enemyStun,1); messages.push("Gegner geschwächt und gestört"); break;
+        case "lifesteal": { const v=Math.max(1,Math.floor(finalDamage*.3)); b.playerHp=Math.min(b.playerMaxHp,b.playerHp+v); messages.push(`${v} Lebensraub`); arenaSfx("heal"); break; }
+        case "draw": { const v=arenaDrawCards(1); if(v) messages.push("zieht 1 Zusatzkarte"); break; }
+        case "critical": finalDamage=Math.ceil(finalDamage*1.6); messages.push("kritischer Treffer"); break;
+        case "nextBoost": b.nextAttackBonus=(b.nextAttackBonus||0)+4; messages.push("nächster Angriff +4"); break;
+        case "sanctuary": { const sh=Math.max(3,Math.round(card.defense*.65)); const hp=3; b.playerShield+=sh; b.playerHp=Math.min(b.playerMaxHp,b.playerHp+hp); messages.push(`${sh} Schild und ${hp} HP`); arenaSfx("heal"); break; }
+        case "heavyHit": finalDamage+=Math.max(4,Math.round(card.attack*.35)); messages.push("Artillerie-Bonus"); break;
+        case "chaos": { const roll=(card.attack+card.defense+card.cost+b.turn)%3; if(roll===0){b.enemyPoison=Math.max(b.enemyPoison,2);messages.push("Chaos: Gift");}else if(roll===1){b.playerShield+=5;messages.push("Chaos: +5 Schild");}else{b.playerEnergy=Math.min(6,b.playerEnergy+1);messages.push("Chaos: +1 Energie");} break; }
+    }
+    if(/krit|critical|doppel|double|verstärkt|explosiv/.test(text) && card.effect !== "critical"){finalDamage=Math.ceil(finalDamage*1.5);messages.push("kritischer Treffer");}
+    if(card.effect !== "pierce" && /durchschlag|pierc|schild ignor|panzerbrech/.test(text)){b.enemyShield=0;messages.push("durchdringt den Schild");}
+    if(card.effect !== "poison" && /gift|poison|vergift/.test(text)){b.enemyPoison=Math.max(b.enemyPoison,2);messages.push("Gift für 2 Runden");}
     if(/betäub|stun|einfrier|freeze|lähm/.test(text)){b.enemyStun=Math.max(b.enemyStun,1);messages.push("Gegner wird betäubt");}
-    if(/heil|regener|heal|lebenspunkt/.test(text)){const heal=Math.max(3,4+Math.floor(card.defense/2));b.playerHp=Math.min(b.playerMaxHp,b.playerHp+heal);messages.push(`heilt ${heal} HP`);arenaSfx("heal");}
-    if(/schild|block|barriere|defens|schutz/.test(text)){const shield=Math.max(2,card.defense+3);b.playerShield+=shield;messages.push(`${shield} Schild`);arenaSfx("shield");}
-    if(/lebensraub|lifesteal|absaug/.test(text)){const heal=Math.max(1,Math.floor(finalDamage*.35));b.playerHp=Math.min(b.playerMaxHp,b.playerHp+heal);messages.push(`${heal} Lebensraub`);arenaSfx("heal");}
-    if(/energie|auflad|mana|stromstoß/.test(text)){b.playerEnergy=Math.min(6,b.playerEnergy+1);messages.push("+1 Energie");}
-    if(/ziehen|draw|nachzieh/.test(text)){const n=arenaDrawCards(1);if(n)messages.push("zieht 1 Karte");}
-    if(/schwäch|weaken|verlangsam|nerf/.test(text)){b.enemyWeak=Math.max(b.enemyWeak,2);messages.push("Gegner wird geschwächt");}
+    if(card.effect !== "heal" && /heil|regener|heal|lebenspunkt/.test(text)){const heal=Math.max(3,4+Math.floor(card.defense/2));b.playerHp=Math.min(b.playerMaxHp,b.playerHp+heal);messages.push(`heilt ${heal} HP`);arenaSfx("heal");}
+    if(card.effect !== "shield" && /schild|block|barriere|defens|schutz/.test(text)){const shield=Math.max(2,card.defense+3);b.playerShield+=shield;messages.push(`${shield} Schild`);arenaSfx("shield");}
+    if(card.effect !== "lifesteal" && /lebensraub|lifesteal|absaug/.test(text)){const heal=Math.max(1,Math.floor(finalDamage*.35));b.playerHp=Math.min(b.playerMaxHp,b.playerHp+heal);messages.push(`${heal} Lebensraub`);arenaSfx("heal");}
+    if(card.effect !== "energy" && /energie|auflad|mana|stromstoß/.test(text)){b.playerEnergy=Math.min(6,b.playerEnergy+1);messages.push("+1 Energie");}
+    if(card.effect !== "draw" && /ziehen|draw|nachzieh/.test(text)){const n=arenaDrawCards(1);if(n)messages.push("zieht 1 Karte");}
+    if(card.effect !== "weaken" && /schwäch|weaken|verlangsam|nerf/.test(text)){b.enemyWeak=Math.max(b.enemyWeak,2);messages.push("Gegner wird geschwächt");}
     if(/brand|brennen|burn/.test(text)){b.enemyPoison=Math.max(b.enemyPoison,2);messages.push("Brand für 2 Runden");}
     if(/wut|rage|angriffsschub|buff/.test(text)){b.nextAttackBonus=(b.nextAttackBonus||0)+3;messages.push("nächster Angriff +3");}
     return {damage:finalDamage,messages};
