@@ -408,6 +408,45 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 .arena-battle-card.variant-special .playing-card-art{filter:saturate(1.4) contrast(1.1) brightness(1.08)}
 .arena-special-tag{display:block;padding:3px 5px;margin:0 0 5px;text-align:center;font-size:8px;font-weight:900;letter-spacing:.8px;color:#ffe7a0;background:linear-gradient(90deg,#76501d,#c89a39,#76501d);border-radius:4px}
 </style>
+
+<style id="all-in-one-polish">
+:root{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 12% -10%,#34245a55,transparent 36%),radial-gradient(ellipse at 100% 20%,#123b5b35,transparent 30%),var(--bg);}
+button,.category,.cardtab,.game-card,.booster-card,.playing-card,.arena-panel{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease}
+button:not(:disabled):hover{transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}
+.hero{position:relative;overflow:hidden;border:1px solid #a78bfa35;box-shadow:0 18px 55px #0004,inset 0 1px #ffffff12}
+.hero:after{content:"";position:absolute;inset:auto -12% -75% 35%;height:220px;background:radial-gradient(ellipse,#8b5cf633,transparent 68%);pointer-events:none}
+.cardgame-stats{gap:12px}
+.cardgame-stats .game-stat{border:1px solid #ffffff12;background:linear-gradient(145deg,#222536,#171a26);box-shadow:0 8px 24px #0003}
+.cardgame-tabs{position:sticky;top:8px;z-index:20;padding:8px;border:1px solid #ffffff14;border-radius:16px;background:#11131deF;backdrop-filter:blur(16px);box-shadow:0 10px 30px #0005}
+.cardtab.active{box-shadow:0 0 0 1px #a78bfa66 inset,0 6px 20px #8b5cf633}
+.playing-card{box-shadow:0 14px 28px #0005,0 0 0 1px #ffffff0b inset}
+.playing-card:hover{transform:translateY(-5px) rotate(-.35deg);box-shadow:0 20px 40px #0008,0 0 24px #8b5cf633}
+.playing-card-art{background-color:#171827}
+.collection-tools{display:grid;grid-template-columns:minmax(220px,1.6fr) repeat(2,minmax(170px,.8fr));gap:10px;margin:12px 0}
+.collection-tools .search{margin:0;min-width:0}
+.collection-tools select{width:100%;min-width:0;padding:12px 13px;border:1px solid #ffffff20;border-radius:11px;background:#1a1d2a;color:#fff}
+.collection-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 16px;padding:10px 13px;border:1px solid #ffffff12;border-radius:11px;background:#ffffff06;color:#b9bfd0;font-size:12px}
+.collection-summary strong{color:#fff}
+.arena-player-code{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:12px;border:1px solid #8b5cf644;border-radius:12px;background:linear-gradient(120deg,#8b5cf61b,#3b82f611)}
+.arena-player-code small{display:block;color:#aeb5c8;font-size:9px;font-weight:900;letter-spacing:1.5px;margin-bottom:5px}
+.arena-player-code strong{display:block;max-width:100%;overflow-wrap:anywhere;color:#eee8ff;font-size:11px;font-family:ui-monospace,monospace}
+.arena-player-code button{flex:0 0 auto}
+.arena-panel{border:1px solid #ffffff16;background:linear-gradient(145deg,#1b1e2b,#121521);box-shadow:0 12px 34px #0003}
+.arena-pick-card:hover{transform:translateY(-3px);border-color:#a78bfa;box-shadow:0 12px 24px #0005}
+.arena-slot{border:1px solid #ffffff12;background:#ffffff06}
+.game-card{border:1px solid #ffffff16;background:linear-gradient(145deg,#202436,#151824)}
+.game-card:hover,.booster-card:hover{transform:translateY(-4px);border-color:#a78bfa88;box-shadow:0 18px 34px #0005}
+.booster-card{overflow:hidden}
+.daily-reward-grid>div{border:1px solid #ffffff14;background:linear-gradient(145deg,#24283a,#171a26);border-radius:12px;padding:14px}
+.cardgame-footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:18px;border-top:1px solid #ffffff12}
+.cardgame-footer .game-status{flex:1;min-width:180px}
+@media(max-width:850px){.collection-tools{grid-template-columns:1fr 1fr}.collection-tools .search{grid-column:1/-1}.cardgame-tabs{top:4px;overflow-x:auto;flex-wrap:nowrap}.cardgame-tabs .cardtab{white-space:nowrap;flex:0 0 auto}}
+@media(max-width:560px){.collection-tools{grid-template-columns:1fr}.collection-tools .search{grid-column:auto}.arena-player-code{align-items:flex-start;flex-direction:column}.arena-player-code button{width:100%}.collection-summary{align-items:flex-start;flex-direction:column}.cardgame-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+
 </head>
 <body>
 <header>
@@ -459,18 +498,12 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
       <div class="games-header">
         <div>
           <h2>🎮 Minispiele</h2>
-          <p style="color:var(--muted)">Die Spiele unseres Freundeskreises.</p>
+          <p style="color:var(--muted)">Die Spiele unseres Freundeskreises – spiele, sammle Punkte und sichere dir tägliche Kartenbelohnungen.</p>
         </div>
         <button class="secondary" onclick="showDictionary()">← Wörterbuch</button>
       </div>
 
       <div id="gameMenu" class="games-grid">
-        <div class="game-card">
-          <div class="game-icon">🦫</div>
-          <h3>Biber-Jagd</h3>
-          <p>Eine Moorhuhn-artige Waldjagd. Triff den Biber und seltene Bonusziele in 60 Sekunden.</p>
-          <button onclick="openGame('beaverGame')">Spielen</button>
-        </div>
         <div class="game-card">
           <div class="game-icon">🧠</div>
           <h3>Insider-Quiz</h3>
@@ -625,7 +658,16 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
             </div>
             <button class="secondary" onclick="loadPlayerData()">Aktualisieren</button>
           </div>
-          <input id="cardSearch" class="search" placeholder="Karte suchen ..." oninput="renderPlayerCards()">
+          <div class="collection-tools">
+            <input id="cardSearch" class="search" placeholder="🔎 Karte, Fähigkeit oder Begriff suchen ..." oninput="renderPlayerCards()">
+            <select id="collectionRarity" aria-label="Seltenheit filtern" onchange="renderPlayerCards()">
+              <option value="">Alle Seltenheiten</option><option>Gewöhnlich</option><option>Ungewöhnlich</option><option>Selten</option><option>Episch</option><option>Legendär</option><option>Mythisch</option><option>Unerreicht</option>
+            </select>
+            <select id="collectionSort" aria-label="Sammlung sortieren" onchange="renderPlayerCards()">
+              <option value="newest">Neueste zuerst</option><option value="name">Name A–Z</option><option value="attack">Angriff: hoch → niedrig</option><option value="defense">Verteidigung: hoch → niedrig</option><option value="cost">Energie: niedrig → hoch</option><option value="rarity">Seltenheit: hoch → niedrig</option>
+            </select>
+          </div>
+          <div class="collection-summary" id="collectionSummary"></div>
           <div id="playerCardGrid" class="playing-card-grid"></div>
         </section>
 
@@ -705,12 +747,13 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
             </div>
             <div class="arena-panel">
               <h4>👥 PvP – Spieler herausfordern</h4>
-              <label for="arenaOpponentId">Spieler-UUID des Gegners</label>
-              <input id="arenaOpponentId" placeholder="UUID des Supabase-Spielerkontos">
+              <div class="arena-player-code"><div><small>DEINE SPIELER-ID</small><strong id="arenaMyPlayerId">Nach Anmeldung verfügbar</strong></div><button class="secondary" onclick="arenaCopyPlayerId()">ID kopieren</button></div>
+              <label for="arenaOpponentId">Spieler-ID deines Freundes</label>
+              <input id="arenaOpponentId" placeholder="Füge die Spieler-ID deines Freundes ein">
               <button onclick="arenaCreateChallenge()">Herausforderung senden</button>
               <button class="secondary" onclick="arenaLoadChallenges()">Herausforderungen aktualisieren</button>
               <div id="arenaPvpList" class="arena-list"><p class="arena-note">Noch keine Herausforderungen geladen.</p></div>
-              <p class="arena-note">Hinweis: Die Herausforderung wird in deiner Tabelle „duels“ gespeichert. Für ein vollständig synchronisiertes PvP-Zugspiel sind zusätzlich passende RLS-Regeln und serverseitige Zugvalidierung erforderlich.</p>
+              <p class="arena-note">Herausforderungen werden in Supabase gespeichert. Das Annehmen ist bereits eingebaut; ein echtes synchronisiertes PvP-Match benötigt zusätzlich die passende serverseitige Spiel-Engine. Es wird hier nichts als fertiger Live-Kampf ausgegeben, solange diese Absicherung fehlt.</p>
             </div>
           </div>
           <div id="arenaBattlePanel" class="arena-panel arena-battlefield" style="display:none">
@@ -751,7 +794,7 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
   </main>
 </div>
 
-<footer>Hier Gaming & Gruppen Slang · Unser eigener Gruppen-Duden</footer>
+<footer>Hier Gaming & Gruppen Slang · Unser eigener Gruppen-Duden · Arena Edition</footer>
 
 <!-- BIBER-BOT -->
 <div class="biber is-alive" id="biber">
@@ -3869,6 +3912,74 @@ const arenaOriginalShowCardTab = showCardTab;
 showCardTab = function(tab, button) {
     arenaOriginalShowCardTab(tab, button);
     if((tab==="deckbuilder" || tab==="duels") && currentPlayer) { arenaLoadDecks(); if(tab==="duels") arenaLoadChallenges(); }
+};
+
+
+
+// =============================================
+// GESAMT-POLISH: SAMMLUNG, SPIELER-ID & SICHERE UI
+// =============================================
+function renderPlayerCards() {
+    const container = document.getElementById("playerCardGrid");
+    if (!container) return;
+    const search = (document.getElementById("cardSearch")?.value || "").toLowerCase().trim();
+    const rarity = document.getElementById("collectionRarity")?.value || "";
+    const sort = document.getElementById("collectionSort")?.value || "newest";
+    const rarityOrder = {Gewöhnlich:0,Ungewöhnlich:1,Selten:2,Episch:3,Legendär:4,Mythisch:5,Unerreicht:6};
+    const filtered = playerCards.filter(playerCard => {
+        const card = getCardData(playerCard);
+        const profile = getCardStats(card);
+        const haystack = [getCardName(card),getCardDefinition(card),card.rarity,card.category,card.ability_name,card.ability_text,profile.abilityName,profile.abilityText,profile.specialName].join(" ").toLowerCase();
+        return (!search || haystack.includes(search)) && (!rarity || String(card.rarity || "Gewöhnlich") === rarity);
+    });
+    filtered.sort((a,b) => {
+        const x=getCardData(a), y=getCardData(b), sx=getCardStats(x), sy=getCardStats(y);
+        if(sort==="name") return getCardName(x).localeCompare(getCardName(y),"de");
+        if(sort==="attack") return sy.attack-sx.attack;
+        if(sort==="defense") return sy.defense-sx.defense;
+        if(sort==="cost") return sx.cost-sy.cost;
+        if(sort==="rarity") return (rarityOrder[y.rarity]??0)-(rarityOrder[x.rarity]??0);
+        return new Date(b.created_at||0)-new Date(a.created_at||0);
+    });
+    const summary=document.getElementById("collectionSummary");
+    if(summary){
+        const special=playerCards.filter(c=>getCardStats(getCardData(c)).special).length;
+        const unique=new Set(playerCards.map(c=>getCardName(getCardData(c)).toLowerCase())).size;
+        summary.innerHTML=`<span><strong>${playerCards.length}</strong> Karten insgesamt · <strong>${unique}</strong> verschiedene Begriffe</span><span><strong>${special}</strong> Sondereditionen · <strong>${filtered.length}</strong> angezeigt</span>`;
+    }
+    if(!filtered.length){container.innerHTML=`<div class="empty">${playerCards.length?"Keine Karte passt zu deinen Filtern.":"Du besitzt noch keine Karten. Öffne dein Starter-Booster!"}</div>`;return;}
+    // Jede physische Kopie bleibt einzeln sichtbar – doppelte Karten werden nie zusammengefasst.
+    container.innerHTML=filtered.map(createCardHTML).join("");
+}
+
+async function arenaCopyPlayerId(){
+    if(!currentPlayer?.id){showMessage("cardGameStatus","Bitte melde dich zuerst an.","#ff8585");return;}
+    try{
+        await navigator.clipboard.writeText(currentPlayer.id);
+        showMessage("cardGameStatus","Deine Spieler-ID wurde kopiert. Schicke sie deinem Freund.","#6ee7a1");
+    }catch(e){
+        const field=document.createElement("textarea");field.value=currentPlayer.id;document.body.appendChild(field);field.select();
+        try{document.execCommand("copy");showMessage("cardGameStatus","Deine Spieler-ID wurde kopiert.","#6ee7a1");}
+        catch(err){showMessage("cardGameStatus","Deine Spieler-ID: "+currentPlayer.id,"#ffcf70");}
+        field.remove();
+    }
+}
+
+const arenaPolishOriginalLoadChallenges = arenaLoadChallenges;
+arenaLoadChallenges = async function(){
+    const idLabel=document.getElementById("arenaMyPlayerId");
+    if(idLabel) idLabel.textContent=currentPlayer?.id || "Nach Anmeldung verfügbar";
+    return arenaPolishOriginalLoadChallenges();
+};
+
+// Die ID bleibt auch sichtbar, wenn der Duell-Tab direkt nach dem Login geöffnet wird.
+const arenaPolishOriginalShowCardTab = showCardTab;
+showCardTab = function(tab,button){
+    arenaPolishOriginalShowCardTab(tab,button);
+    if(tab==="duels"){
+        const idLabel=document.getElementById("arenaMyPlayerId");
+        if(idLabel) idLabel.textContent=currentPlayer?.id || "Nach Anmeldung verfügbar";
+    }
 };
 
 </script>
