@@ -345,6 +345,57 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:600px){.booster-opening-modal{padding:18px 12px;border-radius:17px}.booster-reveal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.booster-reveal-grid .playing-card{min-height:320px}.booster-opening-footer{justify-content:center;text-align:center}.booster-opening-footer span{width:100%}}
 @media(prefers-reduced-motion:reduce){.booster-opening-overlay,.booster-opening-modal,.booster-opening-aura,.booster-reveal-grid .playing-card,.booster-reveal-grid .playing-card-art:before{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 
+
+/* Kampfhand: Karten behalten exakt das Hochformat der Sammlung */
+.arena-hand{
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  align-items:stretch;
+  gap:14px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:12px 8px 18px;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+}
+.arena-battle-card{
+  box-sizing:border-box;
+  flex:0 0 218px !important;
+  width:218px !important;
+  min-width:218px !important;
+  max-width:218px !important;
+  height:390px !important;
+  min-height:390px !important;
+  max-height:390px !important;
+  aspect-ratio:218 / 390;
+  padding:10px !important;
+  border-radius:19px !important;
+  scroll-snap-align:start;
+  overflow:hidden;
+}
+.arena-battle-card .playing-card-art{
+  flex:0 0 190px;
+  width:100%;
+  height:190px !important;
+  min-height:190px !important;
+  max-height:190px !important;
+  margin:0 2px 12px !important;
+  border-radius:12px;
+}
+.arena-battle-card .playing-card-top{flex:0 0 auto;padding:5px 8px 9px}
+.arena-battle-card>strong{flex:0 0 auto;font-size:19px;line-height:1.15;padding:0 4px;margin:0 0 7px}
+.arena-battle-card .tag{flex:0 0 auto;align-self:flex-start;margin:0 4px 8px;padding:4px 8px}
+.arena-battle-card .playing-card-stats{flex:0 0 auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:auto 3px 9px}
+.arena-battle-card .playing-card-stats span{font-size:11px;padding:6px}
+.arena-battle-ability{flex:0 0 auto;margin:0 2px 2px;min-height:48px}
+.arena-battle-ability small{max-height:34px;overflow:hidden}
+@media(max-width:700px){
+ .arena-hand{gap:10px;padding-left:5px;padding-right:5px}
+ .arena-battle-card{flex-basis:190px !important;width:190px !important;min-width:190px !important;max-width:190px !important;height:340px !important;min-height:340px !important;max-height:340px !important;}
+ .arena-battle-card .playing-card-art{flex-basis:155px;height:155px !important;min-height:155px !important;max-height:155px !important}
+ .arena-battle-card>strong{font-size:16px}
+}
+
 </style>
 </head>
 <body>
