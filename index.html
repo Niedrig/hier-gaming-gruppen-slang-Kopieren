@@ -77,6 +77,9 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 .biber-message p{margin:9px 0;color:#e5e2ef;font-size:14px}
 .biber-controls{display:flex;flex-wrap:wrap;gap:6px}
 .biber-controls button{font-size:11px;padding:9px 10px;margin-top:5px}
+.biber-ask-row{display:flex;gap:6px;margin-top:9px}
+.biber-ask-row input{min-width:0;flex:1;width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:9px;background:var(--panel2);color:var(--text);font-size:12px}
+.biber-ask-row button{font-size:11px;padding:8px 10px;white-space:nowrap}
 .biber-character-button{
   border:0;background:none;padding:0;
   width:150px;height:175px;cursor:pointer;
@@ -407,6 +410,27 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 .arena-battle-card.variant-special{border-color:#f5d477!important;box-shadow:0 0 0 1px #f7d87966,0 0 18px #d6a94344}
 .arena-battle-card.variant-special .playing-card-art{filter:saturate(1.4) contrast(1.1) brightness(1.08)}
 .arena-special-tag{display:block;padding:3px 5px;margin:0 0 5px;text-align:center;font-size:8px;font-weight:900;letter-spacing:.8px;color:#ffe7a0;background:linear-gradient(90deg,#76501d,#c89a39,#76501d);border-radius:4px}
+
+/* ARENA ERGEBNISSE – Sieg/Niederlage und Belohnungsbildschirm */
+.arena-result{position:relative;isolation:isolate;display:none;margin:18px 0 4px;padding:clamp(20px,4vw,38px);overflow:hidden;border:1px solid #e9c66c88;border-radius:20px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#6b4a1f88,transparent 58%),linear-gradient(145deg,#28213b,#111522 78%);box-shadow:0 18px 55px #0009,inset 0 1px #ffffff20;animation:arenaResultIn .55s cubic-bezier(.2,.8,.2,1) both}
+.arena-result:before{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 0deg,transparent,#f8d77b18,transparent,#a78bfa16,transparent);animation:arenaResultSpin 12s linear infinite}
+.arena-result.is-defeat{border-color:#e8797988;background:radial-gradient(ellipse at 50% 0%,#7f293b66,transparent 60%),linear-gradient(145deg,#30202d,#111522 78%)}
+.arena-result-icon{font-size:clamp(54px,9vw,88px);line-height:1.15;filter:drop-shadow(0 8px 18px #0009);animation:arenaResultPop .65s .12s both}
+.arena-result-kicker{margin:8px 0 2px;color:#e8c98a;font-size:10px;font-weight:1000;letter-spacing:3px;text-transform:uppercase}
+.arena-result.is-defeat .arena-result-kicker{color:#f3a0a0}
+.arena-result h2{margin:3px 0 8px;font-size:clamp(32px,7vw,58px);font-weight:1000;letter-spacing:1px;color:#ffe7a0;text-shadow:0 4px 24px #eabf4b55}
+.arena-result.is-defeat h2{color:#ffb0b0;text-shadow:0 4px 24px #ef444455}
+.arena-result-subtitle{margin:0 auto 20px;max-width:560px;color:#c9c4da;font-size:13px;line-height:1.6}
+.arena-result-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-width:620px;margin:18px auto}
+.arena-result-stat{padding:12px 8px;border:1px solid #ffffff18;border-radius:12px;background:#070b1688}
+.arena-result-stat strong{display:block;color:#fff;font-size:22px;font-weight:1000}.arena-result-stat span{display:block;margin-top:3px;color:#aaa5ba;font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.arena-result-reward{max-width:440px;margin:18px auto;padding:15px;border:1px solid #e8c66c66;border-radius:14px;background:linear-gradient(110deg,#8b5cf622,#eabf4b1b);}
+.arena-result-reward small{display:block;color:#d9cba7;font-size:10px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase}.arena-result-coins{display:block;margin:4px 0;color:#ffe08a;font-size:clamp(28px,6vw,42px);font-weight:1000;text-shadow:0 0 22px #eabf4b55}.arena-result-save{min-height:18px;color:#b8e9c9;font-size:11px}
+.arena-result-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}.arena-result-actions button{min-width:145px}
+@keyframes arenaResultIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes arenaResultPop{0%{opacity:0;transform:scale(.45) rotate(-12deg)}70%{transform:scale(1.13) rotate(4deg)}100%{opacity:1;transform:scale(1) rotate(0)}}@keyframes arenaResultSpin{to{transform:rotate(360deg)}}
+@media(max-width:520px){.arena-result-stats{grid-template-columns:1fr 1fr}.arena-result-stat:last-child{grid-column:1/-1}.arena-result-actions{flex-direction:column}.arena-result-actions button{width:100%}}
+@media(prefers-reduced-motion:reduce){.arena-result,.arena-result-icon,.arena-result:before{animation:none!important}}
+
 </style>
 
 <style id="all-in-one-polish">
@@ -768,6 +792,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <div class="arena-action-row"><button onclick="arenaEndTurn()" id="arenaEndTurnButton">Zug beenden ↗</button><button class="secondary" onclick="arenaConcede()">🏳️ Aufgeben</button></div>
             <details class="arena-battle-log-wrap"><summary>📜 Kampfprotokoll anzeigen</summary><div id="arenaLog" class="arena-log"></div></details>
             <div id="arenaFloatLayer" class="arena-float-layer" aria-live="polite"></div>
+            <section id="arenaResultScreen" class="arena-result" aria-live="polite" aria-atomic="true">
+              <div class="arena-result-icon" id="arenaResultIcon">🏆</div>
+              <div class="arena-result-kicker" id="arenaResultKicker">DUDEN ARENA · MATCH BEENDET</div>
+              <h2 id="arenaResultTitle">SIEG!</h2>
+              <p class="arena-result-subtitle" id="arenaResultSubtitle">Du hast den Gegner besiegt.</p>
+              <div class="arena-result-stats">
+                <div class="arena-result-stat"><strong id="arenaResultTurns">1</strong><span>Runden</span></div>
+                <div class="arena-result-stat"><strong id="arenaResultHp">35</strong><span>Deine HP übrig</span></div>
+                <div class="arena-result-stat"><strong id="arenaResultDamage">0</strong><span>Schaden verursacht</span></div>
+              </div>
+              <div class="arena-result-reward"><small>Deine Kampfbelohnung</small><strong class="arena-result-coins" id="arenaResultCoins">+0 🪙</strong><div class="arena-result-save" id="arenaResultSave">Belohnung wird gespeichert …</div></div>
+              <div class="arena-result-actions"><button onclick="arenaReplayPve()">⚔️ Noch einmal spielen</button><button class="secondary" onclick="arenaDismissResult()">Zur Arena zurück</button><button class="secondary" onclick="showCardTab('collection')">🃏 Sammlung ansehen</button></div>
+            </section>
           </div>
         </section>
 
@@ -803,9 +840,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <p id="biberText">Na endlich! Da bist du ja.</p>
     <div class="biber-controls">
       <button id="biberNextButton" onclick="nextBiberTour()">Weiter</button>
+      <button class="secondary" onclick="biberExplainCurrent()">Was ist das hier?</button>
+      <button class="secondary" onclick="biberExplain('karten')">Kartenspiel erklären</button>
+      <button class="secondary" onclick="biberExplain('kampf')">Kampfregeln</button>
       <button id="biberMuteButton" class="secondary" onclick="toggleBiberMute()">Stumm</button>
       <button class="secondary" onclick="hideBiberMessage()">Ausblenden</button>
       <button class="secondary" onclick="toggleBiber()">Biber aus</button>
+    </div>
+    <div class="biber-ask-row">
+      <input id="biberQuestion" type="text" maxlength="120" placeholder="Frag mich z. B. nach Energie …" onkeydown="if(event.key==='Enter')biberAskQuestion()">
+      <button class="secondary" onclick="biberAskQuestion()">Fragen</button>
     </div>
   </div>
 
@@ -1584,6 +1628,7 @@ function showDictionary() {
 function showMinigames() {
     hideMainSections();
     document.getElementById("minigamesPanel").style.display = "block";
+    setTimeout(()=>biberShowHelp("Willkommen bei den Minispielen! Such dir ein Spiel aus. Wenn du nicht weißt, wie es funktioniert, frag mich einfach – ich erkläre dir die Regeln. Aber erwarte keine kostenlose Nachhilfe in Mathe."),250);
     document.getElementById("gameMenu").style.display = "grid";
     document.querySelectorAll(".game-view").forEach(element => {
         element.style.display = "none";
@@ -1592,6 +1637,7 @@ function showMinigames() {
 
 function openGame(gameId) {
     document.getElementById("gameMenu").style.display = "none";
+    setTimeout(()=>biberExplainCurrent(),180);
 
     document.querySelectorAll("#minigamesPanel .game-view").forEach(element => {
         element.style.display = "none";
@@ -1614,6 +1660,7 @@ function backToGameMenu() {
 function showCardGame() {
     hideMainSections();
     document.getElementById("cardGamePanel").style.display = "block";
+    setTimeout(()=>biberShowHelp("Ah, das Kartenspiel! Sammle eure Duden-Begriffe als Karten, öffne Booster und baue ein starkes 20-Karten-Deck. Klick auf 'Was ist das hier?' oder stell mir unten eine Frage."),250);
 
     if (currentPlayer) {
         document.getElementById("playerWelcome").style.display = "none";
@@ -1842,6 +1889,83 @@ function biberUserDidAction(action) {
     if (Math.random() < 0.035) {
         biberSpeak(action + "? Na, das wurde aber auch Zeit.");
     }
+}
+
+// Biber-Bot Spielhilfe: kontextbezogene Erklärungen und kleine FAQ.
+function biberShowHelp(text) {
+    const message=document.getElementById("biberMessage");
+    if(message) message.style.display="block";
+    const next=document.getElementById("biberNextButton");
+    if(next) next.textContent="Weiter";
+    biberSpeak(text);
+}
+
+function biberCurrentContext() {
+    const visible=id=>{const el=document.getElementById(id);return !!el&&getComputedStyle(el).display!=="none";};
+    if(visible("arenaResultScreen")) return "ergebnis";
+    if(visible("arenaBattlePanel")) return "kampf";
+    if(visible("cardGamePanel")) {
+        if(visible("cardTabDeckbuilder")) return "deck";
+        if(visible("cardTabShop")) return "booster";
+        if(visible("cardTabRewards")) return "belohnung";
+        if(visible("cardTabDuels")) return "duelle";
+        return "sammlung";
+    }
+    if(visible("minigamesPanel")) {
+        if(visible("quizGame")) return "quiz";
+        if(visible("reactionGame")) return "reaktion";
+        if(visible("memoryGame")) return "memory";
+        return "minispiele";
+    }
+    return "woerterbuch";
+}
+
+const biberGameHelp = {
+    woerterbuch:"Im Wörterbuch findest du eure Gruppenbegriffe. Such oben nach einem Wort oder stöbere durch die Kategorien. Wenn ein Begriff fehlt, muss ihn der Admin ergänzen.",
+    minispiele:"Hier findest du kleine Spiele aus eurem Freundeskreis. Wähle ein Spiel aus und lies die kurze Anleitung. Je nach Spiel kannst du Wissen, Reaktion oder Gedächtnis testen.",
+    quiz:"Im Insider-Quiz beantwortest du Fragen zu euren Begriffen. Lies die Frage genau und wähle die passende Antwort. Am Ende siehst du, wie gut du abgeschnitten hast.",
+    reaktion:"Beim Reaktionstest wartest du auf das Startsignal und klickst dann so schnell wie möglich. Nicht zu früh klicken – sonst ist der Biber enttäuscht. Sehr enttäuscht.",
+    memory:"Beim Insider-Memory deckst du Karten auf und suchst passende Begriff-Erklärung-Paare. Merke dir die Positionen und versuche, möglichst wenige Züge zu brauchen.",
+    karten:"Das Kartenspiel nutzt Begriffe aus eurem Duden. Du sammelst einzelne Karten, öffnest Booster und baust daraus ein Deck. Doppelte Exemplare bleiben eigenständige Karten.",
+    sammlung:"Das ist deine Sammlung. Hier kannst du Karten suchen, nach Seltenheit filtern und nach Angriff, Verteidigung oder Energiekosten sortieren. Jede Kopie zählt einzeln.",
+    deck:"Im Deckbau stellst du ein Deck aus genau 20 Karten zusammen. Klicke links auf Karten, um einzelne Exemplare hinzuzufügen. Speichere das Deck und lege es als aktiv fest, bevor du in die Arena gehst.",
+    booster:"Im Booster-Shop kaufst du Packs mit Münzen oder öffnest bereits vorhandene Booster. Die enthaltenen Karten werden deiner Sammlung hinzugefügt. Höhere Pack-Stufen bieten bessere Chancen auf seltene Karten.",
+    belohnung:"Bei den täglichen Belohnungen kannst du regelmäßig Münzen und andere vorgesehene Geschenke abholen. Schau täglich vorbei, damit deine Belohnungsserie weitergeht.",
+    duelle:"Hier findest du den PvE-Kampf gegen den Computer und die PvP-Herausforderungen. Du kannst Freunde anhand ihrer Spieler-ID herausfordern. Hinweis: Eine angenommene Herausforderung ist noch kein vollständig synchronisiertes Live-PvP-Match.",
+    kampf:"Im Kampf spielst du Karten aus deiner Hand. Jede Karte kostet Energie. ⚔ Angriff erhöht den Druck auf den Gegner, 🛡 Verteidigung schützt dich und Fähigkeiten können heilen, vergiften, Schilde brechen oder weitere Vorteile geben. Beende deinen Zug, wenn du nicht mehr sinnvoll spielen kannst.",
+    ergebnis:"Der Kampf ist vorbei. Der Ergebnisbildschirm zeigt Sieg oder Niederlage, deine verbleibenden Lebenspunkte, den verursachten Schaden und die Münzbelohnung. Wenn die Speicherung bestätigt wird, wurden die Münzen deinem Spielerprofil gutgeschrieben."
+};
+
+function biberExplain(topic) {
+    const key=topic||biberCurrentContext();
+    const text=biberGameHelp[key]||biberGameHelp.karten;
+    biberShowHelp(text+"\n\nNoch Fragen? Frag mich unten – ich erkläre es dir. Und ja, das kostet dich ausnahmsweise nichts.");
+}
+
+function biberExplainCurrent() { biberExplain(biberCurrentContext()); }
+
+function biberAskQuestion() {
+    const input=document.getElementById("biberQuestion");
+    const q=(input?.value||"").trim().toLowerCase();
+    if(!q){biberShowHelp("Du musst mir schon eine Frage stellen. Ich kann keine Gedanken lesen. Meistens jedenfalls nicht.");return;}
+    if(input) input.value="";
+    let answer;
+    if(/energie|kosten|mana/.test(q)) answer="Energie ist deine Zug-Ressource. Jede Karte hat oben ihre Energiekosten. Du kannst sie nur ausspielen, wenn du genug Energie hast. Zu Beginn einer neuen Runde wird deine Energie wieder aufgefüllt.";
+    else if(/angriff|attack|schaden/.test(q)) answer="Angriff bestimmt, wie viel Druck eine Karte macht. Der tatsächliche Schaden kann durch gegnerische Schilde, Verteidigung und Karteneffekte verändert werden.";
+    else if(/verteidigung|schild|defense|schutz/.test(q)) answer="Verteidigung ist der defensive Wert einer Karte. Je nach Fähigkeit kann sie Schilde aufbauen, Schaden abfangen oder Heilung unterstützen.";
+    else if(/effekt|fähigkeit|gift|heil|lebensraub|durchschlag/.test(q)) answer="Kartenfähigkeiten sind Zusatzeffekte. Es gibt unter anderem Heilung, Schilde, Gift, Lebensraub, Durchschlag, Energie- und Zieheffekte. Lies den Fähigkeitstext auf der Karte – der verrät dir, was sie macht.";
+    else if(/20|deck|deckbau/.test(q)) answer=biberGameHelp.deck;
+    else if(/booster|pack|ziehen|öffnen/.test(q)) answer=biberGameHelp.booster;
+    else if(/doppelt|duplikat|kopie/.test(q)) answer="Doppelte Karten sind erlaubt! Jedes Exemplar wird einzeln gespeichert und kann separat in deinen Deckbau wandern.";
+    else if(/selten|rarität|legend|mythisch|sonder|prisma|neon|glitch|golden|void|holo/.test(q)) answer="Die Seltenheit zeigt, wie besonders eine Karte ist. Sondereditionen wie Prisma, Neon, Glitch, Golden, Void oder Holo haben eine eigene Optik und können verbesserte Werte besitzen.";
+    else if(/münz|geld|belohn/.test(q)) answer="Münzen bekommst du über vorgesehene Belohnungen und Kämpfe. Du kannst sie im Booster-Shop ausgeben. Nach einem PvE-Kampf zeigt dir der Ergebnisbildschirm, ob die Belohnung gespeichert wurde.";
+    else if(/pvp|freund|herausforder|online/.test(q)) answer=biberGameHelp.duelle;
+    else if(/pve|computer|gegner|arena|kampf|spielen/.test(q)) answer=biberGameHelp.kampf;
+    else if(/niederlag|verlor|sieg|gewinn|ergebnis/.test(q)) answer=biberGameHelp.ergebnis;
+    else if(/quiz|memory|reaktion|minispiel/.test(q)) answer=biberGameHelp.minispiele;
+    else if(/sammlung|karte|karten/.test(q)) answer=biberGameHelp.karten;
+    else answer="Hm. Dazu habe ich noch keine eigene Erklärung parat. Frag mich nach Energie, Angriff, Verteidigung, Karteneffekten, Deckbau, Boostern, Münzen, PvE, PvP oder Sondereditionen. Ich bin schließlich ein Biber und kein allwissendes Lexikon.";
+    biberShowHelp(answer);
 }
 
 function nextBiberTour() {
@@ -3304,6 +3428,8 @@ function showCardTab(tab, button) {
 
     if (tab === "collection") renderPlayerCards();
     if (tab === "shop") renderPlayerBoosters();
+    const helpTopic={collection:"sammlung",deckbuilder:"deck",shop:"booster",rewards:"belohnung",duels:"duelle"}[tab];
+    if(helpTopic) setTimeout(()=>biberExplain(helpTopic),180);
 }
 
 
@@ -3735,18 +3861,21 @@ function arenaChooseIntent() {
 }
 
 function arenaStartPve() {
+    arenaDismissResult();
+    const oldPanel=document.getElementById("arenaBattlePanel");if(oldPanel)oldPanel.classList.remove("arena-victory","arena-defeat");
     if (!currentPlayer) return openPlayerAuth();
     if (arenaSelectedIds.length !== ARENA_DECK_SIZE) return alert("Stelle zuerst ein Deck aus genau 20 Karten zusammen und speichere es.");
     const difficulty = document.getElementById("arenaDifficulty").value;
     const settings = { easy:{hp:28,damage:3,name:"Trainings-Bot",avatar:"🤖"}, normal:{hp:38,damage:5,name:"Arena-Kämpfer",avatar:"🦾"}, hard:{hp:52,damage:7,name:"Meister-Bot",avatar:"👹"} }[difficulty];
     const cards = arenaSelectedIds.map(id => playerCards.find(c => c.id === id)).filter(Boolean).map(arenaCard);
     if (cards.length !== ARENA_DECK_SIZE) return alert("Einige Deckkarten sind nicht mehr in deiner Sammlung.");
-    arenaBattle = { playerHp:35, playerMaxHp:35, playerShield:0, enemyHp:settings.hp, enemyMaxHp:settings.hp, enemyShield:0, playerEnergy:3, enemyEnergy:3, enemyDamage:settings.damage, enemyName:settings.name, enemyAvatar:settings.avatar, difficulty, deck:cards, hand:[], used:[], turn:1, over:false, playerPoison:0, enemyPoison:0, playerWeak:0, enemyWeak:0, enemyStun:0, playerRegen:0, log:["Der Kampf beginnt! Ziehe deine Strategie auf."] };
+    arenaBattle = { playerHp:35, playerMaxHp:35, playerShield:0, enemyHp:settings.hp, enemyMaxHp:settings.hp, enemyShield:0, playerEnergy:3, enemyEnergy:3, enemyDamage:settings.damage, enemyName:settings.name, enemyAvatar:settings.avatar, difficulty, deck:cards, hand:[], used:[], cardsPlayed:0, turn:1, over:false, playerPoison:0, enemyPoison:0, playerWeak:0, enemyWeak:0, enemyStun:0, playerRegen:0, log:["Der Kampf beginnt! Ziehe deine Strategie auf."] };
     arenaDrawCards(4); arenaChooseIntent();
     document.getElementById("arenaBattlePanel").style.display = "block";
     document.getElementById("arenaPveStatus").textContent = "Kampf läuft – spiele deine Karten aus.";
     document.getElementById("arenaBattlePanel").scrollIntoView({behavior:"smooth",block:"start"});
     arenaRenderBattle(); arenaSfx("rare");
+    setTimeout(()=>biberShowHelp("Der Kampf beginnt! Spiele Karten, deren Energiekosten du bezahlen kannst. Achte auf ihre Fähigkeiten und behalte deine Lebenspunkte im Blick. Wenn du Fragen hast, frag mich – aber spiel nicht jede Karte blind aus."),300);
 }
 
 function arenaRenderBattle() {
@@ -3810,6 +3939,7 @@ function arenaApplyCardAbility(card, damage) {
 function arenaPlayCard(index) {
     const b=arenaBattle; if(!b||b.over)return;
     const card=b.hand[index]; if(!card||card.cost>b.playerEnergy)return;
+    b.cardsPlayed=(b.cardsPlayed||0)+1;
     b.playerEnergy-=card.cost; b.hand.splice(index,1);
     let damage=card.attack+(b.nextAttackBonus||0); b.nextAttackBonus=0;
     const effects=arenaApplyCardAbility(card,damage); damage=effects.damage;
@@ -3854,15 +3984,73 @@ function arenaEndTurn() {
     arenaRenderBattle();arenaSfx("play");
 }
 
-function arenaFinishBattle(won) {
-    if(!arenaBattle||arenaBattle.over)return;
-    arenaBattle.over=true;
-    arenaBattle.log.push(won?"🏆 SIEG! Du hast den Gegner besiegt.":"💀 NIEDERLAGE! Der Gegner war stärker.");
-    document.getElementById("arenaPveStatus").textContent=won?"Sieg! Gut gekämpft.":"Niederlage. Passe dein Deck an und versuche es erneut.";
+async function arenaFinishBattle(won) {
+    const b=arenaBattle;
+    if(!b||b.over||b.rewardSettled)return;
+    b.over=true;
+    b.rewardSettled=true;
+    b.won=won;
+    b.log.push(won?"🏆 SIEG! Du hast den Gegner besiegt.":"💀 NIEDERLAGE! Der Gegner war stärker.");
+    const panel=document.getElementById("arenaBattlePanel");
+    const result=document.getElementById("arenaResultScreen");
+    const difficultyRewards={easy:{win:35,loss:10},normal:{win:60,loss:15},hard:{win:100,loss:20}};
+    const base=(difficultyRewards[b.difficulty]||difficultyRewards.normal)[won?"win":"loss"];
+    const hpBonus=won?Math.min(10,Math.floor(Math.max(0,b.playerHp)/4)):0;
+    const coins=base+hpBonus;
+    const damage=Math.max(0,b.enemyMaxHp-b.enemyHp);
+    document.getElementById("arenaPveStatus").textContent=won?"Sieg! Deine Belohnung wartet.":"Niederlage. Du erhältst eine kleine Teilnahmebelohnung.";
     arenaSetCallout(won?"🏆 VICTORY! Du hast die Arena gewonnen!":"💀 Niederlage – beim nächsten Versuch schlägst du zurück.");
-    arenaRenderBattle();arenaSfx(won?"win":"lose");
-    const panel=document.getElementById("arenaBattlePanel");if(panel){panel.classList.add(won?"arena-victory":"arena-defeat");}
-    if(won) showMessage("cardGameStatus","PvE-Sieg! Die Kampfbelohnung wird noch nicht automatisch gutgeschrieben.","#6ee7a1");
+    arenaRenderBattle();
+    arenaSfx(won?"win":"lose");
+    setTimeout(()=>biberShowHelp(won?"HA! Gewonnen! Das war tatsächlich ziemlich ordentlich. Im Ergebnisfenster siehst du deine Münzen und Kampfwerte. Denk daran, die Belohnungsspeicherung zu prüfen!":"Uff. Diesmal verloren. Kein Drama – schau dir deine Kampfwerte an, ändere dein Deck und versuch es erneut. Ich hätte natürlich gewonnen."),450);
+    if(panel){panel.classList.remove("arena-victory","arena-defeat");panel.classList.add(won?"arena-victory":"arena-defeat");}
+    if(result){
+        result.classList.toggle("is-defeat",!won);
+        result.style.display="block";
+        document.getElementById("arenaResultIcon").textContent=won?"🏆":"💀";
+        document.getElementById("arenaResultKicker").textContent=won?"DUDEN ARENA · VICTORY":"DUDEN ARENA · MATCH BEENDET";
+        document.getElementById("arenaResultTitle").textContent=won?"SIEG!":"NIEDERLAGE";
+        document.getElementById("arenaResultSubtitle").textContent=won?`${b.enemyName} wurde besiegt! Stark gespielt – deine Belohnung gehört dir.`:`${b.enemyName} hat diesmal gewonnen. Du bekommst trotzdem eine kleine Belohnung fürs Mitspielen.`;
+        document.getElementById("arenaResultTurns").textContent=String(b.turn||1);
+        document.getElementById("arenaResultHp").textContent=String(Math.max(0,b.playerHp));
+        document.getElementById("arenaResultDamage").textContent=String(damage);
+        document.getElementById("arenaResultCoins").textContent=`+${coins} 🪙`;
+        document.getElementById("arenaResultSave").textContent="Belohnung wird sicher deinem Münzstand hinzugefügt …";
+        result.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+    // Coins werden in dem bereits vorhandenen Spielerprofil gespeichert.
+    // Das ist eine PvE-Belohnung; kompetitives PvP braucht eine serverseitige RPC-Abwicklung.
+    try{
+        if(!currentPlayer?.id) throw new Error("Bitte erneut anmelden, um die Belohnung zu speichern.");
+        const currentCoins=Number(playerGameProfile?.coins||0);
+        const {data,error}=await db.from("player_game_profiles")
+            .update({coins:currentCoins+coins})
+            .eq("user_id",currentPlayer.id)
+            .select("coins")
+            .maybeSingle();
+        if(error) throw error;
+        if(!data) throw new Error("Dein Spielerprofil konnte nicht aktualisiert werden (Berechtigung oder Profil fehlt).");
+        if(!playerGameProfile) playerGameProfile={user_id:currentPlayer.id};
+        playerGameProfile.coins=data.coins;
+        const coinLabel=document.getElementById("playerCoins");
+        if(coinLabel) coinLabel.textContent=formatNumber(data.coins);
+        const save=document.getElementById("arenaResultSave");
+        if(save) save.textContent=`✓ ${formatNumber(data.coins)} Münzen insgesamt – Belohnung gespeichert`;
+        showMessage("cardGameStatus",`Arena ${won?"gewonnen":"beendet"}: +${coins} Münzen gutgeschrieben.`,"#6ee7a1");
+    }catch(error){
+        console.error("Arena-Belohnung konnte nicht gespeichert werden:",error);
+        const save=document.getElementById("arenaResultSave");
+        if(save) save.textContent="⚠ Belohnung konnte nicht gespeichert werden: "+(error.message||"Unbekannter Fehler");
+        showMessage("cardGameStatus","Kampf beendet, aber die Münzbelohnung konnte nicht gespeichert werden.","#ff8585");
+    }
+}
+function arenaDismissResult(){
+    const result=document.getElementById("arenaResultScreen");if(result)result.style.display="none";
+    const panel=document.getElementById("arenaBattlePanel");if(panel)panel.classList.remove("arena-victory","arena-defeat");
+}
+function arenaReplayPve(){
+    arenaDismissResult();
+    arenaStartPve();
 }
 function arenaConcede(){if(arenaBattle&&!arenaBattle.over&&confirm("Möchtest du den Kampf wirklich aufgeben?"))arenaFinishBattle(false);}
 
