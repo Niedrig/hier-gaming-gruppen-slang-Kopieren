@@ -570,11 +570,58 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(max-width:480px){.cardgame-hero{min-height:330px}.cardgame-hero-art{right:-112px;top:110px;opacity:.22}.cardgame-hero-bottom{gap:8px}.cardgame-hero-bottom span{font-size:8px}.cardgame-hero-actions{gap:12px}.cardgame-live-note{font-size:10px}#minigamesPanel .game-card{min-height:255px}}
 </style>
 
+
+<style id="site-atmosphere-upgrade">
+:root{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(104,75,190,.13),transparent 34%),radial-gradient(ellipse at 92% 18%,rgba(27,156,190,.09),transparent 30%),var(--bg)}
+header{position:sticky;top:0;z-index:80;backdrop-filter:blur(16px);background:rgba(15,17,25,.88);border-bottom:1px solid rgba(164,145,255,.18);box-shadow:0 10px 35px rgba(0,0,0,.2)}
+.logo{letter-spacing:.2px;text-shadow:0 0 22px rgba(153,115,255,.28)}
+button,.category,.game-card,.game-stat,.term-card{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease}
+button{touch-action:manipulation}
+button:hover{transform:translateY(-2px)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.memory-card:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}
+.game-card{position:relative;overflow:hidden;isolation:isolate;min-height:265px;background:linear-gradient(145deg,rgba(36,39,56,.98),rgba(22,24,35,.98));border:1px solid rgba(161,143,255,.19);box-shadow:0 14px 34px rgba(0,0,0,.18)}
+.game-card:before{content:"";position:absolute;inset:-1px;background:radial-gradient(circle at 85% 12%,rgba(151,119,255,.2),transparent 42%);opacity:.85;z-index:-1;pointer-events:none}
+.game-card:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-54px;bottom:-62px;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 16px rgba(255,255,255,.018),0 0 0 32px rgba(255,255,255,.012);pointer-events:none}
+.game-card:hover{transform:translateY(-5px);border-color:rgba(174,151,255,.58);box-shadow:0 22px 48px rgba(0,0,0,.3),0 0 28px rgba(132,95,255,.12)}
+.game-card .game-icon{display:grid;place-items:center;width:70px;height:70px;border-radius:20px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);font-size:38px;box-shadow:inset 0 1px rgba(255,255,255,.08);margin:17px 0 14px}
+.game-card h3{font-size:21px;letter-spacing:.1px}
+.game-card p{min-height:58px}
+.game-card button{box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.game-card-quiz{border-top:2px solid #9a83ff}.game-card-reaction{border-top:2px solid #36d8c0}.game-card-memory{border-top:2px solid #e6b75b}
+.game-view{background:linear-gradient(145deg,rgba(31,34,49,.98),rgba(20,22,32,.98));border-color:rgba(160,143,255,.22);box-shadow:0 18px 48px rgba(0,0,0,.22);padding:clamp(16px,3vw,26px)}
+.game-stat{background:linear-gradient(145deg,rgba(54,58,79,.78),rgba(35,38,53,.9));border-color:rgba(255,255,255,.07);box-shadow:inset 0 1px rgba(255,255,255,.045)}
+.game-stat strong{font-variant-numeric:tabular-nums}
+.quiz-answers button{border-radius:12px;min-height:56px;background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.1)}
+.quiz-answers button:hover{border-color:#9c85ff;background:rgba(140,112,255,.13)}
+.reaction-box{min-height:240px;border-radius:20px;font-size:clamp(22px,4vw,34px);letter-spacing:1px;box-shadow:inset 0 0 45px rgba(0,0,0,.15),0 16px 36px rgba(0,0,0,.18);transition:background .18s,border-color .18s,transform .18s}
+.reaction-box.waiting{background:radial-gradient(circle at center,#a34242,#5b222b);border-color:#e56a78}
+.reaction-box.ready{background:radial-gradient(circle at center,#31a96c,#145b42);border-color:#68f0a8;box-shadow:0 0 42px rgba(53,224,139,.25)}
+.memory-card{min-height:112px;border-radius:14px;background:linear-gradient(145deg,#34364f,#222538);border-color:rgba(255,255,255,.12);box-shadow:0 7px 18px rgba(0,0,0,.16);font-size:15px;transition:transform .2s,background .2s,border-color .2s}
+.memory-card:not(.matched):hover{transform:translateY(-3px);border-color:#a78bfa}
+.memory-card.flipped{background:linear-gradient(145deg,#6046a1,#382b68);border-color:#b9a2ff}
+.memory-card.matched{background:linear-gradient(145deg,#1f775e,#17493e);border-color:#53d9a8;opacity:.82}
+.mini-records{margin:20px 0 24px;padding:20px;border-radius:18px;border:1px solid rgba(161,143,255,.18);background:linear-gradient(135deg,rgba(39,35,62,.76),rgba(21,27,40,.88));box-shadow:0 15px 34px rgba(0,0,0,.16)}
+.mini-records-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.mini-records-heading h3{margin:5px 0 0;font-size:20px}.mini-kicker{font-size:10px;font-weight:900;letter-spacing:1.8px;color:#b9a5ff}.mini-records-note{font-size:11px;color:var(--muted)}
+.mini-record-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mini-record{min-width:0;padding:14px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}
+.mini-record span,.mini-record small{display:block;color:var(--muted);font-size:12px}.mini-record strong{display:block;margin:7px 0 3px;font-size:25px;line-height:1.1;font-variant-numeric:tabular-nums;color:#fff}.mini-record small{font-size:10px;line-height:1.35}
+.media-file-label{display:block;margin:12px 0 8px;font-weight:700;color:var(--text)}
+.media-file-input{display:block;width:100%;max-width:100%;min-height:52px;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--panel2);color:var(--text);cursor:pointer}
+.media-file-input::file-selector-button{margin-right:12px;padding:9px 13px;border:0;border-radius:9px;background:linear-gradient(135deg,#7458c9,#4a75bd);color:white;font-weight:700;cursor:pointer}
+.sound-toggle{white-space:nowrap}
+@media(max-width:800px){header{gap:10px;flex-wrap:wrap;padding:10px 14px}.logo{font-size:15px}header>div:last-child{flex-wrap:wrap}.sound-toggle{font-size:11px;padding:8px 10px}.mini-record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.games-grid{grid-template-columns:1fr}.game-card{min-height:0}.game-card p{min-height:0}.mini-records{padding:14px}.mini-record strong{font-size:22px}.memory-grid{gap:7px}.memory-card{min-height:82px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+
 </head>
 <body>
 <header>
   <div class="logo">Hier Gaming <span>&</span> Gruppen Slang</div>
   <div style="display:flex;gap:8px;align-items:center">
+    <button class="secondary sound-toggle" id="siteSoundToggle" onclick="toggleSiteSound()" aria-pressed="false" title="Soundeffekte ein- oder ausschalten">🔇 Sound aus</button>
     <button class="secondary" id="playerHeaderButton" onclick="openPlayerAuth()">Spieler-Login</button>
     <button class="secondary" onclick="openLogin()">Admin</button>
   </div>
@@ -649,6 +696,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <button onclick="openGame('memoryGame');startMemory()">Spielen</button>
         </div>
       </div>
+
+      <section class="mini-records" aria-label="Deine Minispiele-Rekorde">
+        <div class="mini-records-heading">
+          <div><span class="mini-kicker">DEIN FORTSCHRITT</span><h3>🏆 Deine Bestleistungen</h3></div>
+          <span class="mini-records-note">Lokal auf diesem Gerät gespeichert</span>
+        </div>
+        <div class="mini-record-grid">
+          <div class="mini-record"><span>🧠 Quiz</span><strong id="miniBestQuiz">–</strong><small>richtige Antworten</small></div>
+          <div class="mini-record"><span>⚡ Reaktion</span><strong id="miniBestReaction">–</strong><small>Millisekunden · niedriger ist besser</small></div>
+          <div class="mini-record"><span>🃏 Memory</span><strong id="miniBestMemory">–</strong><small>Versuche · niedriger ist besser</small></div>
+          <div class="mini-record"><span>🎮 Runden</span><strong id="miniGamesPlayed">0</strong><small>abgeschlossene Spiele</small></div>
+        </div>
+      </section>
 
       <div id="beaverGame" class="game-view">
         <div class="games-header">
@@ -956,9 +1016,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <select id="mediaTermSelect" class="search" style="width:100%;margin:7px 0 13px">
         <option value="">Begriff auswählen</option>
       </select>
-      <input id="termMediaFile" type="file" accept="image/*,audio/*,.opus,.ogg,.amr,.3gp" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none" onchange="showSelectedMediaFile()">
-      <button type="button" id="chooseTermMediaFile" class="secondary" style="display:inline-flex;align-items:center;gap:9px;min-height:48px;margin:7px 0 5px;position:relative;z-index:100;pointer-events:auto" onclick="document.getElementById('termMediaFile').click()">📁 Datei auf dem Gerät auswählen</button>
-      <small id="selectedMediaFileName" style="display:block;color:var(--muted);margin:0 0 13px">Noch keine Datei ausgewählt. Unterstützt werden Bilder sowie Audio-Dateien (auch .opus und .ogg).</small>
+      <label for="termMediaFile" class="media-file-label">📁 Bild oder Sprachnachricht von deinem Gerät auswählen</label>
+      <input id="termMediaFile" class="media-file-input" type="file" accept="image/*,audio/*,.opus,.ogg,.amr,.3gp,.m4a,.mp3,.wav,.webm" onchange="showSelectedMediaFile()">
+      <small id="selectedMediaFileName" style="display:block;color:var(--muted);margin:8px 0 13px">Noch keine Datei ausgewählt. Unterstützt werden Bilder sowie Audio-Dateien (auch .opus und .ogg).</small>
       <input id="termMediaCaption" placeholder="Optionale Beschreibung (z. B. Original-Sprachnachricht)">
       <div class="admin-actions">
         <button onclick="uploadTermMedia()">Datei hochladen</button>
@@ -1429,6 +1489,10 @@ async function loadData() {
         renderCategories();
         renderCategorySelect();
         renderTerms();
+        // Wichtig: Der Medien-Begriffefilter muss nach jedem Datenladen gefüllt werden.
+        if (typeof renderMediaTermSelect === "function") {
+            renderMediaTermSelect();
+        }
 
         if (isAdmin) {
             renderAdminTerms();
@@ -2580,6 +2644,9 @@ function nextQuizQuestion() {
 
         document.getElementById("quizAnswers").innerHTML = "";
         document.getElementById("quizNext").style.display = "none";
+        const newQuizRecord = recordMiniGame("quiz", quizScore, quizQuestions.length);
+        document.getElementById("quizFeedback").textContent = newQuizRecord ? "🏆 Neue persönliche Bestleistung!" : "Runde abgeschlossen – versuch es noch einmal und knack deinen Rekord!";
+        playSiteSound(quizScore >= Math.ceil(quizQuestions.length * 0.7) ? "success" : "tap");
 
         if (quizScore >= Math.ceil(quizQuestions.length * 0.7)) {
             claimMinigameReward("quiz");
@@ -2711,7 +2778,9 @@ function reactionClick() {
             message += " – Neuer Rekord!";
             claimMinigameReward("reaktionstest");
         }
-
+        const newReactionRecord = recordMiniGame("reaction", result, 0, "lower");
+        if (newReactionRecord) message += " 🏆";
+        playSiteSound(newReactionRecord ? "success" : "tap");
         document.getElementById("reactionResult").textContent = message;
     }
 }
@@ -2827,7 +2896,9 @@ function flipMemoryCard(index) {
         if (memoryMatched === 8) {
             document.getElementById("memoryStatus").textContent =
                 `Geschafft! Du hast alle Paare in ${memoryMoves} Versuchen gefunden.`;
-
+            const newMemoryRecord = recordMiniGame("memory", memoryMoves, 8, "lower");
+            if (newMemoryRecord) document.getElementById("memoryStatus").textContent += " 🏆 Neue persönliche Bestleistung!";
+            playSiteSound("success");
             claimMinigameReward("memory");
         }
 
@@ -2861,20 +2932,29 @@ function flipMemoryCard(index) {
 // =============================================
 
 async function initialize() {
-    await loadData();
+    try {
+        await loadData();
+        const { data, error: sessionError } = await db.auth.getSession();
+        if (sessionError) throw sessionError;
 
-    const { data } = await db.auth.getSession();
-
-    if (data?.session) {
-        const user = data.session.user;
-
-        const { data: adminStatus } = await db.rpc("is_admin");
-
-        if (adminStatus === true) {
-            isAdmin = true;
-            document.getElementById("adminPanel").style.display = "block";
+        if (data?.session) {
+            const { data: adminStatus, error: adminCheckError } = await db.rpc("is_admin");
+            if (adminCheckError) console.warn("Adminstatus konnte nicht geprüft werden:", adminCheckError.message);
+            if (adminStatus === true) {
+                isAdmin = true;
+                const adminPanel = document.getElementById("adminPanel");
+                if (adminPanel) adminPanel.style.display = "block";
+                renderAdminTerms();
+                renderMediaTermSelect();
+            }
         }
+    } catch (error) {
+        console.error("Initialisierung:", error);
+        const grid = document.getElementById("termGrid");
+        if (grid && !terms.length) grid.innerHTML = `<p class="empty">Die Verbindung konnte nicht vollständig gestartet werden: ${escapeHTML(error.message || "Unbekannter Fehler")}. Bitte Seite neu laden.</p>`;
     }
+    updateMiniRecordsUI();
+    updateSiteSoundButton();
 
     biberLastContext = "welcome-pending";
     setTimeout(() => {
@@ -2890,6 +2970,91 @@ async function initialize() {
 initialize();
 </script>
 <script>
+// =============================================
+// MINISPIEL-REKORDE & OPTIONALE UI-SOUNDS
+// =============================================
+const MINI_RECORDS_KEY = "hggs_minigame_records_v1";
+let siteSoundEnabled = localStorage.getItem("hggs_site_sound") === "1";
+let siteAudioContext = null;
+
+function readMiniRecords() {
+    try {
+        return JSON.parse(localStorage.getItem(MINI_RECORDS_KEY) || "{}") || {};
+    } catch (error) {
+        console.warn("Minispiel-Rekorde konnten nicht gelesen werden:", error);
+        return {};
+    }
+}
+
+function updateMiniRecordsUI() {
+    const records = readMiniRecords();
+    const quiz = records.quiz;
+    const reaction = records.reaction;
+    const memory = records.memory;
+    const set = (id, value) => {
+        const node = document.getElementById(id);
+        if (node) node.textContent = value;
+    };
+    set("miniBestQuiz", quiz ? `${quiz.score}/${quiz.total}` : "–");
+    set("miniBestReaction", reaction ? `${reaction.score} ms` : "–");
+    set("miniBestMemory", memory ? `${memory.score} Züge` : "–");
+    set("miniGamesPlayed", String(records.gamesPlayed || 0));
+}
+
+function recordMiniGame(game, score, total = 0, mode = "higher") {
+    const records = readMiniRecords();
+    const previous = records[game];
+    const numericScore = Number(score);
+    const isBetter = !previous || (mode === "lower" ? numericScore < Number(previous.score) : numericScore > Number(previous.score));
+    if (isBetter) records[game] = { score: numericScore, total: Number(total || 0), at: Date.now() };
+    records.gamesPlayed = Number(records.gamesPlayed || 0) + 1;
+    try {
+        localStorage.setItem(MINI_RECORDS_KEY, JSON.stringify(records));
+    } catch (error) {
+        console.warn("Minispiel-Rekord konnte nicht gespeichert werden:", error);
+    }
+    updateMiniRecordsUI();
+    return isBetter;
+}
+
+function updateSiteSoundButton() {
+    const button = document.getElementById("siteSoundToggle");
+    if (!button) return;
+    button.textContent = siteSoundEnabled ? "🔊 Sound an" : "🔇 Sound aus";
+    button.setAttribute("aria-pressed", siteSoundEnabled ? "true" : "false");
+}
+
+function toggleSiteSound() {
+    siteSoundEnabled = !siteSoundEnabled;
+    localStorage.setItem("hggs_site_sound", siteSoundEnabled ? "1" : "0");
+    updateSiteSoundButton();
+    if (siteSoundEnabled) playSiteSound("success");
+}
+
+function playSiteSound(kind = "tap") {
+    if (!siteSoundEnabled) return;
+    try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!siteAudioContext) siteAudioContext = new AudioCtx();
+        if (siteAudioContext.state === "suspended") siteAudioContext.resume();
+        const now = siteAudioContext.currentTime;
+        const oscillator = siteAudioContext.createOscillator();
+        const gain = siteAudioContext.createGain();
+        const settings = kind === "success" ? [660, 880] : kind === "error" ? [220] : [440];
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(settings[0], now);
+        if (settings[1]) oscillator.frequency.setValueAtTime(settings[1], now + .075);
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(.055, now + .012);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + (kind === "success" ? .22 : .12));
+        oscillator.connect(gain); gain.connect(siteAudioContext.destination);
+        oscillator.start(now); oscillator.stop(now + .24);
+    } catch (error) {
+        console.debug("UI-Sound nicht verfügbar:", error);
+    }
+}
+
 // =============================================
 // SPIELER-SYSTEM
 // =============================================
