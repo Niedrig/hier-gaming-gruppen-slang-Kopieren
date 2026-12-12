@@ -856,7 +856,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <option value="">Begriff auswählen</option>
       </select>
       <label for="termMediaFile">Bild oder Sprachnachricht auswählen</label>
-      <input id="termMediaFile" type="file" accept="image/*,audio/*" style="width:100%;margin:7px 0 13px">
+      <input id="termMediaFile" type="file" style="display:block;width:100%;min-height:48px;padding:10px;margin:7px 0 5px;background:var(--bg);color:white;border:1px solid var(--border);border-radius:8px;cursor:pointer" onchange="showSelectedMediaFile()">
+      <small id="selectedMediaFileName" style="display:block;color:var(--muted);margin:0 0 13px">Noch keine Datei ausgewählt. Unterstützt werden Bilder sowie Audio-Dateien (auch .opus und .ogg).</small>
       <input id="termMediaCaption" placeholder="Optionale Beschreibung (z. B. Original-Sprachnachricht)">
       <div class="admin-actions">
         <button onclick="uploadTermMedia()">Datei hochladen</button>
@@ -1846,6 +1847,19 @@ async function saveTermCategory(termId, selectId) {
     await loadData();
 }
 
+function showSelectedMediaFile() {
+    const input = document.getElementById("termMediaFile");
+    const output = document.getElementById("selectedMediaFileName");
+    const file = input && input.files && input.files[0];
+    if (!output) return;
+    if (!file) {
+        output.textContent = "Noch keine Datei ausgewählt. Unterstützt werden Bilder sowie Audio-Dateien (auch .opus und .ogg).";
+        return;
+    }
+    const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+    output.textContent = "Ausgewählt: " + file.name + " (" + sizeMB + " MB)";
+}
+
 async function uploadTermMedia() {
     const termId = document.getElementById("mediaTermSelect").value;
     const fileInput = document.getElementById("termMediaFile");
@@ -1861,10 +1875,12 @@ async function uploadTermMedia() {
         showMessage("mediaUploadStatus", "Bitte zuerst eine Bild- oder Audiodatei auswählen.", "#ff8585");
         return;
     }
-    const isImage = file.type.startsWith("image/");
-    const isAudio = file.type.startsWith("audio/");
+    const fileNameLower = (file.name || "").toLowerCase();
+    const isImage = file.type.startsWith("image/") || /\.(png|jpe?g|gif|webp|bmp|svg|avif|heic)$/i.test(fileNameLower);
+    // Manche Messenger-Sprachnachrichten (z. B. .opus) liefern keinen MIME-Typ.
+    const isAudio = file.type.startsWith("audio/") || /\.(opus|ogg|mp3|m4a|wav|aac|flac|webm|amr|3gp)$/i.test(fileNameLower);
     if (!isImage && !isAudio) {
-        showMessage("mediaUploadStatus", "Erlaubt sind Bilddateien und Audiodateien.", "#ff8585");
+        showMessage("mediaUploadStatus", "Diese Datei ist kein unterstütztes Bild und keine Audiodatei. Bitte PNG/JPG/WebP oder MP3/M4A/OGG/OPUS/WAV wählen.", "#ff8585");
         return;
     }
     if (file.size > 25 * 1024 * 1024) {
@@ -1900,6 +1916,7 @@ async function uploadTermMedia() {
     }
 
     fileInput.value = "";
+    showSelectedMediaFile();
     document.getElementById("termMediaCaption").value = "";
     showMessage("mediaUploadStatus", "Erfolgreich hochgeladen! Öffne den Begriff im Wörterbuch, um die Datei zu sehen.", "#6ee7a1");
 }
