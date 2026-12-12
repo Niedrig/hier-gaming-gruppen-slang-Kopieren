@@ -839,12 +839,32 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <h2>Begriff verwalten</h2>
       <input id="newTerm" placeholder="Neuer Begriff">
       <textarea id="newExplanation" placeholder="Erklärung"></textarea>
-      <input id="newCategory" placeholder="Kategorie">
+      <label for="termCategory">Kategorie auswählen</label>
+      <select id="termCategory" class="search" style="width:100%;margin:7px 0 13px">
+        <option value="">Kategorien werden geladen ...</option>
+      </select>
       <div class="admin-actions">
         <button onclick="addTerm()">Begriff hinzufügen</button>
         <button class="secondary" onclick="loadData()">Aktualisieren</button>
       </div>
-      <h3>Vorhandene Begriffe</h3>
+
+      <hr style="border:0;border-top:1px solid var(--border);margin:22px 0">
+      <h2>🖼️ Bilder und Sprachnachrichten hinzufügen</h2>
+      <p style="color:var(--muted)">Wähle einen vorhandenen Begriff und lade ein Bild oder eine Audiodatei hoch. Die Medien erscheinen anschließend direkt beim Begriff.</p>
+      <label for="mediaTermSelect">Zu welchem Begriff gehört die Datei?</label>
+      <select id="mediaTermSelect" class="search" style="width:100%;margin:7px 0 13px">
+        <option value="">Begriff auswählen</option>
+      </select>
+      <label for="termMediaFile">Bild oder Sprachnachricht auswählen</label>
+      <input id="termMediaFile" type="file" accept="image/*,audio/*" style="width:100%;margin:7px 0 13px">
+      <input id="termMediaCaption" placeholder="Optionale Beschreibung (z. B. Original-Sprachnachricht)">
+      <div class="admin-actions">
+        <button onclick="uploadTermMedia()">Datei hochladen</button>
+      </div>
+      <p id="mediaUploadStatus" class="game-status" aria-live="polite"></p>
+
+      <hr style="border:0;border-top:1px solid var(--border);margin:22px 0">
+      <h3>Vorhandene Begriffe und Kategorien</h3>
       <div id="adminTerms"></div>
     </div>
   </main>
@@ -1112,6 +1132,7 @@ async function loadData() {
         renderCategories();
         renderTerms();
         renderCategorySelect();
+        renderMediaTermSelect();
 
         if (isAdmin) {
             renderAdminTerms();
@@ -1152,6 +1173,11 @@ function getCategoryName(category) {
 
 // Kategorie eines Begriffs auslesen
 function getTermCategory(term) {
+    if (term.category_id != null) {
+        const matchedCategory = categories.find(category => String(category.id) === String(term.category_id));
+        if (matchedCategory?.name) return matchedCategory.name;
+    }
+
     if (term.categories) {
         const joinedCategory = Array.isArray(term.categories)
             ? term.categories[0]
@@ -1740,45 +1766,142 @@ function renderAdminTerms() {
     const container = document.getElementById("adminTerms");
     if (!container) return;
 
-    container.innerHTML = terms.map(term => `
-        <div style="padding:12px;border-bottom:1px solid var(--border)">
-            <strong>${escapeHTML(term.term)}</strong>
-            <p style="color:var(--muted)">${escapeHTML(term.explanation || "")}</p>
-            <div class="admin-actions">
-                <button onclick="editTerm('${term.id}')">Bearbeiten</button>
-                <button class="secondary" onclick="deleteTerm('${term.id}')">Löschen</button>
+    container.innerHTML = terms.map((term, index) => {
+        const selectId = `adminCategory_${index}`;
+        return `
+            <div style="padding:12px 0;border-bottom:1px solid var(--border)">
+                <strong>${escapeHTML(term.term)}</strong>
+                <p style="color:var(--muted)">${escapeHTML(term.explanation || "")}</p>
+                <label for="${selectId}">Kategorie</label>
+                <select id="${selectId}" class="search" style="width:100%;margin:7px 0 10px">
+                    ${categories.map(category => `
+                        <option value="${escapeHTML(String(category.id))}" ${String(term.category_id) === String(category.id) || String(getTermCategory(term)) === String(category.name) ? "selected" : ""}>${escapeHTML(category.name)}</option>
+                    `).join("")}
+                </select>
+                <div class="admin-actions">
+                    <button onclick="saveTermCategory('${escapeHTML(String(term.id))}','${selectId}')">Kategorie speichern</button>
+                    <button class="secondary" onclick="editTerm('${escapeHTML(String(term.id))}')">Bearbeiten</button>
+                    <button class="secondary" onclick="deleteTerm('${escapeHTML(String(term.id))}')">Löschen</button>
+                </div>
             </div>
-        </div>
-    `).join("");
+        `;
+    }).join("");
+}
+
+function renderMediaTermSelect() {
+    const select = document.getElementById("mediaTermSelect");
+    if (!select) return;
+    const current = select.value;
+    select.innerHTML = `<option value="">Begriff auswählen</option>` + terms.map(term =>
+        `<option value="${escapeHTML(String(term.id))}">${escapeHTML(term.term)}</option>`
+    ).join("");
+    if (terms.some(term => String(term.id) === current)) select.value = current;
 }
 
 async function addTerm() {
     const term = document.getElementById("newTerm").value.trim();
     const explanation = document.getElementById("newExplanation").value.trim();
-    const category = document.getElementById("newCategory").value.trim() || "Allgemein";
+    const categoryId = document.getElementById("termCategory").value;
 
     if (!term || !explanation) {
         alert("Bitte Begriff und Erklärung ausfüllen.");
+        return;
+    }
+    if (!categoryId) {
+        alert("Bitte zuerst eine Kategorie auswählen.");
         return;
     }
 
     const { error } = await db.from("terms").insert({
         term,
         explanation,
-        category
+        category_id: categoryId
     });
 
     if (error) {
-        alert("Fehler: " + error.message);
+        alert("Der Begriff konnte nicht gespeichert werden: " + error.message);
         return;
     }
 
     document.getElementById("newTerm").value = "";
     document.getElementById("newExplanation").value = "";
-    document.getElementById("newCategory").value = "";
-
+    document.getElementById("termCategory").value = "";
     await loadData();
     alert("Begriff wurde hinzugefügt.");
+}
+
+async function saveTermCategory(termId, selectId) {
+    const select = document.getElementById(selectId);
+    if (!select || !select.value) {
+        alert("Bitte eine Kategorie auswählen.");
+        return;
+    }
+    const { error } = await db.from("terms")
+        .update({ category_id: select.value })
+        .eq("id", termId);
+    if (error) {
+        alert("Kategorie konnte nicht gespeichert werden: " + error.message);
+        return;
+    }
+    await loadData();
+}
+
+async function uploadTermMedia() {
+    const termId = document.getElementById("mediaTermSelect").value;
+    const fileInput = document.getElementById("termMediaFile");
+    const file = fileInput.files && fileInput.files[0];
+    const caption = document.getElementById("termMediaCaption").value.trim();
+    const status = document.getElementById("mediaUploadStatus");
+
+    if (!termId) {
+        showMessage("mediaUploadStatus", "Bitte zuerst einen Begriff auswählen.", "#ff8585");
+        return;
+    }
+    if (!file) {
+        showMessage("mediaUploadStatus", "Bitte zuerst eine Bild- oder Audiodatei auswählen.", "#ff8585");
+        return;
+    }
+    const isImage = file.type.startsWith("image/");
+    const isAudio = file.type.startsWith("audio/");
+    if (!isImage && !isAudio) {
+        showMessage("mediaUploadStatus", "Erlaubt sind Bilddateien und Audiodateien.", "#ff8585");
+        return;
+    }
+    if (file.size > 25 * 1024 * 1024) {
+        showMessage("mediaUploadStatus", "Die Datei ist größer als 25 MB. Bitte verkleinere sie.", "#ff8585");
+        return;
+    }
+
+    const bucket = isImage ? "duden-images" : "duden-audio";
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const filePath = `${termId}/${Date.now()}_${safeName}`;
+    showMessage("mediaUploadStatus", "Datei wird hochgeladen ...");
+
+    const { error: uploadError } = await db.storage.from(bucket).upload(filePath, file, {
+        cacheControl: "3600",
+        upsert: false,
+        contentType: file.type || undefined
+    });
+    if (uploadError) {
+        showMessage("mediaUploadStatus", "Upload fehlgeschlagen: " + uploadError.message + " (Prüfe den Storage-Bucket und die Upload-Berechtigung.)", "#ff8585");
+        return;
+    }
+
+    const { error: rowError } = await db.from("term_media").insert({
+        term_id: termId,
+        file_path: filePath,
+        media_type: isImage ? "image" : "audio",
+        caption: caption || null
+    });
+    if (rowError) {
+        await db.storage.from(bucket).remove([filePath]);
+        showMessage("mediaUploadStatus", "Datei wurde hochgeladen, aber der Medieneintrag konnte nicht gespeichert werden: " + rowError.message, "#ff8585");
+        return;
+    }
+
+    fileInput.value = "";
+    document.getElementById("termMediaCaption").value = "";
+    showMessage("mediaUploadStatus", "Erfolgreich hochgeladen! Öffne den Begriff im Wörterbuch, um die Datei zu sehen.", "#6ee7a1");
 }
 
 async function editTerm(termId) {
