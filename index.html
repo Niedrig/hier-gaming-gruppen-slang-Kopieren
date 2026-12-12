@@ -162,43 +162,38 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 .biber.is-muted .biber-speech-label:after{content:"STUMM"}
 .biber.is-dead .biber-speech-label:after{content:"AUSGESCHALTET"}
 .biber.is-alive .biber-speech-label:after{content:"BIBER-BOT"}
+/* Biber-Abschaltsequenz – Waffe wird exakt auf Kopfhöhe ausgerichtet */
 .biber-shot-effect{
-  display:none;position:fixed;right:5vw;bottom:8vh;z-index:40;
-  pointer-events:none;width:min(560px,85vw);height:250px;
-  filter:drop-shadow(0 12px 12px #000b);
+  display:none;position:fixed;left:0;top:0;width:min(520px,92vw);height:auto;aspect-ratio:520/190;
+  z-index:9999;pointer-events:none;overflow:visible;filter:drop-shadow(0 10px 12px #000b);
 }
-.biber-shot-effect.active{display:block;animation:shotFlash 1.8s ease-out forwards}
-.biber-shotgun-svg{position:absolute;right:0;bottom:0;width:100%;height:100%;overflow:visible;animation:shotgunReady 1.45s ease-out both}
-.biber-shot-effect .bang{position:absolute;right:5%;top:0;color:#ffe7a0;font-size:clamp(28px,5vw,54px);font-weight:1000;text-shadow:0 0 12px #ff8a22,3px 3px #7c2817;opacity:0}
-.biber-shot-effect .muzzle-flash{position:absolute;right:-2%;top:31%;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#fff 0 8%,#fff5b0 10% 24%,#ffb12b 35%,#f45a18 55%,transparent 72%);opacity:0;transform:scale(.3)}
-.biber-shot-effect.active .muzzle-flash{animation:muzzleFlash .22s 1.08s ease-out both}
-.biber-shot-effect.active .bang{animation:bangText .7s 1.12s ease-out both}
-@keyframes shotgunReady{0%{transform:translateX(120%) rotate(9deg);opacity:0}22%{transform:translateX(0) rotate(0);opacity:1}72%{transform:translateX(0) rotate(0)}82%{transform:translate(-25px,9px) rotate(-5deg)}100%{transform:translateX(0) rotate(0);opacity:1}}
-@keyframes muzzleFlash{0%{opacity:0;transform:scale(.2)}25%{opacity:1;transform:scale(1.45)}100%{opacity:0;transform:scale(2.2)}}
-@keyframes bangText{0%{opacity:0;transform:scale(.4) rotate(-12deg)}20%{opacity:1;transform:scale(1.15) rotate(5deg)}100%{opacity:0;transform:scale(1.4) translateY(-24px)}}
-@keyframes shotFlash{0%,55%{opacity:1}100%{opacity:0}}
-
-/* Biber-Abschaltsequenz: bewusst comicartig, ohne realistische Verletzungsdetails */
+.biber-shot-effect.active{display:block}
+.biber-shotgun-svg{display:block;width:100%;height:100%;overflow:visible}
+.biber-shotgun-svg .shotgun-group{transform-origin:470px 74px;animation:gunSlideIn .72s cubic-bezier(.18,.82,.22,1) both}
+.biber-shotgun-svg .shotgun-pump{transform-box:fill-box;transform-origin:center;}
+.biber-shot-effect.reload .shotgun-pump{animation:pumpCycle .42s ease-in-out both}
+.biber-shot-effect.fire .shotgun-group{animation:gunRecoil .24s ease-out both}
+.biber-shot-effect .muzzle-flash{position:absolute;left:calc(100% - 48px);top:29%;width:95px;height:95px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#fff 0 9%,#fff7c5 12% 25%,#ffc044 35%,#f36a20 55%,transparent 73%)}
+.biber-shot-effect.fire .muzzle-flash{animation:muzzlePop .22s ease-out both}
+.biber-shot-effect .bang{position:absolute;right:0;top:-23%;color:#fff0b0;font-size:clamp(28px,5vw,52px);font-weight:1000;
+  text-shadow:0 0 12px #ff8a22,3px 3px #7c2817;opacity:0}
+.biber-shot-effect.fire .bang{animation:bangText .75s ease-out both}
+.biber-shot-effect .shot-sparks{position:absolute;left:calc(100% - 65px);top:24%;font-size:30px;opacity:0}
+.biber-shot-effect.fire .shot-sparks{animation:sparkPop .4s ease-out both}
 .biber.is-shutting-down .biber-character-button{animation:biberStartle .32s ease-in-out 2}
+.biber.is-hit .biber-body{animation:biberHit .34s ease-in both!important}
+.biber.is-dead .biber-body{transform:translate(5px,38px) rotate(83deg);filter:grayscale(.8)}
+@keyframes gunSlideIn{0%{transform:translateX(110%) rotate(5deg);opacity:0}100%{transform:translateX(0) rotate(0);opacity:1}}
+@keyframes pumpCycle{0%{transform:translateX(0)}38%{transform:translateX(-22px)}72%{transform:translateX(-22px)}100%{transform:translateX(0)}}
+@keyframes gunRecoil{0%{transform:translateX(0)}35%{transform:translateX(-19px) rotate(-1.5deg)}100%{transform:translateX(0)}}
+@keyframes muzzlePop{0%{opacity:0;transform:scale(.25)}22%{opacity:1;transform:scale(1.35)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes bangText{0%{opacity:0;transform:scale(.45) rotate(-12deg)}18%{opacity:1;transform:scale(1.12) rotate(4deg)}100%{opacity:0;transform:scale(1.35) translateY(-22px)}}
+@keyframes sparkPop{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1.6) translateY(-12px)}}
 @keyframes biberStartle{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px) rotate(-3deg)}75%{transform:translateX(5px) rotate(3deg)}}
-.biber-shot-effect{z-index:9999;right:3vw;bottom:5vh;height:260px;overflow:visible}
-.biber-shotgun-svg{transform-origin:75% 55%;animation:shotgunEnter .65s cubic-bezier(.2,.8,.2,1) both}
-.shotgun-pump{transform-box:fill-box;transform-origin:center;}
-.biber-shot-effect.reload .shotgun-pump{animation:pumpBack .24s ease-in-out 2 alternate}
-.biber-shot-effect.fire .shotgun-group{animation:shotRecoil .28s ease-out both}
-.biber-shot-effect .shot-caption{position:absolute;right:2%;top:2px;color:#e8e4dc;font-size:10px;letter-spacing:2px;font-weight:900;opacity:0;animation:captionIn .35s .2s forwards}
-.biber-shot-effect .muzzle-flash{right:-2%;top:31%}
-.biber-shot-effect.fire .muzzle-flash{animation:muzzleFlash .25s ease-out both}
-.biber-shot-effect.fire .bang{animation:bangText .8s ease-out both}
-.cartoon-blood{position:absolute;left:8%;bottom:16%;width:95px;height:40px;opacity:0;background:radial-gradient(ellipse at 50% 50%,#a31324 0 28%,transparent 31%),radial-gradient(circle at 15% 30%,#b51d2d 0 5px,transparent 6px),radial-gradient(circle at 82% 18%,#b51d2d 0 4px,transparent 5px),radial-gradient(circle at 68% 88%,#8d1021 0 5px,transparent 6px);}
-.biber-shot-effect.fire .cartoon-blood{animation:cartoonSplat .45s .08s ease-out forwards}
-.biber-shot-effect.fade-out{animation:shotFade .8s forwards}
-@keyframes shotgunEnter{from{transform:translateX(120%) rotate(10deg);opacity:0}to{transform:translateX(0) rotate(0);opacity:1}}
-@keyframes pumpBack{from{translate:0 0}to{translate:-24px 0}}
-@keyframes shotRecoil{0%{transform:translateX(0)}35%{transform:translateX(-22px) rotate(-2deg)}100%{transform:translateX(0)}}
-@keyframes captionIn{to{opacity:.9}}
-@keyframes cartoonSplat{0%{opacity:0;transform:scale(.25)}70%{opacity:.9;transform:scale(1.2)}100%{opacity:.72;transform:scale(1)}}
-@keyframes shotFade{to{opacity:0;transform:translateY(25px)}}
+@keyframes biberHit{0%{transform:translate(0,0) rotate(0)}28%{transform:translate(-5px,-7px) rotate(-9deg)}100%{transform:translate(5px,38px) rotate(83deg);filter:grayscale(.8)}}
+@media(max-width:600px){.biber-shot-effect{width:92vw}}
+@media(prefers-reduced-motion:reduce){.biber-shot-effect *,.biber.is-shutting-down .biber-character-button{animation-duration:.01ms!important}}
 
 /* MINISPIELE */
 #minigamesPanel{display:none}
@@ -2298,7 +2293,7 @@ function hideBiberMessage() {
     document.getElementById("biberMessage").style.display = "none";
 }
 
-// Kurze, eigens erzeugte Soundeffekte (keine externen Audiodateien nötig).
+// Eigene, lokal erzeugte Foley-Sounds: mechanisches Durchladen und kräftiger Kino-Knall.
 function biberPlaySound(kind) {
     try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -2306,76 +2301,114 @@ function biberPlaySound(kind) {
         const ctx = window.__biberAudioCtx || (window.__biberAudioCtx = new AudioCtx());
         if (ctx.state === "suspended") ctx.resume();
         const now = ctx.currentTime;
-        const gain = ctx.createGain();
-        gain.connect(ctx.destination);
-        if (kind === "rack") {
-            const osc = ctx.createOscillator();
-            osc.type = "sawtooth"; osc.frequency.setValueAtTime(420, now);
-            osc.frequency.exponentialRampToValueAtTime(115, now + .18);
-            gain.gain.setValueAtTime(.0001, now); gain.gain.exponentialRampToValueAtTime(.12, now + .025); gain.gain.exponentialRampToValueAtTime(.0001, now + .2);
-            osc.connect(gain); osc.start(now); osc.stop(now + .21);
-        } else if (kind === "shot") {
-            const length = Math.floor(ctx.sampleRate * .42);
-            const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
-            const data = buffer.getChannelData(0);
-            for (let i=0;i<length;i++) data[i] = (Math.random()*2-1) * Math.pow(1-i/length, 2.8);
-            const noise = ctx.createBufferSource(); noise.buffer = buffer;
-            const filter = ctx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 1250;
-            const boom = ctx.createOscillator(); boom.type = "sine"; boom.frequency.setValueAtTime(105, now); boom.frequency.exponentialRampToValueAtTime(38, now + .32);
-            const boomGain = ctx.createGain(); boomGain.gain.setValueAtTime(.0001,now); boomGain.gain.exponentialRampToValueAtTime(.42,now+.012); boomGain.gain.exponentialRampToValueAtTime(.0001,now+.36);
-            gain.gain.setValueAtTime(.0001,now); gain.gain.exponentialRampToValueAtTime(.32,now+.008); gain.gain.exponentialRampToValueAtTime(.0001,now+.34);
-            noise.connect(filter); filter.connect(gain); boom.connect(boomGain); boomGain.connect(ctx.destination);
-            noise.start(now); noise.stop(now+.42); boom.start(now); boom.stop(now+.37);
+        const master = ctx.createGain();
+        master.gain.value = kind === "shot" ? 0.9 : 0.62;
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 5;
+        comp.attack.value = 0.003; comp.release.value = 0.18;
+        master.connect(comp); comp.connect(ctx.destination);
+        const noiseBuffer = (duration, decay=3) => {
+            const n = Math.max(1, Math.floor(ctx.sampleRate * duration));
+            const b = ctx.createBuffer(1,n,ctx.sampleRate), d=b.getChannelData(0);
+            for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,decay);
+            return b;
+        };
+        const thump = (freq, duration, volume, destination=master) => {
+            const o=ctx.createOscillator(), g=ctx.createGain();
+            o.type="sine"; o.frequency.setValueAtTime(freq,now);
+            o.frequency.exponentialRampToValueAtTime(Math.max(28,freq*.42),now+duration);
+            g.gain.setValueAtTime(.0001,now); g.gain.exponentialRampToValueAtTime(volume,now+.008);
+            g.gain.exponentialRampToValueAtTime(.0001,now+duration);
+            o.connect(g);g.connect(destination);o.start(now);o.stop(now+duration+.01);
+        };
+        const clack = (delay, freq=950, vol=.18) => {
+            const t=now+delay, o=ctx.createOscillator(),g=ctx.createGain();
+            o.type="triangle";o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(freq*.38,t+.055);
+            g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.075);
+            o.connect(g);g.connect(master);o.start(t);o.stop(t+.08);
+        };
+        if(kind==="rack") {
+            // Kurzes metallisches Einrasten, gefolgt von einem trockenen mechanischen Klack.
+            const src=ctx.createBufferSource(), filter=ctx.createBiquadFilter(), g=ctx.createGain();
+            src.buffer=noiseBuffer(.19,1.8);filter.type="bandpass";filter.frequency.value=1850;filter.Q.value=.8;
+            g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.22,now+.012);g.gain.exponentialRampToValueAtTime(.0001,now+.19);
+            src.connect(filter);filter.connect(g);g.connect(master);src.start(now);src.stop(now+.2);
+            clack(.025,1250,.23);clack(.145,620,.16);thump(145,.075,.11);
+        } else if(kind==="shot") {
+            // Breiter Knall mit kurzem Hochton-Impuls und tiefem, schnell abklingendem Druckanteil.
+            const src=ctx.createBufferSource(), filter=ctx.createBiquadFilter(), g=ctx.createGain();
+            src.buffer=noiseBuffer(.72,2.1);filter.type="lowpass";filter.frequency.setValueAtTime(5200,now);filter.frequency.exponentialRampToValueAtTime(620,now+.48);
+            g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.95,now+.004);g.gain.exponentialRampToValueAtTime(.0001,now+.58);
+            src.connect(filter);filter.connect(g);g.connect(master);src.start(now);src.stop(now+.73);
+            thump(118,.34,.72);thump(58,.48,.42);
+            const crack=ctx.createBufferSource(), hp=ctx.createBiquadFilter(),cg=ctx.createGain();
+            crack.buffer=noiseBuffer(.075,4);hp.type="highpass";hp.frequency.value=1800;
+            cg.gain.setValueAtTime(.0001,now);cg.gain.exponentialRampToValueAtTime(.36,now+.002);cg.gain.exponentialRampToValueAtTime(.0001,now+.085);
+            crack.connect(hp);hp.connect(cg);cg.connect(master);crack.start(now);crack.stop(now+.08);
         }
-    } catch (e) { /* Audio ist optional; Animation läuft trotzdem. */ }
+    } catch (e) { /* Animation bleibt auch ohne Audio verfügbar. */ }
+}
+
+function positionBiberGun(shot, biber) {
+    const button=biber.querySelector('.biber-character-button');
+    const rect=button.getBoundingClientRect();
+    const width=Math.min(520,window.innerWidth*.92);
+    const height=width*190/520;
+    // Kopfmitte aus dem SVG viewBox (75/150 x 70/180) auf den echten Bildschirm übertragen.
+    const headX=rect.left+rect.width*.5;
+    const headY=rect.top+rect.height*(70/180);
+    const left=Math.max(4,Math.min(window.innerWidth-width-4,headX-width*(492/520)));
+    const top=Math.max(4,Math.min(window.innerHeight-height-4,headY-height*(63.5/190)));
+    shot.style.left=left+'px';shot.style.top=top+'px';shot.style.width=width+'px';
 }
 
 function toggleBiber() {
-    const biber = document.getElementById("biber");
-    if (biber.classList.contains("is-dead")) {
-        biber.classList.remove("is-dead"); biber.classList.add("is-alive");
-        biberSpeak("Ich bin wieder da. Und diesmal passe ich besser auf!");
+    const biber=document.getElementById('biber');
+    if(biber.classList.contains('is-dead')) {
+        biber.classList.remove('is-dead','is-hit');biber.classList.add('is-alive');
+        biberSpeak('Ich bin wieder da. Und diesmal passe ich besser auf!');
         return;
     }
-    if (biber.dataset.shutdown === "1") return;
-    biber.dataset.shutdown = "1";
-    const message = document.getElementById("biberMessage");
-    message.style.display = "block";
-    biberSpeak("WAS?! Du willst mich ausschalten? Moment mal! Was ist das denn da?!");
+    if(biber.dataset.shutdown==='1') return;
+    biber.dataset.shutdown='1';
+    const message=document.getElementById('biberMessage');message.style.display='block';
+    biberSpeak('WAS?! Du willst mich ausschalten? Moment mal!');
 
-    // 1. Flinte erscheint – 2. sichtbares Durchladen – 3. Schuss – 4. Biber fällt um.
-    const shot = document.createElement("div");
-    shot.className = "biber-shot-effect active";
-    shot.innerHTML = `
-      <div class="shot-caption">BIBER-SICHERHEITSDIENST</div>
-      <div class="bang">BANG!</div><div class="muzzle-flash"></div>
-      <svg class="biber-shotgun-svg" viewBox="0 0 500 220" aria-hidden="true">
-        <g class="shotgun-group" transform="translate(30 55)">
-          <path d="M55 75 L95 55 L145 65 L150 105 L105 125 L55 110Z" fill="#795039" stroke="#24170f" stroke-width="8"/>
-          <rect x="115" y="66" width="265" height="34" rx="7" fill="#292b31" stroke="#111" stroke-width="8"/>
-          <rect x="330" y="72" width="145" height="22" rx="4" fill="#888" stroke="#222" stroke-width="5"/>
-          <path d="M155 100 L137 165 L184 165 L211 100" fill="#75452d" stroke="#24170f" stroke-width="7"/>
-          <rect class="shotgun-pump" x="245" y="55" width="75" height="55" rx="8" fill="#8b5938" stroke="#2b1b13" stroke-width="7"/>
-          <path d="M185 66 L195 38 L240 38" fill="none" stroke="#aaa" stroke-width="5"/>
+    const shot=document.createElement('div');shot.className='biber-shot-effect active';
+    shot.innerHTML=`
+      <div class="bang">KABOOM!</div><div class="muzzle-flash"></div><div class="shot-sparks">✦</div>
+      <svg class="biber-shotgun-svg" viewBox="0 0 520 190" aria-hidden="true">
+        <g class="shotgun-group">
+          <path d="M22 61 Q15 54 25 43 L78 36 Q92 39 94 54 L91 100 Q85 112 69 108 L28 94 Q18 85 22 61Z" fill="#70452d" stroke="#1c1715" stroke-width="8"/>
+          <path d="M77 48 L116 49 L132 89 L91 101Z" fill="#9b7048" stroke="#201817" stroke-width="6"/>
+          <rect x="95" y="48" width="365" height="31" rx="7" fill="#343940" stroke="#111820" stroke-width="7"/>
+          <rect x="444" y="53" width="57" height="21" rx="3" fill="#9ca3aa" stroke="#252a30" stroke-width="5"/>
+          <path d="M112 81 L137 139 Q143 148 156 143 L178 133 L160 78Z" fill="#65402c" stroke="#211713" stroke-width="7"/>
+          <path d="M175 49 L183 35 L225 35" fill="none" stroke="#aeb5bd" stroke-width="5" stroke-linecap="round"/>
+          <rect class="shotgun-pump" x="245" y="40" width="78" height="48" rx="8" fill="#815638" stroke="#251a14" stroke-width="6"/>
+          <path d="M255 49h58M255 59h58M255 69h58" stroke="#bd936b" stroke-width="3" opacity=".8"/>
+          <path d="M103 46h350" stroke="#d5d9df" stroke-width="2" opacity=".45"/>
         </g>
-      </svg>
-      <div class="cartoon-blood"></div>
-    `;
-    document.body.appendChild(shot);
-    biber.classList.add("is-shutting-down");
-    biberPlaySound("rack");
-    setTimeout(() => { if (shot.isConnected) shot.classList.add("reload"); biberPlaySound("rack"); }, 850);
-    setTimeout(() => { if (shot.isConnected) shot.classList.add("fire"); biberPlaySound("shot"); }, 1750);
-    setTimeout(() => {
-        biber.classList.remove("is-alive", "is-shutting-down");
-        biber.classList.add("is-dead");
-        biber.dataset.shutdown = "0";
-        biberSpeak("…Aua. Biber-Bot wurde wegen mangelnder Wertschätzung vorzeitig in den Ruhestand geschickt.");
-        if (shot.isConnected) shot.classList.add("fade-out");
-        setTimeout(() => { if (shot.isConnected) shot.remove(); }, 900);
-    }, 2200);
-}
+      </svg>`;
+    document.body.appendChild(shot);positionBiberGun(shot,biber);
+    biber.classList.add('is-shutting-down');
 
+    // Waffe richtet sich aus, dann ein klar hörbarer Durchladevorgang.
+    setTimeout(()=>{if(shot.isConnected){shot.classList.add('reload');biberPlaySound('rack');}},760);
+    setTimeout(()=>{if(shot.isConnected){shot.classList.remove('reload');shot.classList.add('fire');biberPlaySound('shot');}},1510);
+    setTimeout(()=>{
+        biber.classList.remove('is-alive','is-shutting-down');biber.classList.add('is-hit');
+    },1540);
+    setTimeout(()=>{
+        biber.classList.remove('is-hit');biber.classList.add('is-dead');
+        biber.dataset.shutdown='0';
+        const textNode=document.getElementById('biberText');
+        if(textNode) textNode.textContent='…Biber-Bot wurde wegen mangelnder Wertschätzung vorzeitig in den Ruhestand geschickt.';
+        if(window.speechSynthesis) window.speechSynthesis.cancel();
+        if(shot.isConnected) shot.classList.add('fade-out');
+        setTimeout(()=>{if(shot.isConnected)shot.remove();},850);
+    },1910);
+}
 
 // Der Biber meldet sich gelegentlich selbst, wenn man länger nichts macht.
 // Keine Dauerbeschallung: mindestens 75 Sekunden Abstand und nur bei sichtbarem Tab.
