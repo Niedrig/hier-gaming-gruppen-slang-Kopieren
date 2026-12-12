@@ -488,6 +488,86 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(max-width:850px){.collection-tools{grid-template-columns:1fr 1fr}.collection-tools .search{grid-column:1/-1}.cardgame-tabs{top:4px;overflow-x:auto;flex-wrap:nowrap}.cardgame-tabs .cardtab{white-space:nowrap;flex:0 0 auto}}
 @media(max-width:560px){.collection-tools{grid-template-columns:1fr}.collection-tools .search{grid-column:auto}.arena-player-code{align-items:flex-start;flex-direction:column}.arena-player-code button{width:100%}.collection-summary{align-items:flex-start;flex-direction:column}.cardgame-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* =====================================================
+   GAME-UI REDESIGN – ARENA & MINIGAMES
+   Rein optische Erweiterung; vorhandene Spiel-Logik bleibt.
+   ===================================================== */
+#cardGamePanel{--arena-gold:#f3c86a;--arena-cyan:#70d9ee;--arena-violet:#a78bfa;max-width:1500px}
+#cardGamePanel>.games-header{padding:10px 2px 18px;border-bottom:1px solid #ffffff12}
+#cardGamePanel>.games-header h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.7px;margin:0 0 5px}
+#cardGamePanel>.games-header p{margin:0}
+.cardgame-hero{position:relative;isolation:isolate;overflow:hidden;min-height:265px;margin:0 0 24px;padding:34px 38px 62px;border:1px solid #8870d65c;border-radius:22px;background:radial-gradient(ellipse at 82% 45%,#6342a65c 0,transparent 36%),radial-gradient(ellipse at 10% 110%,#187c9560 0,transparent 44%),linear-gradient(112deg,#171b2c 0%,#22203b 54%,#151b2a 100%);box-shadow:0 20px 55px #0005}
+.cardgame-hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(90deg,#000,transparent 90%)}
+.cardgame-hero-copy{position:relative;z-index:2;max-width:650px}
+.cardgame-kicker{font-size:10px;font-weight:900;letter-spacing:2.7px;color:var(--arena-cyan);margin-bottom:13px}
+.cardgame-hero h1{font-size:clamp(30px,4.2vw,48px);line-height:1.04;letter-spacing:-1.5px;margin:0 0 12px;color:#fff;text-shadow:0 4px 24px #0008}
+.cardgame-hero p{max-width:570px;color:#c5c6d8;line-height:1.65;margin:0;font-size:14px}
+.cardgame-hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}
+.cardgame-hero-actions button{background:linear-gradient(135deg,#f1c96e,#d99b42);color:#21182a;border:0;border-radius:10px;padding:12px 19px;font-weight:900;box-shadow:0 7px 22px #d99b4238}
+.cardgame-live-note{font-size:12px;color:#b9c3d6;display:flex;align-items:center;gap:8px}
+.cardgame-live-note i{width:7px;height:7px;border-radius:50%;background:#61e5a5;box-shadow:0 0 12px #61e5a5;display:inline-block}
+.cardgame-hero-art{position:absolute;right:7%;top:12px;width:290px;height:220px;display:grid;place-items:center;pointer-events:none}
+.hero-orbit{position:absolute;border:1px solid #a78bfa38;border-radius:50%;transform:rotate(-25deg)}
+.orbit-one{width:270px;height:150px}.orbit-two{width:220px;height:190px;transform:rotate(48deg);border-color:#70d9ee35}
+.hero-card{position:absolute;width:112px;height:158px;border-radius:13px;border:2px solid #ffffff65;display:flex;align-items:center;justify-content:center;box-shadow:0 15px 32px #0009;text-shadow:0 3px 12px #0008}
+.hero-card-back{background:repeating-linear-gradient(45deg,#34244e 0 7px,#49316c 7px 14px);transform:translate(-65px,8px) rotate(-19deg);color:#d8b8ff;font-size:45px}
+.hero-card-mid{background:linear-gradient(145deg,#16465a,#182238 70%);transform:translate(56px,1px) rotate(17deg);color:#79e8f5;font-size:44px}
+.hero-card-front{z-index:2;flex-direction:column;gap:7px;background:radial-gradient(circle at 50% 30%,#7c5cba,#2b2347 65%,#171827);border-color:#e8c879;transform:translateY(-3px) rotate(-2deg)}
+.hero-card-front span{font-size:8px;letter-spacing:1.5px;color:#ffe5a0;font-weight:900}.hero-card-front strong{font-size:47px}.hero-card-front small{font-size:7px;letter-spacing:1.4px;color:#e3d8ff}
+.cardgame-hero-bottom{position:absolute;left:38px;right:38px;bottom:0;min-height:43px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;border-top:1px solid #ffffff1b;color:#b9b8ce;font-size:11px;font-weight:800;letter-spacing:.5px}
+.cardgame-stats{gap:12px;margin:18px 0 20px}
+.cardgame-stats .game-stat{position:relative;overflow:hidden;min-height:78px;padding:14px 16px 12px 18px;background:linear-gradient(135deg,#24263a,#1a1d2b);border:1px solid #ffffff16;border-radius:13px;box-shadow:0 8px 20px #0002}
+.cardgame-stats .game-stat:after{content:"";position:absolute;width:4px;left:0;top:12px;bottom:12px;border-radius:4px;background:linear-gradient(#a78bfa,#70d9ee)}
+.cardgame-stats .game-stat strong{font-size:24px;letter-spacing:.2px}
+.cardgame-tabs{position:sticky;top:8px;z-index:8;padding:8px;margin:18px 0 14px;border:1px solid #ffffff16;border-radius:14px;background:#141722ed;backdrop-filter:blur(14px);box-shadow:0 10px 28px #0004;gap:7px}
+.cardtab{border-radius:9px;padding:10px 14px;font-weight:800;transition:background .18s,border-color .18s,transform .18s}
+.cardtab:hover{transform:translateY(-2px);border-color:#a78bfa88;color:#fff}
+.cardtab.active{background:linear-gradient(135deg,#60449b,#352a5a);border-color:#b69af7;color:#fff;box-shadow:0 4px 16px #805acb45}
+.cardgame-section{background:linear-gradient(145deg,#1d202d,#171a25);border:1px solid #ffffff18;border-radius:17px;padding:clamp(15px,2.2vw,25px);box-shadow:0 14px 36px #0003}
+.cardgame-section>.games-header{padding-bottom:12px;border-bottom:1px solid #ffffff12}
+.cardgame-section h3{letter-spacing:-.25px}
+.playing-card{transition:transform .2s ease,box-shadow .2s ease;box-shadow:0 10px 25px #0005,inset 0 0 0 1px #ffffff0a}
+.playing-card:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 18px 34px #0008,0 0 20px #a78bfa20}
+.booster-card{position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;background:linear-gradient(145deg,#292d40,#1b1e2b);border-radius:15px}
+.booster-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 90% 0,#ffffff12,transparent 45%)}
+.booster-card:hover{transform:translateY(-5px);border-color:#a78bfa;box-shadow:0 14px 30px #0005}
+.booster-card .booster-icon{filter:drop-shadow(0 5px 10px #0007);font-size:46px}
+.starter-booster{box-shadow:inset 0 0 35px #d6a64a12,0 10px 28px #0003}
+#cardTabDuels .arena-panel{border:1px solid #ffffff1b;border-radius:15px;background:linear-gradient(145deg,#25293a,#1a1d29);box-shadow:0 12px 26px #0003}
+#cardTabDuels .arena-panel h4{font-size:17px}
+#playerWelcome{border-radius:17px!important;background:linear-gradient(135deg,#23243a,#192633)!important;border-color:#8270bd!important;padding:26px!important;box-shadow:0 14px 35px #0004}
+#playerWelcome h3{font-size:22px}
+/* Minispiele: eigenständige Arcade-Kacheln statt schlichter Website-Cards */
+#minigamesPanel>.games-header{padding:8px 2px 17px;border-bottom:1px solid #ffffff14}
+#minigamesPanel>.games-header h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.7px}
+#minigamesPanel .games-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:18px;margin-top:22px}
+#minigamesPanel .game-card{position:relative;isolation:isolate;overflow:hidden;min-height:280px;padding:22px;border-radius:18px;border:1px solid #ffffff1b;background:linear-gradient(145deg,#25283a,#191c28 75%);box-shadow:0 13px 30px #0004;transition:transform .22s,border-color .22s,box-shadow .22s}
+#minigamesPanel .game-card:after{content:"";position:absolute;z-index:-1;right:-45px;top:-55px;width:180px;height:180px;border-radius:50%;background:var(--game-glow,#8b5cf6);opacity:.14;filter:blur(3px);transition:transform .3s,opacity .3s}
+#minigamesPanel .game-card:hover{transform:translateY(-7px);border-color:var(--game-accent,#a78bfa);box-shadow:0 20px 38px #0007,0 0 25px #a78bfa16}
+#minigamesPanel .game-card:hover:after{transform:scale(1.35);opacity:.23}
+#minigamesPanel .game-card-quiz{--game-accent:#a78bfa;--game-glow:#8b5cf6}
+#minigamesPanel .game-card-reaction{--game-accent:#55d9e8;--game-glow:#06b6d4}
+#minigamesPanel .game-card-memory{--game-accent:#f0bd63;--game-glow:#e9a23b}
+.game-card-topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px;color:#aeb3c8;font-size:9px;font-weight:900;letter-spacing:1.8px}
+.game-card-topline span:last-child{padding:5px 8px;border:1px solid #ffffff20;border-radius:6px;color:#7f849c}
+#minigamesPanel .game-icon{width:68px;height:68px;display:grid;place-items:center;border-radius:17px;margin:0 0 17px;font-size:37px;background:linear-gradient(145deg,#ffffff1b,#ffffff05);border:1px solid #ffffff20;box-shadow:inset 0 1px #ffffff22,0 8px 18px #0003}
+#minigamesPanel .game-card h3{font-size:21px;margin:0 0 9px}
+#minigamesPanel .game-card p{min-height:48px;margin:0 0 19px;color:#b7bbcc;font-size:13px;line-height:1.6}
+#minigamesPanel .game-card button{width:100%;border-radius:10px;padding:11px 14px;font-weight:900;background:linear-gradient(135deg,#51417d,#342d55);border:1px solid #a78bfa55;box-shadow:0 6px 15px #0003;transition:filter .2s,transform .2s}
+#minigamesPanel .game-card-reaction button{background:linear-gradient(135deg,#176276,#203e56);border-color:#55d9e855}
+#minigamesPanel .game-card-memory button{background:linear-gradient(135deg,#795329,#4d3827);border-color:#f0bd6355}
+#minigamesPanel .game-card button:hover{filter:brightness(1.18);transform:translateY(-2px)}
+#minigamesPanel .game-view{border-radius:18px;border:1px solid #ffffff1b;background:linear-gradient(145deg,#202434,#171a25);box-shadow:0 15px 35px #0004}
+#minigamesPanel .game-view .games-header{padding-bottom:12px;border-bottom:1px solid #ffffff14}
+#minigamesPanel .game-stat{background:#292d40;border-color:#ffffff18}
+#minigamesPanel .reaction-box{border-radius:18px;min-height:245px;box-shadow:inset 0 0 40px #0004,0 12px 26px #0003;font-size:clamp(21px,3vw,30px);letter-spacing:.3px}
+#minigamesPanel .memory-card{border-radius:13px;background:linear-gradient(145deg,#30334a,#202438);border-color:#ffffff25;box-shadow:0 6px 13px #0003;transition:transform .16s,border-color .16s}
+#minigamesPanel .memory-card:not(.matched):hover{transform:translateY(-3px);border-color:#a78bfa}
+#minigamesPanel .memory-card.flipped,#minigamesPanel .memory-card.matched{background:linear-gradient(145deg,#51417d,#302b50);border-color:#b69af7}
+@media(max-width:760px){.cardgame-hero{padding:25px 22px 65px;min-height:300px}.cardgame-hero-art{right:-70px;top:80px;opacity:.36;transform:scale(.82)}.cardgame-hero-copy{max-width:100%}.cardgame-hero p{max-width:440px}.cardgame-hero-bottom{left:22px;right:22px;gap:12px;font-size:9px}.cardgame-tabs{top:3px;overflow-x:auto;flex-wrap:nowrap}.cardtab{white-space:nowrap;flex:0 0 auto}.cardgame-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.cardgame-hero{min-height:330px}.cardgame-hero-art{right:-112px;top:110px;opacity:.22}.cardgame-hero-bottom{gap:8px}.cardgame-hero-bottom span{font-size:8px}.cardgame-hero-actions{gap:12px}.cardgame-live-note{font-size:10px}#minigamesPanel .game-card{min-height:255px}}
 </style>
 
 </head>
@@ -547,19 +627,22 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       </div>
 
       <div id="gameMenu" class="games-grid">
-        <div class="game-card">
+        <div class="game-card game-card-quiz">
+          <div class="game-card-topline"><span>WISSEN</span><span>01</span></div>
           <div class="game-icon">🧠</div>
           <h3>Insider-Quiz</h3>
           <p>Erkennst du eure Gruppen-Begriffe anhand ihrer Erklärungen?</p>
           <button onclick="openGame('quizGame');startQuiz()">Spielen</button>
         </div>
-        <div class="game-card">
+        <div class="game-card game-card-reaction">
+          <div class="game-card-topline"><span>REFLEXE</span><span>02</span></div>
           <div class="game-icon">⚡</div>
           <h3>Reaktionstest</h3>
           <p>Warte auf das grüne Signal und klicke so schnell wie möglich.</p>
           <button onclick="openGame('reactionGame');resetReaction()">Spielen</button>
         </div>
-        <div class="game-card">
+        <div class="game-card game-card-memory">
+          <div class="game-card-topline"><span>GEDÄCHTNIS</span><span>03</span></div>
           <div class="game-icon">🃏</div>
           <h3>Insider-Memory</h3>
           <p>Finde die passenden Begriffe und Erklärungen.</p>
@@ -627,6 +710,24 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
     <!-- KARTENSPIEL -->
     <div id="cardGamePanel" style="display:none">
+      <div class="cardgame-hero">
+        <div class="cardgame-hero-copy">
+          <div class="cardgame-kicker">HIER GAMING • DUDE N-ARENA</div>
+          <h1>Deine Karten. Deine Legende.</h1>
+          <p>Sammle Insider-Karten, stelle dein 20-Karten-Deck zusammen und tritt in der Arena gegen andere Spieler oder die KI an.</p>
+          <div class="cardgame-hero-actions">
+            <button onclick="openPlayerAuth()">⚔️ Jetzt einloggen</button>
+            <span class="cardgame-live-note"><i></i> Deine Sammlung wartet</span>
+          </div>
+        </div>
+        <div class="cardgame-hero-art" aria-hidden="true">
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          <div class="hero-card hero-card-back">✦</div>
+          <div class="hero-card hero-card-mid">⚡</div>
+          <div class="hero-card hero-card-front"><span>LEGENDÄR</span><strong>🃏</strong><small>DUDE N-ARENA</small></div>
+        </div>
+        <div class="cardgame-hero-bottom"><span>✦ Sammeln</span><span>✦ Deckbau</span><span>✦ Kämpfen</span><span>✦ Belohnungen</span></div>
+      </div>
       <div class="games-header">
         <div>
           <h2>🃏 Duden-Kartenspiel</h2>
