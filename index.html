@@ -77,9 +77,6 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 .biber-message p{margin:9px 0;color:#e5e2ef;font-size:14px}
 .biber-controls{display:flex;flex-wrap:wrap;gap:6px}
 .biber-controls button{font-size:11px;padding:9px 10px;margin-top:5px}
-.biber-ask-row{display:flex;gap:6px;margin-top:9px}
-.biber-ask-row input{min-width:0;flex:1;width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:9px;background:var(--panel2);color:var(--text);font-size:12px}
-.biber-ask-row button{font-size:11px;padding:8px 10px;white-space:nowrap}
 .biber-character-button{
   border:0;background:none;padding:0;
   width:150px;height:175px;cursor:pointer;
@@ -180,6 +177,28 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 @keyframes muzzleFlash{0%{opacity:0;transform:scale(.2)}25%{opacity:1;transform:scale(1.45)}100%{opacity:0;transform:scale(2.2)}}
 @keyframes bangText{0%{opacity:0;transform:scale(.4) rotate(-12deg)}20%{opacity:1;transform:scale(1.15) rotate(5deg)}100%{opacity:0;transform:scale(1.4) translateY(-24px)}}
 @keyframes shotFlash{0%,55%{opacity:1}100%{opacity:0}}
+
+/* Biber-Abschaltsequenz: bewusst comicartig, ohne realistische Verletzungsdetails */
+.biber.is-shutting-down .biber-character-button{animation:biberStartle .32s ease-in-out 2}
+@keyframes biberStartle{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px) rotate(-3deg)}75%{transform:translateX(5px) rotate(3deg)}}
+.biber-shot-effect{z-index:9999;right:3vw;bottom:5vh;height:260px;overflow:visible}
+.biber-shotgun-svg{transform-origin:75% 55%;animation:shotgunEnter .65s cubic-bezier(.2,.8,.2,1) both}
+.shotgun-pump{transform-box:fill-box;transform-origin:center;}
+.biber-shot-effect.reload .shotgun-pump{animation:pumpBack .24s ease-in-out 2 alternate}
+.biber-shot-effect.fire .shotgun-group{animation:shotRecoil .28s ease-out both}
+.biber-shot-effect .shot-caption{position:absolute;right:2%;top:2px;color:#e8e4dc;font-size:10px;letter-spacing:2px;font-weight:900;opacity:0;animation:captionIn .35s .2s forwards}
+.biber-shot-effect .muzzle-flash{right:-2%;top:31%}
+.biber-shot-effect.fire .muzzle-flash{animation:muzzleFlash .25s ease-out both}
+.biber-shot-effect.fire .bang{animation:bangText .8s ease-out both}
+.cartoon-blood{position:absolute;left:8%;bottom:16%;width:95px;height:40px;opacity:0;background:radial-gradient(ellipse at 50% 50%,#a31324 0 28%,transparent 31%),radial-gradient(circle at 15% 30%,#b51d2d 0 5px,transparent 6px),radial-gradient(circle at 82% 18%,#b51d2d 0 4px,transparent 5px),radial-gradient(circle at 68% 88%,#8d1021 0 5px,transparent 6px);}
+.biber-shot-effect.fire .cartoon-blood{animation:cartoonSplat .45s .08s ease-out forwards}
+.biber-shot-effect.fade-out{animation:shotFade .8s forwards}
+@keyframes shotgunEnter{from{transform:translateX(120%) rotate(10deg);opacity:0}to{transform:translateX(0) rotate(0);opacity:1}}
+@keyframes pumpBack{from{translate:0 0}to{translate:-24px 0}}
+@keyframes shotRecoil{0%{transform:translateX(0)}35%{transform:translateX(-22px) rotate(-2deg)}100%{transform:translateX(0)}}
+@keyframes captionIn{to{opacity:.9}}
+@keyframes cartoonSplat{0%{opacity:0;transform:scale(.25)}70%{opacity:.9;transform:scale(1.2)}100%{opacity:.72;transform:scale(1)}}
+@keyframes shotFade{to{opacity:0;transform:translateY(25px)}}
 
 /* MINISPIELE */
 #minigamesPanel{display:none}
@@ -840,16 +859,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <p id="biberText">Na endlich! Da bist du ja.</p>
     <div class="biber-controls">
       <button id="biberNextButton" onclick="nextBiberTour()">Weiter</button>
-      <button class="secondary" onclick="biberExplainCurrent()">Was ist das hier?</button>
-      <button class="secondary" onclick="biberExplain('karten')">Kartenspiel erklären</button>
-      <button class="secondary" onclick="biberExplain('kampf')">Kampfregeln</button>
       <button id="biberMuteButton" class="secondary" onclick="toggleBiberMute()">Stumm</button>
       <button class="secondary" onclick="hideBiberMessage()">Ausblenden</button>
       <button class="secondary" onclick="toggleBiber()">Biber aus</button>
-    </div>
-    <div class="biber-ask-row">
-      <input id="biberQuestion" type="text" maxlength="120" placeholder="Frag mich z. B. nach Energie …" onkeydown="if(event.key==='Enter')biberAskQuestion()">
-      <button class="secondary" onclick="biberAskQuestion()">Fragen</button>
     </div>
   </div>
 
@@ -1614,6 +1626,7 @@ function hideMainSections() {
 
 function showDictionary() {
     hideMainSections();
+    biberAutoComment("dictionary");
 
     document.getElementById("dictionaryHero").style.display = "block";
     document.getElementById("dictionarySearchTitle").style.display = "block";
@@ -1627,8 +1640,8 @@ function showDictionary() {
 
 function showMinigames() {
     hideMainSections();
+    biberAutoComment("minigames");
     document.getElementById("minigamesPanel").style.display = "block";
-    setTimeout(()=>biberShowHelp("Willkommen bei den Minispielen! Such dir ein Spiel aus. Wenn du nicht weißt, wie es funktioniert, frag mich einfach – ich erkläre dir die Regeln. Aber erwarte keine kostenlose Nachhilfe in Mathe."),250);
     document.getElementById("gameMenu").style.display = "grid";
     document.querySelectorAll(".game-view").forEach(element => {
         element.style.display = "none";
@@ -1637,7 +1650,7 @@ function showMinigames() {
 
 function openGame(gameId) {
     document.getElementById("gameMenu").style.display = "none";
-    setTimeout(()=>biberExplainCurrent(),180);
+    biberAutoComment("minigames");
 
     document.querySelectorAll("#minigamesPanel .game-view").forEach(element => {
         element.style.display = "none";
@@ -1659,8 +1672,8 @@ function backToGameMenu() {
 
 function showCardGame() {
     hideMainSections();
+    biberAutoComment("cards");
     document.getElementById("cardGamePanel").style.display = "block";
-    setTimeout(()=>biberShowHelp("Ah, das Kartenspiel! Sammle eure Duden-Begriffe als Karten, öffne Booster und baue ein starkes 20-Karten-Deck. Klick auf 'Was ist das hier?' oder stell mir unten eine Frage."),250);
 
     if (currentPlayer) {
         document.getElementById("playerWelcome").style.display = "none";
@@ -1837,6 +1850,58 @@ let biberLineIndex = 0;
 let biberMuted = false;
 let biberTourIndex = 0;
 let biberTourActive = false;
+let biberSpeechReady = false;
+let biberLastAutoLine = 0;
+let biberAutoTimer = null;
+let biberLastContext = "";
+let biberIdleIndex = 0;
+
+const biberAutoLines = {
+    home: ["Willkommen zurück! Ich hoffe, du hast heute mehr vor als nur herumzustehen.", "Na, wieder im Gruppen-Duden? Wenn du etwas suchst, sag Bescheid. Also… nicht, dass ich mich aufdränge."],
+    dictionary: ["Hier ist das Wörterbuch. Such einen Begriff oder stöbere durch unsere Kategorien.", "Ein unbekannter Begriff? Klick ihn an, dann zeige ich dir die Erklärung. Ich kann schließlich nicht alles für dich erledigen."],
+    minigames: ["Zeit für Minispiele! Such dir eins aus. Und bitte blamiere dich nicht sofort.", "Hier kannst du spielen und je nach Spiel Belohnungen verdienen. Los jetzt!"],
+    cards: ["Willkommen in der Duden-Arena! Hier sammelst du Karten, baust Decks und kämpfst gegen Gegner.", "Tipp vom Experten: Ein gutes Deck braucht nicht nur starke Angriffe. Achte auch auf Kosten, Verteidigung und Effekte."],
+    collection: ["Das ist deine Sammlung. Doppelte Karten bleiben eigene Exemplare. Ja, ich weiß, sammeln macht süchtig.", "Schau dir Seltenheit, Angriff, Verteidigung und Fähigkeiten an. Nicht jede glänzende Karte ist automatisch die beste."],
+    deckbuilder: ["Im Deckbau stellst du dein Kampfdeck zusammen. Denk an die Energiekosten, sonst stehst du im Kampf ohne Spielzug da.", "Ein ausgewogenes Deck ist meistens besser als zwanzig teure Prügelkarten. Nur so als… offensichtlicher Hinweis."],
+    shop: ["Hier gibt es Booster. Du kannst neue Karten ziehen und natürlich auch Duplikate bekommen.", "Überleg dir, wofür du deine Münzen ausgibst. Ich würde sie ja für Kekse sparen."],
+    rewards: ["Hier findest du tägliche Belohnungen und deine verfügbaren Boni. Regelmäßig vorbeischauen lohnt sich.", "Vergiss deine Tagesbelohnung nicht. Ich erinnere dich nicht jeden Tag daran. Na gut, vielleicht doch."],
+    duels: ["Hier geht es zu den Duellen. Wähle deinen Gegner und mach dein Deck bereit.", "Bei Duellen zählt Taktik. Nicht einfach blind Karten rauswerfen. Das ist mein Job."],
+    battle: ["Der Kampf läuft! Achte auf deine Energie und überlege, welche Karte jetzt am meisten bringt.", "Karten kosten Energie. Effekte können den Kampf drehen. Lies die Fähigkeit, bevor du sie spielst!"],
+    win: ["HA! Gewonnen! Ich wusste natürlich, dass du das schaffst. Fast." , "SIEG! Das war gar nicht so schlecht. Ich bin beinahe beeindruckt."],
+    lose: ["Uff. Das war… lehrreich. Prüfe dein Deck und versuch es noch einmal.", "Niederlage! Kopf hoch. Selbst ich verliere manchmal. Also… theoretisch."],
+    booster: ["Booster geöffnet! Mal sehen, ob etwas Seltenes drin ist. Ich drücke meine Pfoten.", "Eine neue Karte! Und wenn es ein Duplikat ist: sammeln, nicht jammern!"]
+};
+
+function biberAutoComment(context, delay = 450, force = false) {
+    if (!context || !biberAutoLines[context]) return;
+    if (!force && Date.now() - biberLastAutoLine < 16000) return;
+    if (biberAutoTimer) clearTimeout(biberAutoTimer);
+    biberLastContext = context;
+    biberAutoTimer = setTimeout(() => {
+        const biber = document.getElementById("biber");
+        if (!biber || biber.classList.contains("is-dead")) return;
+        const lines = biberAutoLines[context];
+        const line = lines[Math.floor(Math.random() * lines.length)];
+        biberSpeak(line);
+        const bubble = document.getElementById("biberMessage");
+        if (bubble) bubble.style.display = "block";
+        biberLastAutoLine = Date.now();
+    }, delay);
+}
+
+// Browser erlauben Sprachausgabe normalerweise erst nach einer echten Nutzeraktion.
+// Der Biber versucht den Begrüßungssatz danach automatisch abzuspielen.
+function biberUnlockSpeech() {
+    if (biberSpeechReady) return;
+    biberSpeechReady = true;
+    if (biberLastContext === "welcome-pending") {
+        biberLastContext = "";
+        biberAutoComment("home", 150);
+    }
+}
+
+document.addEventListener("pointerdown", biberUnlockSpeech, { once: true });
+document.addEventListener("keydown", biberUnlockSpeech, { once: true });
 
 const biberTourLines = [
     "Willkommen! Ich bin dein Biber-Bot. Ich passe hier auf.",
@@ -1848,11 +1913,13 @@ const biberTourLines = [
 
 function biberSpeak(text) {
     const biber = document.getElementById("biber");
-    document.getElementById("biberText").textContent = text;
+    const textNode = document.getElementById("biberText");
+    if (!biber || !textNode || biber.classList.contains("is-dead")) return;
+    textNode.textContent = text;
 
     biber.classList.add("is-speaking");
 
-    if (!biberMuted && "speechSynthesis" in window) {
+    if (!biberMuted && "speechSynthesis" in window && biberSpeechReady) {
         window.speechSynthesis.cancel();
 
         const utterance = new SpeechSynthesisUtterance(text);
@@ -1891,83 +1958,6 @@ function biberUserDidAction(action) {
     }
 }
 
-// Biber-Bot Spielhilfe: kontextbezogene Erklärungen und kleine FAQ.
-function biberShowHelp(text) {
-    const message=document.getElementById("biberMessage");
-    if(message) message.style.display="block";
-    const next=document.getElementById("biberNextButton");
-    if(next) next.textContent="Weiter";
-    biberSpeak(text);
-}
-
-function biberCurrentContext() {
-    const visible=id=>{const el=document.getElementById(id);return !!el&&getComputedStyle(el).display!=="none";};
-    if(visible("arenaResultScreen")) return "ergebnis";
-    if(visible("arenaBattlePanel")) return "kampf";
-    if(visible("cardGamePanel")) {
-        if(visible("cardTabDeckbuilder")) return "deck";
-        if(visible("cardTabShop")) return "booster";
-        if(visible("cardTabRewards")) return "belohnung";
-        if(visible("cardTabDuels")) return "duelle";
-        return "sammlung";
-    }
-    if(visible("minigamesPanel")) {
-        if(visible("quizGame")) return "quiz";
-        if(visible("reactionGame")) return "reaktion";
-        if(visible("memoryGame")) return "memory";
-        return "minispiele";
-    }
-    return "woerterbuch";
-}
-
-const biberGameHelp = {
-    woerterbuch:"Im Wörterbuch findest du eure Gruppenbegriffe. Such oben nach einem Wort oder stöbere durch die Kategorien. Wenn ein Begriff fehlt, muss ihn der Admin ergänzen.",
-    minispiele:"Hier findest du kleine Spiele aus eurem Freundeskreis. Wähle ein Spiel aus und lies die kurze Anleitung. Je nach Spiel kannst du Wissen, Reaktion oder Gedächtnis testen.",
-    quiz:"Im Insider-Quiz beantwortest du Fragen zu euren Begriffen. Lies die Frage genau und wähle die passende Antwort. Am Ende siehst du, wie gut du abgeschnitten hast.",
-    reaktion:"Beim Reaktionstest wartest du auf das Startsignal und klickst dann so schnell wie möglich. Nicht zu früh klicken – sonst ist der Biber enttäuscht. Sehr enttäuscht.",
-    memory:"Beim Insider-Memory deckst du Karten auf und suchst passende Begriff-Erklärung-Paare. Merke dir die Positionen und versuche, möglichst wenige Züge zu brauchen.",
-    karten:"Das Kartenspiel nutzt Begriffe aus eurem Duden. Du sammelst einzelne Karten, öffnest Booster und baust daraus ein Deck. Doppelte Exemplare bleiben eigenständige Karten.",
-    sammlung:"Das ist deine Sammlung. Hier kannst du Karten suchen, nach Seltenheit filtern und nach Angriff, Verteidigung oder Energiekosten sortieren. Jede Kopie zählt einzeln.",
-    deck:"Im Deckbau stellst du ein Deck aus genau 20 Karten zusammen. Klicke links auf Karten, um einzelne Exemplare hinzuzufügen. Speichere das Deck und lege es als aktiv fest, bevor du in die Arena gehst.",
-    booster:"Im Booster-Shop kaufst du Packs mit Münzen oder öffnest bereits vorhandene Booster. Die enthaltenen Karten werden deiner Sammlung hinzugefügt. Höhere Pack-Stufen bieten bessere Chancen auf seltene Karten.",
-    belohnung:"Bei den täglichen Belohnungen kannst du regelmäßig Münzen und andere vorgesehene Geschenke abholen. Schau täglich vorbei, damit deine Belohnungsserie weitergeht.",
-    duelle:"Hier findest du den PvE-Kampf gegen den Computer und die PvP-Herausforderungen. Du kannst Freunde anhand ihrer Spieler-ID herausfordern. Hinweis: Eine angenommene Herausforderung ist noch kein vollständig synchronisiertes Live-PvP-Match.",
-    kampf:"Im Kampf spielst du Karten aus deiner Hand. Jede Karte kostet Energie. ⚔ Angriff erhöht den Druck auf den Gegner, 🛡 Verteidigung schützt dich und Fähigkeiten können heilen, vergiften, Schilde brechen oder weitere Vorteile geben. Beende deinen Zug, wenn du nicht mehr sinnvoll spielen kannst.",
-    ergebnis:"Der Kampf ist vorbei. Der Ergebnisbildschirm zeigt Sieg oder Niederlage, deine verbleibenden Lebenspunkte, den verursachten Schaden und die Münzbelohnung. Wenn die Speicherung bestätigt wird, wurden die Münzen deinem Spielerprofil gutgeschrieben."
-};
-
-function biberExplain(topic) {
-    const key=topic||biberCurrentContext();
-    const text=biberGameHelp[key]||biberGameHelp.karten;
-    biberShowHelp(text+"\n\nNoch Fragen? Frag mich unten – ich erkläre es dir. Und ja, das kostet dich ausnahmsweise nichts.");
-}
-
-function biberExplainCurrent() { biberExplain(biberCurrentContext()); }
-
-function biberAskQuestion() {
-    const input=document.getElementById("biberQuestion");
-    const q=(input?.value||"").trim().toLowerCase();
-    if(!q){biberShowHelp("Du musst mir schon eine Frage stellen. Ich kann keine Gedanken lesen. Meistens jedenfalls nicht.");return;}
-    if(input) input.value="";
-    let answer;
-    if(/energie|kosten|mana/.test(q)) answer="Energie ist deine Zug-Ressource. Jede Karte hat oben ihre Energiekosten. Du kannst sie nur ausspielen, wenn du genug Energie hast. Zu Beginn einer neuen Runde wird deine Energie wieder aufgefüllt.";
-    else if(/angriff|attack|schaden/.test(q)) answer="Angriff bestimmt, wie viel Druck eine Karte macht. Der tatsächliche Schaden kann durch gegnerische Schilde, Verteidigung und Karteneffekte verändert werden.";
-    else if(/verteidigung|schild|defense|schutz/.test(q)) answer="Verteidigung ist der defensive Wert einer Karte. Je nach Fähigkeit kann sie Schilde aufbauen, Schaden abfangen oder Heilung unterstützen.";
-    else if(/effekt|fähigkeit|gift|heil|lebensraub|durchschlag/.test(q)) answer="Kartenfähigkeiten sind Zusatzeffekte. Es gibt unter anderem Heilung, Schilde, Gift, Lebensraub, Durchschlag, Energie- und Zieheffekte. Lies den Fähigkeitstext auf der Karte – der verrät dir, was sie macht.";
-    else if(/20|deck|deckbau/.test(q)) answer=biberGameHelp.deck;
-    else if(/booster|pack|ziehen|öffnen/.test(q)) answer=biberGameHelp.booster;
-    else if(/doppelt|duplikat|kopie/.test(q)) answer="Doppelte Karten sind erlaubt! Jedes Exemplar wird einzeln gespeichert und kann separat in deinen Deckbau wandern.";
-    else if(/selten|rarität|legend|mythisch|sonder|prisma|neon|glitch|golden|void|holo/.test(q)) answer="Die Seltenheit zeigt, wie besonders eine Karte ist. Sondereditionen wie Prisma, Neon, Glitch, Golden, Void oder Holo haben eine eigene Optik und können verbesserte Werte besitzen.";
-    else if(/münz|geld|belohn/.test(q)) answer="Münzen bekommst du über vorgesehene Belohnungen und Kämpfe. Du kannst sie im Booster-Shop ausgeben. Nach einem PvE-Kampf zeigt dir der Ergebnisbildschirm, ob die Belohnung gespeichert wurde.";
-    else if(/pvp|freund|herausforder|online/.test(q)) answer=biberGameHelp.duelle;
-    else if(/pve|computer|gegner|arena|kampf|spielen/.test(q)) answer=biberGameHelp.kampf;
-    else if(/niederlag|verlor|sieg|gewinn|ergebnis/.test(q)) answer=biberGameHelp.ergebnis;
-    else if(/quiz|memory|reaktion|minispiel/.test(q)) answer=biberGameHelp.minispiele;
-    else if(/sammlung|karte|karten/.test(q)) answer=biberGameHelp.karten;
-    else answer="Hm. Dazu habe ich noch keine eigene Erklärung parat. Frag mich nach Energie, Angriff, Verteidigung, Karteneffekten, Deckbau, Boostern, Münzen, PvE, PvP oder Sondereditionen. Ich bin schließlich ein Biber und kein allwissendes Lexikon.";
-    biberShowHelp(answer);
-}
-
 function nextBiberTour() {
     if (biberTourIndex >= biberTourLines.length) {
         biberTourActive = false;
@@ -2002,51 +1992,102 @@ function hideBiberMessage() {
     document.getElementById("biberMessage").style.display = "none";
 }
 
-function toggleBiber() {
-    const biber = document.getElementById("biber");
-
-    if (biber.classList.contains("is-dead")) {
-        biber.classList.remove("is-dead");
-        biber.classList.add("is-alive");
-        biberSpeak("Ich bin wieder da. Das war wohl ein Fehler.");
-        return;
-    }
-
-    biber.classList.remove("is-alive");
-    biber.classList.add("is-dead");
-
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-
-    const message = document.getElementById("biberMessage");
-    message.style.display = "block";
-    biberSpeak("WAS?! Du kannst mich doch nicht einfach ausschalten!");
-
-    setTimeout(() => {
-        if (!biber.classList.contains("is-dead")) return;
-
-        const shot = document.createElement("div");
-        shot.className = "biber-shot-effect";
-        shot.innerHTML = `
-            <div class="bang">BANG!</div>
-            <div class="muzzle-flash"></div>
-            <svg class="biber-shotgun-svg" viewBox="0 0 500 220">
-                <g transform="translate(30 55)">
-                    <rect x="80" y="65" width="290" height="35" rx="8" fill="#25252b" stroke="#111" stroke-width="8"/>
-                    <rect x="270" y="70" width="190" height="22" rx="4" fill="#777" stroke="#222" stroke-width="5"/>
-                    <rect x="45" y="52" width="90" height="60" rx="10" fill="#74452d" stroke="#23180f" stroke-width="7"/>
-                    <path d="M140 98l-20 65 55 0 35-65" fill="#70452b" stroke="#23180f" stroke-width="7"/>
-                    <path d="M90 58l30-25 45 0" fill="none" stroke="#9d704b" stroke-width="8"/>
-                </g>
-            </svg>
-        `;
-
-        document.body.appendChild(shot);
-        requestAnimationFrame(() => shot.classList.add("active"));
-
-        setTimeout(() => shot.remove(), 2100);
-    }, 850);
+// Kurze, eigens erzeugte Soundeffekte (keine externen Audiodateien nötig).
+function biberPlaySound(kind) {
+    try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = window.__biberAudioCtx || (window.__biberAudioCtx = new AudioCtx());
+        if (ctx.state === "suspended") ctx.resume();
+        const now = ctx.currentTime;
+        const gain = ctx.createGain();
+        gain.connect(ctx.destination);
+        if (kind === "rack") {
+            const osc = ctx.createOscillator();
+            osc.type = "sawtooth"; osc.frequency.setValueAtTime(420, now);
+            osc.frequency.exponentialRampToValueAtTime(115, now + .18);
+            gain.gain.setValueAtTime(.0001, now); gain.gain.exponentialRampToValueAtTime(.12, now + .025); gain.gain.exponentialRampToValueAtTime(.0001, now + .2);
+            osc.connect(gain); osc.start(now); osc.stop(now + .21);
+        } else if (kind === "shot") {
+            const length = Math.floor(ctx.sampleRate * .42);
+            const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i=0;i<length;i++) data[i] = (Math.random()*2-1) * Math.pow(1-i/length, 2.8);
+            const noise = ctx.createBufferSource(); noise.buffer = buffer;
+            const filter = ctx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 1250;
+            const boom = ctx.createOscillator(); boom.type = "sine"; boom.frequency.setValueAtTime(105, now); boom.frequency.exponentialRampToValueAtTime(38, now + .32);
+            const boomGain = ctx.createGain(); boomGain.gain.setValueAtTime(.0001,now); boomGain.gain.exponentialRampToValueAtTime(.42,now+.012); boomGain.gain.exponentialRampToValueAtTime(.0001,now+.36);
+            gain.gain.setValueAtTime(.0001,now); gain.gain.exponentialRampToValueAtTime(.32,now+.008); gain.gain.exponentialRampToValueAtTime(.0001,now+.34);
+            noise.connect(filter); filter.connect(gain); boom.connect(boomGain); boomGain.connect(ctx.destination);
+            noise.start(now); noise.stop(now+.42); boom.start(now); boom.stop(now+.37);
+        }
+    } catch (e) { /* Audio ist optional; Animation läuft trotzdem. */ }
 }
 
+function toggleBiber() {
+    const biber = document.getElementById("biber");
+    if (biber.classList.contains("is-dead")) {
+        biber.classList.remove("is-dead"); biber.classList.add("is-alive");
+        biberSpeak("Ich bin wieder da. Und diesmal passe ich besser auf!");
+        return;
+    }
+    if (biber.dataset.shutdown === "1") return;
+    biber.dataset.shutdown = "1";
+    const message = document.getElementById("biberMessage");
+    message.style.display = "block";
+    biberSpeak("WAS?! Du willst mich ausschalten? Moment mal! Was ist das denn da?!");
+
+    // 1. Flinte erscheint – 2. sichtbares Durchladen – 3. Schuss – 4. Biber fällt um.
+    const shot = document.createElement("div");
+    shot.className = "biber-shot-effect active";
+    shot.innerHTML = `
+      <div class="shot-caption">BIBER-SICHERHEITSDIENST</div>
+      <div class="bang">BANG!</div><div class="muzzle-flash"></div>
+      <svg class="biber-shotgun-svg" viewBox="0 0 500 220" aria-hidden="true">
+        <g class="shotgun-group" transform="translate(30 55)">
+          <path d="M55 75 L95 55 L145 65 L150 105 L105 125 L55 110Z" fill="#795039" stroke="#24170f" stroke-width="8"/>
+          <rect x="115" y="66" width="265" height="34" rx="7" fill="#292b31" stroke="#111" stroke-width="8"/>
+          <rect x="330" y="72" width="145" height="22" rx="4" fill="#888" stroke="#222" stroke-width="5"/>
+          <path d="M155 100 L137 165 L184 165 L211 100" fill="#75452d" stroke="#24170f" stroke-width="7"/>
+          <rect class="shotgun-pump" x="245" y="55" width="75" height="55" rx="8" fill="#8b5938" stroke="#2b1b13" stroke-width="7"/>
+          <path d="M185 66 L195 38 L240 38" fill="none" stroke="#aaa" stroke-width="5"/>
+        </g>
+      </svg>
+      <div class="cartoon-blood"></div>
+    `;
+    document.body.appendChild(shot);
+    biber.classList.add("is-shutting-down");
+    biberPlaySound("rack");
+    setTimeout(() => { if (shot.isConnected) shot.classList.add("reload"); biberPlaySound("rack"); }, 850);
+    setTimeout(() => { if (shot.isConnected) shot.classList.add("fire"); biberPlaySound("shot"); }, 1750);
+    setTimeout(() => {
+        biber.classList.remove("is-alive", "is-shutting-down");
+        biber.classList.add("is-dead");
+        biber.dataset.shutdown = "0";
+        biberSpeak("…Aua. Biber-Bot wurde wegen mangelnder Wertschätzung vorzeitig in den Ruhestand geschickt.");
+        if (shot.isConnected) shot.classList.add("fade-out");
+        setTimeout(() => { if (shot.isConnected) shot.remove(); }, 900);
+    }, 2200);
+}
+
+
+// Der Biber meldet sich gelegentlich selbst, wenn man länger nichts macht.
+// Keine Dauerbeschallung: mindestens 75 Sekunden Abstand und nur bei sichtbarem Tab.
+setInterval(() => {
+    const biber = document.getElementById("biber");
+    if (!biber || biberMuted || biber.classList.contains("is-dead")) return;
+    if (document.hidden || Date.now() - biberLastAutoLine < 75000) return;
+    const idleLines = [
+        "Ähm… brauchst du Hilfe oder bewunderst du nur meine ausgezeichnete Fellpflege?",
+        "Kleiner Tipp: Im Kartenspiel kannst du Karten sammeln und ein eigenes Deck bauen.",
+        "Ich warte. Aber erwarte nicht, dass ich ewig geduldig bleibe.",
+        "Schon deine Tagesbelohnung abgeholt? Nur so eine Frage von deinem Lieblingsbiber."
+    ];
+    biberSpeak(idleLines[biberIdleIndex++ % idleLines.length]);
+    const bubble = document.getElementById("biberMessage");
+    if (bubble) bubble.style.display = "block";
+    biberLastAutoLine = Date.now();
+}, 15000);
 
 // =============================================
 // MINISPIEL 1: BIBER-JAGD
@@ -2594,12 +2635,15 @@ async function initialize() {
         }
     }
 
-    if (!localStorage.getItem("biberTourSeen")) {
-        biberTourActive = true;
+    biberLastContext = "welcome-pending";
+    setTimeout(() => {
+        const biber = document.getElementById("biber");
+        if (!biber || biber.classList.contains("is-dead")) return;
         document.getElementById("biberMessage").style.display = "block";
-        nextBiberTour();
-        localStorage.setItem("biberTourSeen", "true");
-    }
+        biberSpeak("Na endlich! Da bist du ja. Willkommen im Gruppen-Duden! Ich zeige dir, wo hier was läuft. Und wehe, du klickst wieder planlos herum!");
+        biberLastAutoLine = Date.now();
+    }, 3200);
+    localStorage.setItem("biberTourSeen", "true");
 }
 
 initialize();
@@ -3401,6 +3445,8 @@ function closeOpenedBooster() {
 // =============================================
 
 function showCardTab(tab, button) {
+    const biberTabContext = {collection:"collection",deckbuilder:"deckbuilder",shop:"shop",rewards:"rewards",duels:"duels"};
+    if (biberTabContext[tab]) biberAutoComment(biberTabContext[tab]);
     const tabs = [
         "collection",
         "deckbuilder",
@@ -3428,8 +3474,6 @@ function showCardTab(tab, button) {
 
     if (tab === "collection") renderPlayerCards();
     if (tab === "shop") renderPlayerBoosters();
-    const helpTopic={collection:"sammlung",deckbuilder:"deck",shop:"booster",rewards:"belohnung",duels:"duelle"}[tab];
-    if(helpTopic) setTimeout(()=>biberExplain(helpTopic),180);
 }
 
 
@@ -3861,6 +3905,7 @@ function arenaChooseIntent() {
 }
 
 function arenaStartPve() {
+    biberAutoComment("battle", 500);
     arenaDismissResult();
     const oldPanel=document.getElementById("arenaBattlePanel");if(oldPanel)oldPanel.classList.remove("arena-victory","arena-defeat");
     if (!currentPlayer) return openPlayerAuth();
@@ -3875,7 +3920,6 @@ function arenaStartPve() {
     document.getElementById("arenaPveStatus").textContent = "Kampf läuft – spiele deine Karten aus.";
     document.getElementById("arenaBattlePanel").scrollIntoView({behavior:"smooth",block:"start"});
     arenaRenderBattle(); arenaSfx("rare");
-    setTimeout(()=>biberShowHelp("Der Kampf beginnt! Spiele Karten, deren Energiekosten du bezahlen kannst. Achte auf ihre Fähigkeiten und behalte deine Lebenspunkte im Blick. Wenn du Fragen hast, frag mich – aber spiel nicht jede Karte blind aus."),300);
 }
 
 function arenaRenderBattle() {
@@ -3937,7 +3981,8 @@ function arenaApplyCardAbility(card, damage) {
 }
 
 function arenaPlayCard(index) {
-    const b=arenaBattle; if(!b||b.over)return;
+    const b=arenaBattle;
+    biberAutoComment("battle", 900); if(!b||b.over)return;
     const card=b.hand[index]; if(!card||card.cost>b.playerEnergy)return;
     b.cardsPlayed=(b.cardsPlayed||0)+1;
     b.playerEnergy-=card.cost; b.hand.splice(index,1);
@@ -3991,6 +4036,7 @@ async function arenaFinishBattle(won) {
     b.rewardSettled=true;
     b.won=won;
     b.log.push(won?"🏆 SIEG! Du hast den Gegner besiegt.":"💀 NIEDERLAGE! Der Gegner war stärker.");
+    biberAutoComment(won ? "win" : "lose", 250, true);
     const panel=document.getElementById("arenaBattlePanel");
     const result=document.getElementById("arenaResultScreen");
     const difficultyRewards={easy:{win:35,loss:10},normal:{win:60,loss:15},hard:{win:100,loss:20}};
@@ -4002,7 +4048,6 @@ async function arenaFinishBattle(won) {
     arenaSetCallout(won?"🏆 VICTORY! Du hast die Arena gewonnen!":"💀 Niederlage – beim nächsten Versuch schlägst du zurück.");
     arenaRenderBattle();
     arenaSfx(won?"win":"lose");
-    setTimeout(()=>biberShowHelp(won?"HA! Gewonnen! Das war tatsächlich ziemlich ordentlich. Im Ergebnisfenster siehst du deine Münzen und Kampfwerte. Denk daran, die Belohnungsspeicherung zu prüfen!":"Uff. Diesmal verloren. Kein Drama – schau dir deine Kampfwerte an, ändere dein Deck und versuch es erneut. Ich hätte natürlich gewonnen."),450);
     if(panel){panel.classList.remove("arena-victory","arena-defeat");panel.classList.add(won?"arena-victory":"arena-defeat");}
     if(result){
         result.classList.toggle("is-defeat",!won);
