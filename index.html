@@ -100,14 +100,14 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
   animation:biberBlink 7.5s infinite;
 }
 
-/* Mundbewegung: wirklich nur ein kaum sichtbares Öffnen und Schließen */
+/* Mund bewegt sich beim Sprechen nur minimal */
 .biber-mouth{
   transform-box:fill-box;
-  transform-origin:50% 50%;
+  transform-origin:center;
 }
 
 .biber.is-speaking .biber-mouth{
-  animation:biberTalk 2.8s ease-in-out infinite;
+  animation:biberTalk 2.2s ease-in-out infinite;
 }
 
 /* Ruhige Körperbewegung */
@@ -132,22 +132,16 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 
 /* Sehr kleine Mundbewegungen mit Pausen */
 @keyframes biberTalk{
-  0%,24%,48%,72%,100%{transform:scaleY(1)}
-  34%,82%{transform:scaleY(1.012)}
-  40%,88%{transform:scaleY(.998)}
+  0%,35%,55%,100%{
+    transform:scaleY(1);
+  }
+  42%{
+    transform:scaleY(1.025);
+  }
+  48%{
+    transform:scaleY(.99);
+  }
 }
-
-/* Der Biber zeigt beim Erklären dezent auf den Bereich, um den es geht. */
-.biber-guide-highlight{
-  position:relative!important;
-  z-index:29!important;
-  outline:3px solid #a77aff!important;
-  outline-offset:5px!important;
-  border-radius:12px!important;
-  box-shadow:0 0 0 7px #9b65ff26,0 0 24px #9b65ff88!important;
-  animation:biberGuidePulse 1.8s ease-in-out infinite;
-}
-@keyframes biberGuidePulse{0%,100%{outline-offset:4px;box-shadow:0 0 0 5px #9b65ff20,0 0 15px #9b65ff55!important}50%{outline-offset:7px;box-shadow:0 0 0 8px #9b65ff30,0 0 26px #9b65ff99!important}}
 
 .biber.is-dead .biber-body{transform:translate(5px,38px) rotate(83deg);filter:grayscale(.8)}
 .biber.is-dead .biber-character-button{cursor:pointer}
@@ -1012,7 +1006,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               <div class="booster-icon">🎁</div>
               <div>
                 <h3>Dein einmaliges Starter-Booster</h3>
-                <p id="starterBoosterDescription">20 kostenlose Karten für dein erstes Deck. Dieses Paket kann jedes Konto genau einmal öffnen.</p>
+                <p id="starterBoosterDescription">20 kostenlose Karten für dein erstes Deck. Einmal pro Spieler-Konto.</p>
               </div>
             </div>
             <button id="starterBoosterButton" onclick="claimStarterBooster()">Starter-Booster öffnen</button>
@@ -2340,24 +2334,13 @@ function biberUnlockSpeech() {
 document.addEventListener("pointerdown", biberUnlockSpeech, { once: true });
 document.addEventListener("keydown", biberUnlockSpeech, { once: true });
 
-const biberTourSteps = [
-    { target: ".layout aside", text: "Hier links ist deine Navigation. Von hier kommst du jederzeit zurück zum Wörterbuch, zu den Minispielen oder zum Kartenspiel. Ich zeige dir die Bereiche nacheinander." },
-    { target: "#dictionaryHero", text: "Das ist die Startseite des Wörterbuchs. Hier findest du die Begriffe und Insider eurer Gruppe. Über die Suche kannst du direkt nach einem Wort suchen." },
-    { target: "#dictionaryToolbar", text: "Hier kannst du das Wörterbuch durchsuchen und die Begriffe eingrenzen. Tipp: Öffne einen Begriff, um Erklärung, Übersetzung und Beispiele zu sehen." },
-    { target: 'button[onclick="showMinigames()"]', text: "Unter Minispiele findest du die kleinen Spiele. Je nach Spiel kannst du Rekorde aufstellen und Belohnungen für das Kartenspiel verdienen." },
-    { target: 'button[onclick="showCardGame()"]', text: "Das Kartenspiel ist dein Sammel- und Kampfbereich. Öffne es, um deine Sammlung, den Deckbau, den Booster-Shop, Belohnungen und die Arena zu entdecken." },
-    { target: ".card-hub-grid .hub-collection", text: "In der Sammlung siehst du alle Karten, die du besitzt. Duplikate bleiben einzeln erhalten. Du kannst sortieren und nach Seltenheit filtern." },
-    { target: ".card-hub-grid .hub-deck", text: "In der Deck-Schmiede baust du dein Kampfdeck. Achte auf eine gute Mischung aus Angriff, Verteidigung, Energiekosten und Fähigkeiten." },
-    { target: ".card-hub-grid .hub-shop", text: "Im Booster-Shop kannst du neue Karten ziehen. Auch doppelte Karten sind möglich – sie bleiben zusätzliche Exemplare deiner Sammlung." },
-    { target: ".card-hub-grid .hub-rewards", text: "Bei den Belohnungen findest du tägliche Extras und verfügbare Boni. Schau regelmäßig vorbei, damit dir nichts entgeht." },
-    { target: ".card-hub-grid .hub-battle", text: "In der Arena startest du Herausforderungen gegen den Computer und – sofern verfügbar – Duelle. Lies die Karteneffekte und plane deine Energie." }
+const biberTourLines = [
+    "Willkommen! Ich bin dein Biber-Bot. Ich passe hier auf.",
+    "Im Wörterbuch findest du alle Begriffe aus unserer Gruppe.",
+    "Unter Minispiele kannst du dich austoben.",
+    "Und im Kartenspiel kannst du Karten sammeln. Endlich mal etwas Vernünftiges!",
+    "So, genug erklärt. Viel Spaß!"
 ];
-let biberGuideHighlight = null;
-
-function clearBiberGuideHighlight(){
-    if(biberGuideHighlight) biberGuideHighlight.classList.remove("biber-guide-highlight");
-    biberGuideHighlight = null;
-}
 
 function biberSpeak(text) {
     const biber = document.getElementById("biber");
@@ -2380,8 +2363,7 @@ function biberSpeak(text) {
 
         window.speechSynthesis.speak(utterance);
     } else {
-        const visualDuration = Math.max(2200, Math.min(8500, text.length * 55));
-        setTimeout(() => biber.classList.remove("is-speaking"), visualDuration);
+        setTimeout(() => biber.classList.remove("is-speaking"), 1500);
     }
 }
 
@@ -2408,29 +2390,18 @@ function biberUserDidAction(action) {
 }
 
 function nextBiberTour() {
-    const bubble = document.getElementById("biberMessage");
-    const button = document.getElementById("biberNextButton");
-    if (biberTourIndex >= biberTourSteps.length) {
+    if (biberTourIndex >= biberTourLines.length) {
         biberTourActive = false;
-        clearBiberGuideHighlight();
-        if (bubble) bubble.style.display = "none";
-        button.textContent = "Weiter";
-        biberTourIndex = 0;
+        document.getElementById("biberMessage").style.display = "none";
         return;
     }
 
-    const step = biberTourSteps[biberTourIndex++];
-    clearBiberGuideHighlight();
-    const target = step.target ? document.querySelector(step.target) : null;
-    if (target) {
-        biberGuideHighlight = target;
-        target.classList.add("biber-guide-highlight");
-        target.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
+    biberSpeak(biberTourLines[biberTourIndex]);
+    biberTourIndex++;
+
+    if (biberTourIndex >= biberTourLines.length) {
+        document.getElementById("biberNextButton").textContent = "Fertig";
     }
-    biberTourActive = true;
-    if (bubble) bubble.style.display = "block";
-    biberSpeak(step.text);
-    button.textContent = biberTourIndex >= biberTourSteps.length ? "Tour beenden" : "Weiter";
 }
 
 function toggleBiberMute() {
@@ -2450,7 +2421,6 @@ function toggleBiberMute() {
 
 function hideBiberMessage() {
     document.getElementById("biberMessage").style.display = "none";
-    clearBiberGuideHighlight();
 }
 
 // Eigene, lokal erzeugte Foley-Sounds: mechanisches Durchladen und kräftiger Kino-Knall.
@@ -3151,18 +3121,13 @@ async function initialize() {
     updateSiteSoundButton();
 
     biberLastContext = "welcome-pending";
-    // Erst sprechen, wenn die Seite fertig initialisiert ist und der Inhalt sichtbar geladen wurde.
     setTimeout(() => {
         const biber = document.getElementById("biber");
-        const bubble = document.getElementById("biberMessage");
-        if (!biber || biber.classList.contains("is-dead") || !bubble) return;
-        bubble.style.display = "block";
-        biberTourIndex = 0;
-        biberTourActive = true;
-        document.getElementById("biberNextButton").textContent = "Tour starten";
-        biberSpeak("Na endlich! Da bist du ja. Willkommen im Gruppen-Duden! Gib mir einen Moment – ich zeige dir dann Schritt für Schritt, wo du alles findest.");
+        if (!biber || biber.classList.contains("is-dead")) return;
+        document.getElementById("biberMessage").style.display = "block";
+        biberSpeak("Na endlich! Da bist du ja. Willkommen im Gruppen-Duden! Ich zeige dir, wo hier was läuft. Und wehe, du klickst wieder planlos herum!");
         biberLastAutoLine = Date.now();
-    }, 4800);
+    }, 3200);
     localStorage.setItem("biberTourSeen", "true");
 }
 
@@ -3557,8 +3522,10 @@ async function loadPlayerData() {
         playerCards = cardsResult.data || [];
         playerBoosters = boostersResult.data || [];
 
-        // Einmalige Freischaltung lokal im Browser speichern (kein SQL erforderlich).
-        starterBoosterClaimed = localStorage.getItem(getStarterBoosterStorageKey()) === "true";
+        // Der Server ist maßgeblich: Starter-Pack-Status gilt kontoübergreifend.
+        const starterStatus = await db.rpc("has_claimed_starter_booster");
+        if (starterStatus.error) throw starterStatus.error;
+        starterBoosterClaimed = starterStatus.data === true;
         renderStarterBoosterStatus();
 
         document.getElementById("playerUsername").textContent =
@@ -3780,11 +3747,8 @@ function renderPlayerCards() {
 
 // =============================================
 // EINMALIGES STARTER-BOOSTER
+// Die Vergabe erfolgt ausschließlich serverseitig über eine sichere RPC.
 // =============================================
-
-function getStarterBoosterStorageKey() {
-    return `hierGamingStarterBooster_${currentPlayer?.id || "guest"}`;
-}
 
 function renderStarterBoosterStatus() {
     const panel = document.getElementById("starterBoosterPanel");
@@ -3792,14 +3756,22 @@ function renderStarterBoosterStatus() {
     const description = document.getElementById("starterBoosterDescription");
     if (!panel || !button || !description) return;
 
+    if (!currentPlayer) {
+        panel.classList.remove("starter-booster-claimed");
+        description.textContent = "20 kostenlose Karten für dein erstes Deck. Einmal pro Spieler-Konto.";
+        button.textContent = "Anmelden zum Öffnen";
+        button.disabled = false;
+        return;
+    }
+
     if (starterBoosterClaimed) {
         panel.classList.add("starter-booster-claimed");
-        description.textContent = "Du hast dein Starter-Booster auf diesem Browser bereits geöffnet. Viel Spaß beim Deckbau!";
-        button.textContent = "Bereits geöffnet";
+        description.textContent = "Dieses Konto hat sein Starter-Pack bereits abgeholt. Viel Spaß beim Deckbau!";
+        button.textContent = "Bereits abgeholt";
         button.disabled = true;
     } else {
         panel.classList.remove("starter-booster-claimed");
-        description.textContent = "20 kostenlose Karten für dein erstes Deck. Einmal pro Konto und Browser.";
+        description.textContent = "20 kostenlose Karten für dein erstes Deck. Einmal pro Konto – auch auf anderen Geräten.";
         button.textContent = "Starter-Booster öffnen";
         button.disabled = false;
     }
@@ -3810,10 +3782,9 @@ async function claimStarterBooster() {
         openPlayerAuth();
         return;
     }
-    if (starterBoosterClaimed || localStorage.getItem(getStarterBoosterStorageKey()) === "true") {
-        starterBoosterClaimed = true;
+    if (starterBoosterClaimed) {
         renderStarterBoosterStatus();
-        showMessage("cardGameStatus", "Du hast dein Starter-Booster auf diesem Browser bereits geöffnet.", "#ffcf70");
+        showMessage("cardGameStatus", "Dieses Konto hat sein Starter-Pack bereits abgeholt.", "#ffcf70");
         return;
     }
     if (!confirm("Möchtest du dein einmaliges Starter-Booster mit 20 Karten jetzt öffnen?")) return;
@@ -3825,52 +3796,29 @@ async function claimStarterBooster() {
     }
 
     try {
-        showMessage("cardGameStatus", "Dein Starter-Booster wird zusammengestellt ...");
+        showMessage("cardGameStatus", "Dein Starter-Pack wird sicher deinem Konto gutgeschrieben ...");
+        const { data, error } = await db.rpc("claim_starter_booster");
+        if (error) throw error;
 
-        // Aktive Kartenvarianten laden und 20 Ziehungen mit Zurücklegen durchführen.
-        const { data: variants, error: variantsError } = await db
-            .from("card_variants")
-            .select("id, display_name, definition, category, rarity, card_type, energy_cost, attack, defense, ability_name, ability_text, visual_style")
-            .eq("active", true);
-        if (variantsError) throw variantsError;
-        if (!variants || !variants.length) throw new Error("Es sind momentan keine aktiven Karten verfügbar.");
+        const insertedCards = Array.isArray(data) ? data : (Array.isArray(data?.cards) ? data.cards : []);
+        if (!insertedCards.length) throw new Error("Der Server hat keine Karten zurückgegeben. Bitte lade die Sammlung neu, bevor du es erneut versuchst.");
 
-        const cardsToAdd = Array.from({ length: 20 }, () => {
-            const variant = variants[Math.floor(Math.random() * variants.length)];
-            return {
-                user_id: currentPlayer.id,
-                card_variant_id: variant.id,
-                acquired_from: "starter_booster"
-            };
-        });
-
-        const { data: insertedCards, error: insertError } = await db
-            .from("player_cards")
-            .insert(cardsToAdd)
-            .select("*, card_variants(*)");
-        if (insertError) throw insertError;
-
-        // Erst nach erfolgreichem Speichern als geöffnet markieren.
-        localStorage.setItem(getStarterBoosterStorageKey(), "true");
         starterBoosterClaimed = true;
         renderStarterBoosterStatus();
         await loadPlayerData();
 
         const cardContainer = document.getElementById("openedBoosterCards");
-        if (insertedCards && insertedCards.length) {
-            cardContainer.innerHTML = insertedCards.map(item => createCardHTML(item)).join("");
-        } else {
-            cardContainer.innerHTML = '<div class="empty">Deine 20 Karten wurden deiner Sammlung hinzugefügt. Du findest sie dort.</div>';
-        }
+        cardContainer.innerHTML = insertedCards.map(item => createCardHTML(item)).join("");
+        document.getElementById("boosterOpeningTitle").textContent = "🎉 Dein Starter-Pack: 20 Karten!";
         document.getElementById("openedBoosterOverlay").style.display = "flex";
-        showMessage("cardGameStatus", "Starter-Booster geöffnet! 20 Karten wurden deiner Sammlung hinzugefügt.", "#6ee7a1");
+        showMessage("cardGameStatus", "Starter-Pack geöffnet! 20 Karten wurden deinem Konto hinzugefügt.", "#6ee7a1");
     } catch (error) {
-        console.error("Starter-Booster konnte nicht geöffnet werden:", error);
+        console.error("Starter-Pack konnte nicht geöffnet werden:", error);
         if (button) {
             button.disabled = false;
             button.textContent = "Starter-Booster öffnen";
         }
-        showMessage("cardGameStatus", error.message || "Das Starter-Booster konnte nicht geöffnet werden.", "#ff8585");
+        showMessage("cardGameStatus", error.message || "Das Starter-Pack konnte nicht geöffnet werden.", "#ff8585");
     }
 }
 
