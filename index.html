@@ -3583,10 +3583,32 @@ async function loadPlayerData() {
         playerCards = cardsResult.data || [];
         playerBoosters = boostersResult.data || [];
 
-        // Der Server ist maßgeblich: Starter-Pack-Status gilt kontoübergreifend.
+        // Jeder neue Spieler erhält beim ersten Laden automatisch 20 Karten.
+        // Die RPC prüft serverseitig die Konto-ID und verhindert Mehrfachvergaben.
         const starterStatus = await db.rpc("has_claimed_starter_booster");
         if (starterStatus.error) throw starterStatus.error;
         starterBoosterClaimed = starterStatus.data === true;
+
+        if (!starterBoosterClaimed) {
+            const starterGrant = await db.rpc("claim_starter_booster");
+            if (starterGrant.error) {
+                // Falls ein zweiter Login zeitgleich das Pack vergeben hat,
+                // Status erneut prüfen, statt Karten doppelt zu vergeben.
+                const retryStatus = await db.rpc("has_claimed_starter_booster");
+                if (retryStatus.error || retryStatus.data !== true) throw starterGrant.error;
+            } else {
+                starterBoosterClaimed = true;
+                showMessage("cardGameStatus", "Willkommen! Deine 20 Startkarten wurden deinem Konto gutgeschrieben.", "#6ee7a1");
+            }
+
+            // Die Sammlung nach der serverseitigen Vergabe frisch laden.
+            const refreshedCards = await db.from("player_cards")
+                .select("*, card_variants(*)")
+                .eq("user_id", userId)
+                .order("created_at", { ascending: false });
+            if (refreshedCards.error) throw refreshedCards.error;
+            playerCards = refreshedCards.data || [];
+        }
         renderStarterBoosterStatus();
 
         document.getElementById("playerUsername").textContent =
@@ -3827,13 +3849,13 @@ function renderStarterBoosterStatus() {
 
     if (starterBoosterClaimed) {
         panel.classList.add("starter-booster-claimed");
-        description.textContent = "Dieses Konto hat sein Starter-Pack bereits abgeholt. Viel Spaß beim Deckbau!";
-        button.textContent = "Bereits abgeholt";
+        description.textContent = "Deine 20 Startkarten wurden diesem Konto bereits gutgeschrieben. Du kannst sofort dein erstes Deck bauen.";
+        button.textContent = "20 Startkarten erhalten";
         button.disabled = true;
     } else {
         panel.classList.remove("starter-booster-claimed");
-        description.textContent = "20 kostenlose Karten für dein erstes Deck. Einmal pro Konto – auch auf anderen Geräten.";
-        button.textContent = "Starter-Booster öffnen";
+        description.textContent = "Beim ersten Anmelden erhältst du automatisch 20 kostenlose Karten für dein erstes Deck.";
+        button.textContent = "Wird beim Anmelden vergeben";
         button.disabled = false;
     }
 }
