@@ -3938,34 +3938,78 @@ async function openBooster(boosterId) {
     if (!currentPlayer) return;
 
     const booster = playerBoosters.find(item => item.id === boosterId);
-
     if (!booster) {
         alert("Dieser Booster wurde nicht gefunden.");
         return;
     }
-
     if (!confirm("Möchtest du diesen Booster wirklich öffnen?")) return;
+
+    const openButton = document.querySelector(`button[onclick="openBooster('${boosterId}')"]`);
+    if (openButton) { openButton.disabled = true; openButton.textContent = "Wird geöffnet ..."; }
 
     try {
         showMessage("cardGameStatus", "Booster wird geöffnet ...");
 
-        const { data, error } = await db.rpc("open_booster", {
-            p_booster_id: boosterId
-        });
+        let resultCards = [];
+        let rpcError = null;
+        const { data, error } = await db.rpc("open_booster", { p_booster_id: boosterId });
 
-        if (error) throw error;
+        if (!error) {
+            resultCards = Array.isArray(data) ? data : (Array.isArray(data?.cards) ? data.cards : []);
+        } else {
+            rpcError = error;
+            console.warn("Standard-Boosteröffnung fehlgeschlagen; verwende Karten-Fallback:", error);
+
+            // Fallback: Auch ältere/inaktive Varianten dürfen aus bereits gekauften Boostern gezogen werden.
+            // So bleiben Booster nicht hängen, nur weil card_variants.active nicht gesetzt ist.
+            const { data: variants, error: variantsError } = await db
+                .from("card_variants")
+                .select("id, display_name, definition, category, rarity, card_type, energy_cost, attack, defense, ability_name, ability_text, visual_style, variant_key");
+            if (variantsError) throw new Error("Der Booster konnte nicht geöffnet werden: Karten konnten nicht geladen werden. " + variantsError.message);
+            if (!variants || !variants.length) {
+                throw new Error("Es sind noch keine Kartenvarianten in der Kartendatenbank vorhanden. Der Booster wurde nicht verbraucht.");
+            }
+
+            // Fünf Karten pro Booster; Ziehen mit Zurücklegen erlaubt Duplikate.
+            const chosen = Array.from({ length: 5 }, () => variants[Math.floor(Math.random() * variants.length)]);
+            const inserts = chosen.map(variant => ({
+                user_id: currentPlayer.id,
+                card_variant_id: variant.id,
+                acquired_from: "booster_" + String(booster.booster_type_id || "pack")
+            }));
+            const { data: inserted, error: insertError } = await db
+                .from("player_cards")
+                .insert(inserts)
+                .select("*, card_variants(*)");
+            if (insertError) throw new Error("Karten konnten nicht in deiner Sammlung gespeichert werden. " + insertError.message);
+
+            // Booster erst nach erfolgreichem Kartenspeichern als geöffnet markieren.
+            const { error: consumeError } = await db
+                .from("player_boosters")
+                .update({ opened_at: new Date().toISOString() })
+                .eq("id", boosterId)
+                .eq("user_id", currentPlayer.id)
+                .is("opened_at", null);
+            if (consumeError) throw new Error("Die Karten wurden gespeichert, aber der Boosterstatus konnte nicht aktualisiert werden. Bitte nicht erneut klicken; lade zuerst die Sammlung neu. " + consumeError.message);
+
+            resultCards = inserted || [];
+        }
 
         await loadPlayerData();
 
-        const resultCards = Array.isArray(data)
-            ? data
-            : Array.isArray(data?.cards)
-                ? data.cards
-                : [];
+        // Manche RPC-Versionen speichern die Karten, geben aber keine Kartenobjekte zurück.
+        if (!resultCards.length) {
+            const { data: recentCards, error: recentError } = await db
+                .from("player_cards")
+                .select("*, card_variants(*)")
+                .eq("user_id", currentPlayer.id)
+                .order("created_at", { ascending: false })
+                .limit(5);
+            if (!recentError) resultCards = recentCards || [];
+        }
 
         const overlay = document.getElementById("openedBoosterOverlay");
         const cardContainer = document.getElementById("openedBoosterCards");
-
         if (resultCards.length) {
             cardContainer.innerHTML = resultCards.map((item, index) => {
                 const html = item.card_variants || item.card_variant
@@ -3976,31 +4020,18 @@ async function openBooster(boosterId) {
             document.getElementById("boosterOpeningTitle").textContent = `🎉 ${resultCards.length} Karten enthüllt!`;
             document.getElementById("boosterOpeningSubtitle").textContent = "Ein neuer Fund für deine Sammlung. Schau dir deine Beute an!";
         } else {
-            cardContainer.innerHTML = `
-                <div class="empty">
-                    Der Booster wurde geöffnet und deine Karten wurden gespeichert.
-                    Du findest sie jetzt in deiner Sammlung.
-                </div>
-            `;
+            cardContainer.innerHTML = '<div class="empty">Der Booster wurde geöffnet. Deine Karten findest du jetzt in deiner Sammlung.</div>';
             document.getElementById("boosterOpeningTitle").textContent = "Booster erfolgreich geöffnet!";
             document.getElementById("boosterOpeningSubtitle").textContent = "Deine Karten wurden deiner Sammlung hinzugefügt.";
         }
-
         overlay.style.display = "flex";
-
-        showMessage(
-            "cardGameStatus",
-            "Booster erfolgreich geöffnet!",
-            "#6ee7a1"
-        );
+        showMessage("cardGameStatus", rpcError ? "Booster geöffnet – Ersatzöffnung wurde verwendet." : "Booster erfolgreich geöffnet!", "#6ee7a1");
 
     } catch (error) {
-        console.error(error);
-        showMessage(
-            "cardGameStatus",
-            error.message || "Der Booster konnte nicht geöffnet werden.",
-            "#ff8585"
-        );
+        console.error("Booster konnte nicht geöffnet werden:", error);
+        showMessage("cardGameStatus", error.message || "Der Booster konnte nicht geöffnet werden.", "#ff8585");
+        if (openButton) { openButton.disabled = false; openButton.textContent = "Öffnen"; }
+        return;
     }
 }
 
