@@ -3584,31 +3584,34 @@ async function loadPlayerData() {
         playerBoosters = boostersResult.data || [];
 
         // Jeder neue Spieler erhält beim ersten Laden automatisch 20 Karten.
-        // Die RPC prüft serverseitig die Konto-ID und verhindert Mehrfachvergaben.
-        const starterStatus = await db.rpc("has_claimed_starter_booster");
-        if (starterStatus.error) throw starterStatus.error;
-        starterBoosterClaimed = starterStatus.data === true;
-
-        if (!starterBoosterClaimed) {
-            const starterGrant = await db.rpc("claim_starter_booster");
-            if (starterGrant.error) {
-                // Falls ein zweiter Login zeitgleich das Pack vergeben hat,
-                // Status erneut prüfen, statt Karten doppelt zu vergeben.
-                const retryStatus = await db.rpc("has_claimed_starter_booster");
-                if (retryStatus.error || retryStatus.data !== true) throw starterGrant.error;
-            } else {
+        // Die serverseitige RPC verhindert Mehrfachvergaben pro Konto.
+        // Wir rufen direkt die Vergabefunktion auf und benötigen keine separate
+        // has_claimed_starter_booster()-Funktion im Supabase-Schema-Cache.
+        const starterGrant = await db.rpc("claim_starter_booster");
+        if (!starterGrant.error) {
+            starterBoosterClaimed = true;
+            showMessage("cardGameStatus", "Willkommen! Deine 20 Startkarten wurden deinem Konto gutgeschrieben.", "#6ee7a1");
+        } else {
+            const starterErrorText = String(
+                starterGrant.error.message || starterGrant.error.details || starterGrant.error.hint || starterGrant.error
+            ).toLowerCase();
+            const alreadyClaimed = starterErrorText.includes("bereits") ||
+                starterErrorText.includes("already") ||
+                starterErrorText.includes("abgeholt");
+            if (alreadyClaimed) {
                 starterBoosterClaimed = true;
-                showMessage("cardGameStatus", "Willkommen! Deine 20 Startkarten wurden deinem Konto gutgeschrieben.", "#6ee7a1");
+            } else {
+                throw starterGrant.error;
             }
-
-            // Die Sammlung nach der serverseitigen Vergabe frisch laden.
-            const refreshedCards = await db.from("player_cards")
-                .select("*, card_variants(*)")
-                .eq("user_id", userId)
-                .order("created_at", { ascending: false });
-            if (refreshedCards.error) throw refreshedCards.error;
-            playerCards = refreshedCards.data || [];
         }
+
+        // Sammlung nach dem Versuch frisch laden (neue und bestehende Konten).
+        const refreshedCards = await db.from("player_cards")
+            .select("*, card_variants(*)")
+            .eq("user_id", userId)
+            .order("created_at", { ascending: false });
+        if (refreshedCards.error) throw refreshedCards.error;
+        playerCards = refreshedCards.data || [];
         renderStarterBoosterStatus();
 
         document.getElementById("playerUsername").textContent =
