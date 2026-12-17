@@ -711,6 +711,67 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(max-width:600px){.arena-card-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.arena-pick-card{padding:7px}.arena-pick-card strong{font-size:12px}.arena-pick-art{aspect-ratio:1 / 1.02}.playing-card-grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}}
 @media(prefers-reduced-motion:reduce){.playing-card,.playing-card-art,.playing-card-art:before,.arena-pick-card,.arena-battle-card{animation:none!important;transition:none!important}.playing-card:hover,.arena-pick-card:hover:not(:disabled){transform:none}}
 
+
+
+/* ==============================================
+   HEARTHSTONE-INSPIRED BATTLEFIELD LAYOUT
+   Visual redesign only – battle logic and card art stay untouched.
+   ============================================== */
+#arenaBattlePanel.arena-battlefield{
+  max-width:1180px;margin:18px auto;padding:clamp(14px,2.2vw,26px);
+  border:1px solid #8e754a;border-radius:22px;
+  background:
+    radial-gradient(ellipse at 50% 43%,#36504b55 0%,transparent 42%),
+    radial-gradient(ellipse at 50% 0%,#6b4c8055 0%,transparent 48%),
+    linear-gradient(180deg,#171927 0%,#101722 48%,#171526 100%);
+  box-shadow:0 24px 70px #000b,inset 0 1px #fff2,inset 0 0 70px #0006;
+}
+#arenaBattlePanel .arena-battle-top{padding:0 2px 14px;margin-bottom:12px}
+#arenaBattlePanel .arena-battle-top h3{font-size:clamp(20px,2.4vw,28px);letter-spacing:.3px}
+#arenaBattlePanel .arena-battle{
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"enemy" "versus" "player";
+  align-items:stretch;gap:8px;margin:10px auto 13px;max-width:920px;
+}
+#arenaEnemySide{grid-area:enemy}
+#arenaBattlePanel .arena-vs{grid-area:versus;justify-self:center;position:relative;width:44px;height:44px;z-index:2;border:3px solid #f4d68c;background:radial-gradient(circle at 35% 25%,#fff0bd,#d3a64f 48%,#76502c);color:#2a1b18;font-size:12px;box-shadow:0 0 0 5px #d6ae4b22,0 0 28px #e6b95b88}
+#arenaPlayerSide{grid-area:player;border-color:#70c8d977;background:linear-gradient(115deg,#183b49,#1c2638 52%,#202039)}
+#arenaBattlePanel .arena-enemy-side{border-color:#d9787b88;background:linear-gradient(115deg,#482630,#292032 55%,#202039)}
+#arenaBattlePanel .arena-side{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2fr);grid-template-rows:auto auto auto;column-gap:18px;align-items:center;padding:13px 17px;border-radius:16px;min-height:110px;box-shadow:0 9px 24px #0005,inset 0 1px #ffffff12}
+#arenaBattlePanel .arena-side-heading{grid-column:1;grid-row:1 / span 2;align-self:center;gap:12px}
+#arenaBattlePanel .arena-avatar{width:58px;height:58px;border-radius:50%;font-size:30px;border:2px solid #e6c77d88;box-shadow:0 0 0 5px #ffffff09,0 0 25px #9b76d955}
+#arenaBattlePanel .arena-enemy-side .arena-avatar{border-color:#e88a8a99;box-shadow:0 0 0 5px #ffffff09,0 0 25px #ef444455}
+#arenaBattlePanel .arena-side-heading strong{font-size:16px;letter-spacing:.2px}
+#arenaBattlePanel .arena-side-heading small{font-size:11px}
+#arenaBattlePanel .arena-hp{grid-column:2;grid-row:1;margin:4px 0 7px;height:14px;border:1px solid #0008;box-shadow:inset 0 2px 4px #0009}
+#arenaBattlePanel .arena-hp-line{grid-column:2;grid-row:2;font-size:12px}
+#arenaBattlePanel .arena-resource-line{grid-column:1 / -1;grid-row:3;margin-top:8px;padding-top:8px;border-top:1px solid #ffffff16;font-size:11px}
+#arenaBattlePanel .arena-status-effects{grid-column:1 / -1;grid-row:4;min-height:0}
+#arenaBattlePanel .arena-combat-callout{max-width:920px;margin:0 auto 12px;border-color:#b9995a77;background:linear-gradient(90deg,#6b4c242b,#382b512b,#6b4c242b);font-weight:700;letter-spacing:.1px}
+#arenaBattlePanel .arena-hand-heading{max-width:1120px;margin:15px auto 4px;padding:0 4px;align-items:center}
+#arenaBattlePanel .arena-hand-heading h4{font-size:17px;color:#f1dfb5}
+#arenaBattlePanel .arena-hand-heading span{font-size:11px}
+#arenaBattlePanel .arena-hand{display:flex;align-items:flex-end;justify-content:center;gap:clamp(7px,1.2vw,15px);max-width:1120px;margin:10px auto 16px;padding:12px 8px 8px;overflow-x:auto;overflow-y:visible;scrollbar-width:thin;scrollbar-color:#8269b5 #171827;perspective:1200px}
+#arenaBattlePanel .arena-battle-card{flex:0 0 clamp(135px,14vw,170px)!important;width:clamp(135px,14vw,170px)!important;min-width:clamp(135px,14vw,170px)!important;max-width:clamp(135px,14vw,170px)!important;height:clamp(245px,27vw,300px)!important;min-height:clamp(245px,27vw,300px)!important;max-height:clamp(245px,27vw,300px)!important;padding:7px!important;border-radius:13px!important}
+#arenaBattlePanel .arena-battle-card .playing-card-art{flex:0 0 34%!important;height:34%!important;min-height:75px!important;max-height:112px!important;margin-bottom:6px!important}
+#arenaBattlePanel .arena-battle-card>strong{font-size:clamp(12px,1.2vw,15px)!important;line-height:1.15!important}
+#arenaBattlePanel .arena-battle-card .playing-card-stats{gap:4px!important;margin-bottom:5px!important}
+#arenaBattlePanel .arena-battle-card .playing-card-stats span{padding:4px 2px!important;font-size:10px!important}
+#arenaBattlePanel .arena-battle-ability{padding:5px!important}
+#arenaBattlePanel .arena-battle-ability strong{font-size:8px!important}
+#arenaBattlePanel .arena-battle-ability small{font-size:8px!important;max-height:28px!important;line-height:1.25!important}
+#arenaBattlePanel .arena-action-row{justify-content:center;margin:10px auto;max-width:920px}
+#arenaBattlePanel .arena-action-row button{min-width:160px;padding:12px 18px}
+#arenaBattlePanel .arena-battle-log-wrap{max-width:920px;margin:14px auto 0}
+@media(max-width:700px){
+ #arenaBattlePanel .arena-side{grid-template-columns:110px minmax(0,1fr);column-gap:10px;padding:11px;min-height:100px}
+ #arenaBattlePanel .arena-avatar{width:48px;height:48px;font-size:25px}
+ #arenaBattlePanel .arena-hand{justify-content:flex-start;gap:9px}
+ #arenaBattlePanel .arena-battle-card{flex-basis:145px!important;width:145px!important;min-width:145px!important;max-width:145px!important;height:255px!important;min-height:255px!important;max-height:255px!important}
+ #arenaBattlePanel .arena-battle-card .playing-card-art{min-height:78px!important}
+ #arenaBattlePanel .arena-action-row button{flex:1;min-width:120px}
+}
+@media(max-width:390px){#arenaBattlePanel .arena-side{grid-template-columns:82px minmax(0,1fr);padding:9px}#arenaBattlePanel .arena-avatar{width:42px;height:42px;font-size:22px}#arenaBattlePanel .arena-side-heading{gap:7px}#arenaBattlePanel .arena-side-heading strong{font-size:13px}}
+
 </style>
 
 </head>
